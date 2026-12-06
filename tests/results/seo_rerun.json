@@ -1,0 +1,384 @@
+{
+ "what": "After the page title and the search description (two lines in the head) were updated, the browser checks that load or read the real game file (R01 to R06, X01) were run again on the final file.",
+ "html_sha256": "5488347e52b586668c0025feb4f424ec7217b22f05bd6f9eb469a664e4751967",
+ "html_bytes": 37376440,
+ "finished": "2026-12-06 21:23:41",
+ "total": 62,
+ "passed": 62,
+ "failed": 0,
+ "crashed": [],
+ "results": [
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 the real game reloads into the account",
+   "ok": true,
+   "detail": "{'identity': 'user:875deb1b-adf4-4c45-849a-ca5eabc15694', 'email': 'real.87d41fcdd2@example.test', 'status': 'saved', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': 'Email and password', 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 the game's profile, settings and extras reached the server",
+   "ok": true,
+   "detail": "['extras', 'profile', 'settings']"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 the real profile passes every server check (shape, size, hash, coin range)",
+   "ok": true,
+   "detail": "('profile', 1, 2000, 33098, {'gp': 0, 'team': 'Des Moines Blizzard', 'coins': 2000, 'packs': 0, 'created': 1796584050832, 'players': 22, 'seasons': 0, 'updated': 1796584050963})"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 chip shows the cloud state",
+   "ok": true,
+   "detail": "Saved to cloud"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 the second device reaches the game (menu or first-launch screen) after logging in",
+   "ok": true,
+   "detail": "{'chip': True, 'play': False}"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 the first-launch choice made on device 1 follows the account (not asked again on device 2)",
+   "ok": true,
+   "detail": "{'chip': True, 'play': False}"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 another device logging in gets the same team from the cloud",
+   "ok": true,
+   "detail": "({'id': 'USR', 'city': 'Des Moines', 'name': 'Blizzard', 'abbr': 'DSM', 'country': 'USA', 'custom': True, 'colors': {'primary': '#27214a', 'secondary': '#3fd0c9', 'tertiary': '#f4f4f4'}, 'logo': {'shape': 'shield', 'icon': 'snowflake', 'fg': '#3fd0c9', 'bg': '#27214a', 'ring': '#f4f4f4', 'imageColors': {}, 'paint': {}}, 'logoImage': None, 'extraLogos': {'shoulders': {'use': 'off', 'kind': 'design', 'design': None, 'image': None}, 'pants': {'use': 'main', 'kind': 'design', 'design': None, 'image': None, 'leg': 'L'}}, 'home': {'pattern': 'classic', 'base': '#27214a', 'stripe1': '#3fd0c9', 'stripe2': '#f4f4f4', 'sleeve': '#27214a', 'shoulder': '#27214a', 'number': '#3fd0c9', 'outline': '#f4f4f4', 'name': '#3fd0c9', 'pants': '#17181b', 'pantsStripe': '#3fd0c9', 'socks': '#27214a', 'sock1': '#3fd0c9', 'sock2': '#f4f4f4', 'helmet': '#17181b', 'gloves': '#17181b', 'glovesCuff': '#27214a'}, 'awa"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 no uncaught page errors on either device",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the settings line is present and readable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the address is a bare https Supabase address",
+   "ok": true,
+   "detail": "https://fnywotjyvklkgvqggsgi.supabase.co"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the key in the file is a public key (sb_publishable_...), not a private one",
+   "ok": true,
+   "detail": "sb_publishable_vgx..."
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 production mode, payments off, version v43",
+   "ok": true,
+   "detail": "{'supabaseUrl': 'https://fnywotjyvklkgvqggsgi.supabase.co', 'supabaseKey': 'sb_publishable_vgx73368bZ6Y9UVIrkbzbA_yHg3reFx', 'siteUrl': '', 'multiplayerUrl': '', 'paymentsEnabled': False, 'gameVersion': 'v43', 'env': 'production', 'googleLogin': True, 'emailCodes': True, 'passwordBreachCheck': True, 'captcha': None, 'allowEmbeddingFrom': []}"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the page runs with the address from the file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 accounts are on by the file's own settings (accounts=true)",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 server unreachable: the game still plays as a guest (the chip says Guest)",
+   "ok": true,
+   "detail": "Guest"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the game tried to reach no outside address except your Supabase project (and the font files it already used)",
+   "ok": true,
+   "detail": "['fnywotjyvklkgvqggsgi.supabase.co', 'fonts.googleapis.com']"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the game did try the project address (it is really wired to it)",
+   "ok": true,
+   "detail": "['fnywotjyvklkgvqggsgi.supabase.co', 'fonts.googleapis.com']"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R01  Real game file, shipped config (no keys): plays as a guest, no login screen",
+   "name": "R01 the game's own first screen appears; no login screen without keys",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R01  Real game file, shipped config (no keys): plays as a guest, no login screen",
+   "name": "R01 account features are off (accounts=false), guest identity",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': False, 'problems': []}"
+  },
+  {
+   "group": "R01  Real game file, shipped config (no keys): plays as a guest, no login screen",
+   "name": "R01 the Account chip shows Guest in the real menu",
+   "ok": true,
+   "detail": "Guest"
+  },
+  {
+   "group": "R01  Real game file, shipped config (no keys): plays as a guest, no login screen",
+   "name": "R01 no request was made to any Supabase address",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R01  Real game file, shipped config (no keys): plays as a guest, no login screen",
+   "name": "R01 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 the real game offers to bring the guest progress along",
+   "ok": true,
+   "detail": "Welcome to your accountBring your guest progress with you?Your account is empty. Move the progress you played as a guest into it, so it is saved in th"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 the dialog names the guest team and coin count",
+   "ok": true,
+   "detail": "Welcome to your accountBring your guest progress with you?Your account is empty. Move the progress you played as a guest into it, so it is saved in the cloud and you can play it on any device.On this device (guest)Des Moines Blizzard \u00b7 3,333 coins \u00b7 0 games \u00b7 22 playersA copy of the guest progress a"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 after the move the game goes straight to its menu (the guest had already chosen Play Now on this device)",
+   "ok": true,
+   "detail": "{'chip': True, 'play': False}"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 the server holds the guest's real profile (3333 coins, same team)",
+   "ok": true,
+   "detail": "(2, 3333, 'afc4f93578b58d99cf01b932c3512df10c5ea7b5b48d9d82bd3d003d7ff7edcb', {'gp': 0, 'team': 'Des Moines Blizzard', 'coins': 3333, 'packs': 2, 'created': 1796584375583, 'players': 22, 'seasons': 0, 'updated': 1796584723681})"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 the game now plays the moved progress",
+   "ok": true,
+   "detail": "(3333, 2)"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 the guest copy stays in the safe store, marked as transferred",
+   "ok": true,
+   "detail": "[('guest', '128d0b3d-c0ae-4324-ad0a-3d0d8dcd60c2')]"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 the real game shows: Google, Email, Guest, Log In, Create Account, Forgot Password",
+   "ok": true,
+   "detail": "['GContinue with GoogleThe quickest way. Google only tells us your name and email address.', 'Continue with EmailLog in, or create an account with your email address and a password.', 'Continue as GuestPlay straight away. Your progress is saved in this browser.', 'Log In', 'Create Account', 'Forgot Password']"
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 the game logo is used on the login screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 the game's own screens did not start behind the login screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 guest: the real menu opens and the chip says Guest",
+   "ok": true,
+   "detail": "Guest"
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 after a reload the login screen is not shown again (the choice is remembered)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 the policy has the protective parts (no remote scripts, no framing, no plugins, limited connections)",
+   "ok": true,
+   "detail": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 login and cloud save work under the policy (the policy lets the game talk to Supabase)",
+   "ok": true,
+   "detail": "['extras', 'profile', 'settings']"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 nothing the game or the account layer needs was blocked by the policy",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 no uncaught page errors under the policy",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 the browser refuses a connection to an address that is not on the list",
+   "ok": true,
+   "detail": "('blocked: Failed to fetch', [{'d': 'connect-src', 'b': 'https://example.invalid/steal?x=1', 's': '', 'l': 1, 'sample': ''}])"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 the browser refuses a script from another website",
+   "ok": true,
+   "detail": "('blocked', [{'d': 'connect-src', 'b': 'https://example.invalid/steal?x=1', 's': '', 'l': 1, 'sample': ''}, {'d': 'script-src-elem', 'b': 'https://example.invalid/x.js', 's': '', 'l': 1, 'sample': ''}])"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 the game does not load inside another site's frame (frame-ancestors / X-Frame-Options)",
+   "ok": true,
+   "detail": "['']"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "exactly one OAuth call exists in the game (outside the library)",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "...and its provider is \"google\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithIdToken: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithSSO: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInAnonymously: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithOtp: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithWeb3: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls linkIdentity: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithPhone: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithOAuth: 1 time(s)",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "no other provider name is used as a provider in the account module",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "no \"Continue with <other provider>\" text anywhere in the game",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "the Google button text exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "the account module defines the three entry buttons (Google, Email, Guest)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "no JWT-shaped key is hard-coded anywhere in the built file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "no Google OAuth client secret (GOCSPX-...) in the built file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "no database connection string or service key in the built file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "the shipped config block holds no private key: the key is empty or a public sb_publishable_ key, the address is empty or a bare https Supabase address, and they come as a pair",
+   "ok": true,
+   "detail": "window.C2C_CONFIG=window.C2C_CONFIG||{\"supabaseUrl\":\"https://fnywotjyvklkgvqggsgi.supabase.co\",\"supabaseKey\":\"sb_publishable_vgx73368bZ6Y9UVIrkbzbA_yHg3reFx\",\"siteUrl\":\"\",\"multiplayerUrl\":\"\",\"paymentsEnabled\":false,\"gameVersion\":\"v43\",\"env\":\"production\",\"googleLogin\":true,\"emailCodes\":true,\"password"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "the module never writes a password to storage",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

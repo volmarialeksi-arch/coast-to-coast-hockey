@@ -1,0 +1,1730 @@
+{
+ "finished": "2026-12-06 19:20:41",
+ "seconds": 1090.8,
+ "passed": 285,
+ "failed": 0,
+ "crashed": [],
+ "results": [
+  {
+   "group": "S02  Email link (PKCE) in the same browser, and in another browser",
+   "name": "S02 email link opened in the same browser verifies and signs in",
+   "ok": true,
+   "detail": "{'identity': 'user:ab991bfa-d00c-42f2-8d4f-0c8bb8de64e4', 'email': 'link.45956a6a2c@example.test', 'status': 'pending', 'dirty': ['profile'], 'conflict': [], 'slots': {}, 'transfer': None, 'method': 'Email and password', 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "S02  Email link (PKCE) in the same browser, and in another browser",
+   "name": "S02 the address bar is cleaned of ?code= after sign-in",
+   "ok": true,
+   "detail": "http://127.0.0.1:8765/harness.html"
+  },
+  {
+   "group": "S02  Email link (PKCE) in the same browser, and in another browser",
+   "name": "S02 link opened in ANOTHER browser does not sign anyone in (login screen is shown)",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "S02  Email link (PKCE) in the same browser, and in another browser",
+   "name": "S02 ...no session was stored in that other browser",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S02  Email link (PKCE) in the same browser, and in another browser",
+   "name": "S02 ...the ?code= was removed from the address bar",
+   "ok": true,
+   "detail": "http://127.0.0.1:8765/harness.html"
+  },
+  {
+   "group": "S02  Email link (PKCE) in the same browser, and in another browser",
+   "name": "S02 ...the player gets a plain explanation (use the code, or start again in this browser)",
+   "ok": true,
+   "detail": "That sign-in link was opened in a different browser than the one that asked for it (or it expired). Start again here, or use the 6-digit code from the email."
+  },
+  {
+   "group": "S10  Entry screen: only Google, Email and Guest",
+   "name": "entry screen shows \"Continue with Google\"",
+   "ok": true,
+   "detail": "['GContinue with GoogleThe quickest way. Google only tells us your name and email address.', 'Continue with EmailLog in, or create an account with your email address and a password.', 'Continue as GuestPlay straight away. Your progress is saved in this browser.', 'Log In', 'Create Account', 'Forgot Password']"
+  },
+  {
+   "group": "S10  Entry screen: only Google, Email and Guest",
+   "name": "entry screen shows \"Continue with Email\"",
+   "ok": true,
+   "detail": "['GContinue with GoogleThe quickest way. Google only tells us your name and email address.', 'Continue with EmailLog in, or create an account with your email address and a password.', 'Continue as GuestPlay straight away. Your progress is saved in this browser.', 'Log In', 'Create Account', 'Forgot Password']"
+  },
+  {
+   "group": "S10  Entry screen: only Google, Email and Guest",
+   "name": "entry screen shows \"Continue as Guest\"",
+   "ok": true,
+   "detail": "['GContinue with GoogleThe quickest way. Google only tells us your name and email address.', 'Continue with EmailLog in, or create an account with your email address and a password.', 'Continue as GuestPlay straight away. Your progress is saved in this browser.', 'Log In', 'Create Account', 'Forgot Password']"
+  },
+  {
+   "group": "S10  Entry screen: only Google, Email and Guest",
+   "name": "entry screen shows Log In, Create Account, Forgot Password",
+   "ok": true,
+   "detail": "['GContinue with GoogleThe quickest way. Google only tells us your name and email address.', 'Continue with EmailLog in, or create an account with your email address and a password.', 'Continue as GuestPlay straight away. Your progress is saved in this browser.', 'Log In', 'Create Account', 'Forgot Password']"
+  },
+  {
+   "group": "S10  Entry screen: only Google, Email and Guest",
+   "name": "no other provider is mentioned on the entry screen",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "S10  Entry screen: only Google, Email and Guest",
+   "name": "exactly three big sign-in choices",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "group": "S10  Entry screen: only Google, Email and Guest",
+   "name": "Google is enabled when the server says Google is on",
+   "ok": true,
+   "detail": "GContinue with GoogleThe quickest way. Google only tells us your name and email address."
+  },
+  {
+   "group": "S10  Entry screen: only Google, Email and Guest",
+   "name": "game has not started yet (the player chooses first)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S10  Entry screen: only Google, Email and Guest",
+   "name": "no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "S05  Google denied by the player / not configured in Supabase",
+   "name": "S05 denying Google brings the player back to the login screen, NOT signed in",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "S05  Google denied by the player / not configured in Supabase",
+   "name": "S05 ...the denial left no tokens or ?error= in the address bar",
+   "ok": true,
+   "detail": "http://127.0.0.1:8765/harness.html"
+  },
+  {
+   "group": "S05  Google denied by the player / not configured in Supabase",
+   "name": "S05 ...a plain message says the sign-in was cancelled and nothing changed",
+   "ok": true,
+   "detail": "The sign-in was cancelled, so nothing changed."
+  },
+  {
+   "group": "S05  Google denied by the player / not configured in Supabase",
+   "name": "S05 ...guest play works afterwards",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S05  Google denied by the player / not configured in Supabase",
+   "name": "S05 Google not enabled in Supabase: the button is disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S05  Google denied by the player / not configured in Supabase",
+   "name": "S05 ...and it says so plainly",
+   "ok": true,
+   "detail": "Google sign-in is not switched on for this game yet. Use your email, or play as a guest."
+  },
+  {
+   "group": "S05  Google denied by the player / not configured in Supabase",
+   "name": "S05 ...clicking it starts no login at all",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "S05  Google denied by the player / not configured in Supabase",
+   "name": "S05 guest still works when Google is off",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S05  Continue with Google (official Supabase OAuth, fake Google page)",
+   "name": "S05 Google button is enabled when the Supabase project says Google is on",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S05  Continue with Google (official Supabase OAuth, fake Google page)",
+   "name": "S05 the browser went to the Supabase authorize endpoint for provider=google",
+   "ok": true,
+   "detail": "[('GET', '/auth/v1/authorize?provider=google&redirect_to=http%3A%2F%2F127.0.0.1%3A8765%2Fharness.html&code_ch')]"
+  },
+  {
+   "group": "S05  Continue with Google (official Supabase OAuth, fake Google page)",
+   "name": "S05 the OAuth request uses PKCE (code_challenge, S256)",
+   "ok": true,
+   "detail": "['http://127.0.0.1:54399/auth/v1/authorize?provider=google&redirect_to=http%3A%2F%2F127.0.0.1%3A8765%2Fharness.html&code_challenge=JMVZBYpRWtN0xMY5onP7lIViWTw5ce4muZs-UGw29nc&code_challenge_method=s256&prompt=select_account']"
+  },
+  {
+   "group": "S05  Continue with Google (official Supabase OAuth, fake Google page)",
+   "name": "S05 redirect_to is this page on the approved origin",
+   "ok": true,
+   "detail": "['http://127.0.0.1:54399/auth/v1/authorize?provider=google&redirect_to=http%3A%2F%2F127.0.0.1%3A8765%2Fharness.html&code_challenge=JMVZBYpRWtN0xMY5onP7lIViWTw5ce4muZs-UGw29nc&code_challenge_method=s256&prompt=select_account']"
+  },
+  {
+   "group": "S05  Continue with Google (official Supabase OAuth, fake Google page)",
+   "name": "S05 only basic scopes: no gmail, drive, contacts, calendar in the request",
+   "ok": true,
+   "detail": "['http://127.0.0.1:54399/auth/v1/authorize?provider=google&redirect_to=http%3A%2F%2F127.0.0.1%3A8765%2Fharness.html&code_challenge=JMVZBYpRWtN0xMY5onP7lIViWTw5ce4muZs-UGw29nc&code_challenge_method=s256&prompt=select_account']"
+  },
+  {
+   "group": "S05  Continue with Google (official Supabase OAuth, fake Google page)",
+   "name": "S05 after Google the player is signed in",
+   "ok": true,
+   "detail": "{'identity': 'user:b5a983f0-f923-4255-bad2-a4ce9d581d30', 'email': 'player.google@example.test', 'status': 'pending', 'dirty': ['profile'], 'conflict': [], 'slots': {}, 'transfer': None, 'method': 'Google', 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "S05  Continue with Google (official Supabase OAuth, fake Google page)",
+   "name": "S05 the address bar is clean (no ?code=)",
+   "ok": true,
+   "detail": "http://127.0.0.1:8765/harness.html"
+  },
+  {
+   "group": "S05  Continue with Google (official Supabase OAuth, fake Google page)",
+   "name": "S05 the account row exists with a verified email",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S05  Continue with Google (official Supabase OAuth, fake Google page)",
+   "name": "S05 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "S10  Guest mode keeps working",
+   "name": "guest: game starts",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S10  Guest mode keeps working",
+   "name": "guest: chip says Guest",
+   "ok": true,
+   "detail": "Guest"
+  },
+  {
+   "group": "S10  Guest mode keeps working",
+   "name": "guest: no request to /auth/v1/token or /signup",
+   "ok": true,
+   "detail": "[('OPTIONS', '/auth/v1/settings'), ('GET', '/auth/v1/settings')]"
+  },
+  {
+   "group": "S10  Guest mode keeps working",
+   "name": "guest: progress survives a reload",
+   "ok": true,
+   "detail": "4321"
+  },
+  {
+   "group": "S10  Guest mode keeps working",
+   "name": "guest: entry screen is not shown again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S10  Guest mode keeps working",
+   "name": "guest: identity is \"guest\"",
+   "ok": true,
+   "detail": "guest"
+  },
+  {
+   "group": "S10  Guest mode keeps working",
+   "name": "guest: no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "S04  Password reset",
+   "name": "S04 a reset email (link + code) was sent",
+   "ok": true,
+   "detail": "{'to': 'reset.2dc21ec660@example.test', 'type': 'recovery', 'link': 'http://127.0.0.1:54399/auth/v1/verify?token=pkce_su7L-IQTIib6CQ&type=recovery&redirect_to=http%3A%2F%2F127.0.0.1%3A8765%2Fharness.html', 'code': '883243', 'at': 1796576556.431439}"
+  },
+  {
+   "group": "S04  Password reset",
+   "name": "S04 the reset email link points to the Supabase verify endpoint with a PKCE token",
+   "ok": true,
+   "detail": "http://127.0.0.1:54399/auth/v1/verify?token=pkce_su7L-IQTIib6CQ&type=recovery&redirect_to=http%3A%2F%2F127.0.0.1%3A8765%2Fharness.html"
+  },
+  {
+   "group": "S04  Password reset",
+   "name": "S04 a wrong code is refused with a clear message",
+   "ok": true,
+   "detail": "That code or link has expired or was already used. Ask for a new one."
+  },
+  {
+   "group": "S04  Password reset",
+   "name": "S04 the right code opens \"Choose a new password\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S04  Password reset",
+   "name": "S04 a weak new password is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S04  Password reset",
+   "name": "S04 after the new password is saved the player is in their account",
+   "ok": true,
+   "detail": "{'identity': 'user:ba2d5210-7ccc-430e-9786-7963754118cb', 'email': 'reset.2dc21ec660@example.test', 'status': 'pending', 'dirty': ['profile'], 'conflict': [], 'slots': {}, 'transfer': None, 'method': 'Email and password', 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "S04  Password reset",
+   "name": "S04 the OLD password no longer works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S04  Password reset",
+   "name": "S04 the NEW password works",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S04  Password reset",
+   "name": "S04 a reset code cannot be used a second time",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X10  Password rules on sign-up",
+   "name": "too short password is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X10  Password rules on sign-up",
+   "name": "common password is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X10  Password rules on sign-up",
+   "name": "password containing the email name is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X10  Password rules on sign-up",
+   "name": "different repeat is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X10  Password rules on sign-up",
+   "name": "password found in a (mocked) breach list is refused",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X10  Password rules on sign-up",
+   "name": "none of the refused passwords reached the server",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X10  Password rules on sign-up",
+   "name": "the breach check sends only a 5-character hash prefix, never the password",
+   "ok": true,
+   "detail": "['https://api.pwnedpasswords.com/range/0A295']"
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S01 sign-up shows \"Check your email\"",
+   "ok": true,
+   "detail": "\u00d7Your accountGContinue with Googleor with your emailLog inCreate accountCheck your emailWe sent a link to reg.0345c1479b@example.test. Open it to verify your address, then log in here. It can take a m"
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S01 an email with a code was \"sent\" by the server",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S01 the new account is NOT confirmed yet",
+   "ok": true,
+   "detail": "[(True,)]"
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S01 the password is not stored in plain text",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S02 login before verification is refused with a clear message",
+   "ok": true,
+   "detail": "This email address is not verified yet. Open the link we emailed you (or type the code from the email), or send it again. Send it again"
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S02 no game access without verification",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S02 verifying with the 6-digit code signs the player in",
+   "ok": true,
+   "detail": "{'identity': 'user:f075b537-161a-4555-90f8-66d971eb0fb0', 'email': 'reg.0345c1479b@example.test', 'status': 'pending', 'dirty': ['profile'], 'conflict': [], 'slots': {}, 'transfer': None, 'method': 'Email and password', 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S02 account email is verified on the server",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S03 chip shows a cloud state, not Guest",
+   "ok": true,
+   "detail": "Saving soon"
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S03 method is Email and password",
+   "ok": true,
+   "detail": "Email and password"
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S03 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S03 log in with email + password works on a clean browser",
+   "ok": true,
+   "detail": "{'identity': 'user:f075b537-161a-4555-90f8-66d971eb0fb0', 'email': 'reg.0345c1479b@example.test', 'status': 'saved', 'dirty': [], 'conflict': [], 'slots': {'profile': {'rev': 1, 'hash': 'ce28f398c4fbbe3a50b154c0597d8819dcadeb3f24ad42cf36c553c9259c2b08', 'at': 1796576561065}}, 'transfer': None, 'method': 'Email and password', 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "S01-S03  Register, verify the email, log in",
+   "name": "S03 the page URL carries no tokens or codes",
+   "ok": true,
+   "detail": "http://127.0.0.1:8765/harness.html"
+  },
+  {
+   "group": "S06  Sign out (this device) and sign out everywhere",
+   "name": "S06 signed in",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S06  Sign out (this device) and sign out everywhere",
+   "name": "S06 after sign out this browser plays as a guest",
+   "ok": true,
+   "detail": "('guest', 'Guest')"
+  },
+  {
+   "group": "S06  Sign out (this device) and sign out everywhere",
+   "name": "S06 the session was revoked on the server",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S06  Sign out (this device) and sign out everywhere",
+   "name": "S06 no login tokens are left in this browser",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S06  Sign out (this device) and sign out everywhere",
+   "name": "S06 the account progress is not shown to the next person (guest profile is fresh)",
+   "ok": true,
+   "detail": "{'id': 't-Fresh', 'city': 'Fresh', 'name': 'Team'}"
+  },
+  {
+   "group": "S14/X11  Wrong password, unknown address, account enumeration",
+   "name": "wrong password and unknown email give the same message",
+   "ok": true,
+   "detail": "('The email or password is not right. ', 'The email or password is not right. ')"
+  },
+  {
+   "group": "S14/X11  Wrong password, unknown address, account enumeration",
+   "name": "sign-up with an address that already has an account shows the normal \"Check your email\" page",
+   "ok": true,
+   "detail": "\u00d7Your accountGContinue with Googleor with your emailLog inCreate accountCheck your emailWe sent a link to enum.3e307a49d1@example.test. Open it to ver"
+  },
+  {
+   "group": "S14/X11  Wrong password, unknown address, account enumeration",
+   "name": "...and no email is sent to the real owner of the existing account",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "S14/X11  Wrong password, unknown address, account enumeration",
+   "name": "forgot-password gives the same answer for a known and an unknown address",
+   "ok": true,
+   "detail": "('If there is an account for enum.3e307a49d1@example.test, a link and a code to reset the password are on their way. It can take a minute, so check the spam folder too.', 'If there is an account for ghost.d36911e0dc@example.test, a link and a code to reset the password are on their way. It can take a minute, so check the spam folder too.')"
+  },
+  {
+   "group": "S14/X11  Wrong password, unknown address, account enumeration",
+   "name": "forgot-password sends a mail only for the real account",
+   "ok": true,
+   "detail": "[{'to': 'enum.3e307a49d1@example.test', 'type': 'recovery', 'link': 'http://127.0.0.1:54399/auth/v1/verify?token=pkce_W3di0oBew1QflA&type=recovery&redirect_to=http%3A%2F%2F127.0.0.1%3A8765%2Fharness.html', 'code': '353248', 'at': 1796576563.0417323}]"
+  },
+  {
+   "group": "S14  Repeated failed logins",
+   "name": "S14 five wrong passwords reach the server",
+   "ok": true,
+   "detail": "5"
+  },
+  {
+   "group": "S14  Repeated failed logins",
+   "name": "S14 the 6th attempt is stopped in the browser (even with the RIGHT password) with a wait time",
+   "ok": true,
+   "detail": "(5, 5, 'Too many attempts. Wait 20 seconds and try again. ')"
+  },
+  {
+   "group": "S14  Repeated failed logins",
+   "name": "S14 the brake survives a page reload (stored in the browser)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S14  Repeated failed logins",
+   "name": "S14 a server rate limit (429) shows a friendly message, no raw error",
+   "ok": true,
+   "detail": "Too many attempts. Wait a few minutes and try again. "
+  },
+  {
+   "group": "S14  Repeated failed logins",
+   "name": "S14 the raw server answer is not shown anywhere on screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S11  Existing account + guest progress: the player chooses, nothing is lost",
+   "name": "S11 existing account sign-in never creates an empty account: the player sees both versions",
+   "ok": true,
+   "detail": "Your account already has progressChoose what to keepBoth this device and your account have progress."
+  },
+  {
+   "group": "S11  Existing account + guest progress: the player chooses, nothing is lost",
+   "name": "S11 both versions are shown",
+   "ok": true,
+   "detail": "Your account already has progressChoose what to keepBoth this device and your account have progress. Pick which one to play for each part. The other one is not deleted: it is kept in your account's history or in this browser's recovery copies.Your team and collectionThis device (guest)Guest Hawks Team \u00b7 321 coins \u00b7 2 games \u00b7 6 playersYour accountCloud Club Team \u00b7 5,000 coins \u00b7 20 games \u00b7 6 players"
+  },
+  {
+   "group": "S11  Existing account + guest progress: the player chooses, nothing is lost",
+   "name": "S11 choosing the account version loads the cloud progress (5000 coins)",
+   "ok": true,
+   "detail": "5000"
+  },
+  {
+   "group": "S11  Existing account + guest progress: the player chooses, nothing is lost",
+   "name": "S11 the guest version is kept aside (not deleted)",
+   "ok": true,
+   "detail": "['guest']"
+  },
+  {
+   "group": "S11  Existing account + guest progress: the player chooses, nothing is lost",
+   "name": "S11 the server still holds the account progress (5000), unchanged",
+   "ok": true,
+   "detail": "(1, 5000, '1965d435db3a66ea666036efc39fe6f0572cfea565a3434d6f58b9ad3ac882ff', {'gp': 20, 'team': 'Cloud Club Team', 'coins': 5000, 'packs': 0, 'created': 1700000000000, 'players': 6, 'seasons': 0, 'updated': 1796576564983})"
+  },
+  {
+   "group": "S11  Existing account + guest progress: the player chooses, nothing is lost",
+   "name": "S11 choosing the guest version replaces the cloud version on purpose, and the cloud version stays in history",
+   "ok": true,
+   "detail": "((2, 321, 'e385445df4c7b0f8c3638dabe2bd33f2542589e2f535aea181733fb7d0a9d532', {'gp': 2, 'team': 'Guest Hawks Team', 'coins': 321, 'packs': 0, 'created': 1700000000000, 'players': 6, 'seasons': 0, 'updated': 1796576566628}), [(5000, 'transfer')])"
+  },
+  {
+   "group": "S11  \"Start fresh\" and \"Cancel\" never delete the guest progress",
+   "name": "S11 \"Start fresh\": the account starts empty, the guest progress is not uploaded",
+   "ok": true,
+   "detail": "('user:17a69297-ba86-46ca-9c63-a67e20dcb9ce', None)"
+  },
+  {
+   "group": "S11  \"Start fresh\" and \"Cancel\" never delete the guest progress",
+   "name": "S11 \"Start fresh\": the guest progress is still kept on this device",
+   "ok": true,
+   "detail": "['guest']"
+  },
+  {
+   "group": "S11  \"Start fresh\" and \"Cancel\" never delete the guest progress",
+   "name": "S11 after signing out, the guest progress (4242 coins) is back",
+   "ok": true,
+   "detail": "4242"
+  },
+  {
+   "group": "S11  \"Start fresh\" and \"Cancel\" never delete the guest progress",
+   "name": "S11 \"Cancel\": still the same guest, progress untouched",
+   "ok": true,
+   "detail": "(999, 'guest')"
+  },
+  {
+   "group": "S11  \"Start fresh\" and \"Cancel\" never delete the guest progress",
+   "name": "S11 \"Cancel\": the login that was started is ended (no session kept)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S11  Guest progress moved into a new account (with an interrupted upload)",
+   "name": "S11 the player is asked whether to bring the guest progress",
+   "ok": true,
+   "detail": "Welcome to your accountBring your guest progress with you?Your account is empty. Move the progress you played as a guest"
+  },
+  {
+   "group": "S11  Guest progress moved into a new account (with an interrupted upload)",
+   "name": "S11 after the move this browser still holds the guest progress (coins 1234)",
+   "ok": true,
+   "detail": "1234"
+  },
+  {
+   "group": "S11  Guest progress moved into a new account (with an interrupted upload)",
+   "name": "S11 with the connection down the progress is NOT lost: still on this device and marked as waiting",
+   "ok": true,
+   "detail": "(1234, ['profile'])"
+  },
+  {
+   "group": "S11  Guest progress moved into a new account (with an interrupted upload)",
+   "name": "S11 the guest copy is still kept in the safe store while the transfer is unconfirmed",
+   "ok": true,
+   "detail": "[('guest', None)]"
+  },
+  {
+   "group": "S11  Guest progress moved into a new account (with an interrupted upload)",
+   "name": "S11 the transfer is recorded as in progress",
+   "ok": true,
+   "detail": "{'uid': '914162eb-9ae2-4f6e-83db-d8a036fdca60', 'slots': ['profile'], 'startedAt': 1796576572827}"
+  },
+  {
+   "group": "S11  Guest progress moved into a new account (with an interrupted upload)",
+   "name": "S11 once the connection is back the server holds the guest progress (1234 coins)",
+   "ok": true,
+   "detail": "(1, 1234, 'b8d31fd384df20cd83ab13a39f57858c8ccb323bf99ba9bfb6ae9879ea85048a', {'gp': 3, 'team': 'Guest Hawks Team', 'coins': 1234, 'packs': 0, 'created': 1700000000000, 'players': 6, 'seasons': 0, 'updated': 1796576572265})"
+  },
+  {
+   "group": "S11  Guest progress moved into a new account (with an interrupted upload)",
+   "name": "S11 only now is the guest copy marked as transferred (kept, not deleted)",
+   "ok": true,
+   "detail": "[('guest', '914162eb-9ae2-4f6e-83db-d8a036fdca60')]"
+  },
+  {
+   "group": "S11  Guest progress moved into a new account (with an interrupted upload)",
+   "name": "S11 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 server errors show a \"cloud busy / retrying\" state, not a crash",
+   "ok": true,
+   "detail": "Cloud busy \u00b7 retrying"
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 local progress is kept and marked as waiting",
+   "ok": true,
+   "detail": "(1100, ['profile'])"
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 the server was not changed meanwhile",
+   "ok": true,
+   "detail": "(1, 1000, '05d53a2b73aa2cc73c7a4b95498c280f1d8e2c5b7902bf57cba5888bde6330fb', {'gp': 2, 'team': 'Account Team Team', 'coins': 1000, 'packs': 0, 'created': 1700000000000, 'players': 6, 'seasons': 0, 'updated': 1796576574878})"
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 when the cloud is back, the waiting progress uploads by itself (no duplicate, no loss)",
+   "ok": true,
+   "detail": "(2, 1100, 'dcb7e054a6bb56794cfe41b83bd7860d75333cd7bf6755d437195881f8b34436', {'gp': 3, 'team': 'Account Team Team', 'coins': 1100, 'packs': 0, 'created': 1700000000000, 'players': 6, 'seasons': 0, 'updated': 1796576574904})"
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 offline: the chip says offline and progress is kept on the device",
+   "ok": true,
+   "detail": "('Offline \u00b7 saved here', 1200)"
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 back online: the offline progress was uploaded",
+   "ok": true,
+   "detail": "(3, 1200, 'dd6c10a41f5418401ca879c4339f5478788f4be05056c25d213826f1074b7975', {'gp': 4, 'team': 'Account Team Team', 'coins': 1200, 'packs': 0, 'created': 1700000000000, 'players': 6, 'seasons': 0, 'updated': 1796576576495})"
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 login with the service down shows a plain \"no connection\" message",
+   "ok": true,
+   "detail": "No connection to the server. Check your internet connection and try again. "
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 the player can still play as a guest",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 login during a cloud outage: the player is told progress moves when the cloud is back",
+   "ok": true,
+   "detail": "['You are logged in, but the cloud cannot be reached right now. Keep playing: your progress moves to your account as soon as the connection is back.']"
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 ...the guest progress is untouched meanwhile",
+   "ok": true,
+   "detail": "(888, 'guest')"
+  },
+  {
+   "group": "S15  Network failures: nothing is lost, everything catches up",
+   "name": "S15 when the cloud is back, linking resumes and offers to move the progress",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 Alice can save her own progress",
+   "ok": true,
+   "detail": "(200, {'ok': True, 'revision': 1, 'sha256': '1265314b02a8bf44870b2153ae37ae8f1b4590c6cbf3a5f917339da7c85f6ff2', 'updated_at': '2026-12-06T19:02:59.283625+02:00'})"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 Bob's load_slots returns none of Alice's data",
+   "ok": true,
+   "detail": "(200, [])"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 Alice's load_slots returns her data",
+   "ok": true,
+   "detail": "(200, '[{\\'data\\': \\'{\"version\": 1, \"team\": {\"id\": \"t1\", \"city\": \"Alice FC\", \"name\": \"T\"}, \"roster\": {\"players\": [{\"id\": \"a\"}]}, \"coins\": 111, \"record\": {\"gp\": 3}, \"history\": [], \"packsOpened\": 0, \"created\": 1,')"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 Alice's second save works (a history row is created)",
+   "ok": true,
+   "detail": "(200, {'ok': True, 'revision': 2, 'sha256': '0c172564ff959725ace60e7500721fd1fa62d509e23fccb4603babccd4ec4ad5', 'updated_at': '2026-12-06T19:03:00.410478+02:00'})"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 Bob cannot list Alice's history",
+   "ok": true,
+   "detail": "(200, [])"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 Bob cannot restore from Alice's history",
+   "ok": true,
+   "detail": "(200, {'ok': False, 'reason': 'not_found'})"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 ...and Alice's save was not changed by that attempt",
+   "ok": true,
+   "detail": "((2, 222, '0c172564ff959725ace60e7500721fd1fa62d509e23fccb4603babccd4ec4ad5', {}), None)"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 Bob sees only his own purchases (none)",
+   "ok": true,
+   "detail": "(200, {'ledger': [], 'purchases': []})"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 none of the callable functions takes a user id argument",
+   "ok": true,
+   "detail": "[('list_save_history', 'p_slot text, p_limit integer DEFAULT 20'), ('save_slot', \"p_slot text, p_base_revision integer, p_data text, p_sha256 text, p_format_version integer, p_game_version text DEFAULT NULL::text, p_device_id text DEFAULT NULL::text, p_summary jsonb DEFAULT '{}'::jsonb, p_force boolean DEFAULT false, p_reason text DEFAULT NULL::text\"), ('touch_account', 'p_display_name text DEFAULT NULL::text, p_guest_linked boolean DEFAULT false'), ('get_client_policy', ''), ('load_slots', 'p_slots text[] DEFAULT NULL::text[], p_include_data boolean DEFAULT false'), ('restore_save_from_history', 'p_id bigint, p_base_revision integer'), ('my_purchases', '')]"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 load_slots refuses a caller with only the public key",
+   "ok": true,
+   "detail": "(401, \"{'code': '42501', 'details': None, 'hint': None, 'message': 'permission denied for function load_slots'}\")"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 save_slot refuses a caller with only the public key",
+   "ok": true,
+   "detail": "(401, \"{'code': '42501', 'details': None, 'hint': None, 'message': 'permission denied for function save_slot'}\")"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 my_purchases refuses a caller with only the public key",
+   "ok": true,
+   "detail": "(401, \"{'code': '42501', 'details': None, 'hint': None, 'message': 'permission denied for function my_purchases'}\")"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S12 list_save_history refuses a caller with only the public key",
+   "ok": true,
+   "detail": "(401, \"{'code': '42501', 'details': None, 'hint': None, 'message': 'permission denied for function list_save_history'}\")"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S13 a player cannot record a purchase (admin function refused)",
+   "ok": true,
+   "detail": "(403, \"{'code': '42501', 'details': None, 'hint': None, 'message': 'permission denied for function c2c_admin_record_purchase'}\")"
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S13 ...no coin ledger line was created",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S12  A player cannot reach another player's data",
+   "name": "S13 a player cannot refund a purchase",
+   "ok": true,
+   "detail": "(403, \"{'code': '42501', 'details': None, 'hint': None, 'message': 'permission denied for function c2c_admin_refund_purchase'}\")"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 negative coins are refused",
+   "ok": true,
+   "detail": "(200, \"{'ok': False, 'reason': 'invalid_values'}\")"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 coins above the 32-bit limit are refused",
+   "ok": true,
+   "detail": "(200, \"{'ok': False, 'reason': 'invalid_values'}\")"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 fractional coins are refused",
+   "ok": true,
+   "detail": "(200, \"{'ok': False, 'reason': 'invalid_values'}\")"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 text instead of a number is refused",
+   "ok": true,
+   "detail": "(200, \"{'ok': False, 'reason': 'invalid_values'}\")"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 data whose hash does not match is refused",
+   "ok": true,
+   "detail": "(200, \"{'ok': False, 'reason': 'hash_mismatch'}\")"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 a \"profile\" that is not a profile is refused",
+   "ok": true,
+   "detail": "(200, \"{'ok': False, 'reason': 'invalid_data'}\")"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 an unknown save slot is refused",
+   "ok": true,
+   "detail": "(200, \"{'ok': False, 'reason': 'bad_slot'}\")"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 nothing was stored by the refused attempts",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 a normal save is accepted",
+   "ok": true,
+   "detail": "{'ok': True, 'revision': 1, 'sha256': '7932504590a60d73a7e0853c85e9e068dde083720d64e9c6bcdeab0480e18a91', 'updated_at': '2026-12-06T19:03:08.290776+02:00'}"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 a stale-revision save (a \"replay\") is a conflict, not an overwrite",
+   "ok": true,
+   "detail": "{'current': {'format_version': 1, 'revision': 1, 'sha256': '7932504590a60d73a7e0853c85e9e068dde083720d64e9c6bcdeab0480e18a91', 'slot': 'profile', 'summary': {}, 'updated_at': '2026-12-06T19:03:08.290776+02:00'}, 'ok': False, 'reason': 'conflict'}"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 ...the stored save is unchanged",
+   "ok": true,
+   "detail": "(1, 100, '7932504590a60d73a7e0853c85e9e068dde083720d64e9c6bcdeab0480e18a91', {})"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 (limit) a large coin jump inside the save is accepted by the server but flagged for review",
+   "ok": true,
+   "detail": "({'ok': True, 'revision': 2, 'sha256': '3051a9fb4cf26c16bcd752caf861670c3f9405c8a761102b81cff0257fa4475c', 'updated_at': '2026-12-06T19:03:10.524387+02:00'}, 1, [(1,)])"
+  },
+  {
+   "group": "S13  Tampering with coins and purchases through manipulated requests",
+   "name": "S13 a signed-in player has no direct read/write access to the save, purchase or ledger tables",
+   "ok": true,
+   "detail": "[('select * from c2c.save_slots', '42501'), ('update c2c.save_slots set coins=999999999', '42501'), ('insert into c2c.coin_ledger(user_id, amount) values (gen_random_uuid(), 100)', '42501'), ('delete from c2c.purchases', '42501')]"
+  },
+  {
+   "group": "S07  Session refresh and token rotation",
+   "name": "S07 an expired access token is renewed with the refresh token after a reload",
+   "ok": true,
+   "detail": "[('OPTIONS', '/auth/v1/settings'), ('POST', '/auth/v1/token?grant_type=refresh_token'), ('GET', '/auth/v1/settings'), ('POST', '/auth/v1/token?grant_type=refresh_token'), ('POST', '/auth/v1/token?grant_type=refresh_token'), ('POST', '/rest/v1/rpc/get_client_policy'), ('OPTIONS', '/auth/v1/token?grant_type=refresh_token'), ('POST', '/auth/v1/token?grant_type=refresh_token'), ('OPTIONS', '/rest/v1/rpc/load_slots'), ('POST', '/rest/v1/rpc/load_slots'), ('POST', '/auth/v1/token?grant_type=refresh_token'), ('POST', '/rest/v1/rpc/my_purchases')]"
+  },
+  {
+   "group": "S07  Session refresh and token rotation",
+   "name": "S07 the refresh token was rotated (a new one is stored)",
+   "ok": true,
+   "detail": "('7tSfMIxtfJolCEXm', 'kePOKN18zpa_ftIG')"
+  },
+  {
+   "group": "S07  Session refresh and token rotation",
+   "name": "S07 the player is still logged in without typing anything",
+   "ok": true,
+   "detail": "('user:1b48f89b-dc5d-4419-8202-085a5bd75ae5', 'Saved to cloud')"
+  },
+  {
+   "group": "S07  Session refresh and token rotation",
+   "name": "S07 the session object keeps a valid expiry",
+   "ok": true,
+   "detail": "1796576598"
+  },
+  {
+   "group": "S07  Session refresh and token rotation",
+   "name": "S07 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "S08  A revoked session stops saving, keeps local progress, and recovers after login",
+   "name": "S08 after revocation the chip asks to log in again",
+   "ok": true,
+   "detail": "Log in again"
+  },
+  {
+   "group": "S08  A revoked session stops saving, keeps local progress, and recovers after login",
+   "name": "S08 a banner explains the login ended and local progress is safe",
+   "ok": true,
+   "detail": "Your login has ended. Log in again to keep saving to the cloud (your progress is safe on this device).Log in\u00d7"
+  },
+  {
+   "group": "S08  A revoked session stops saving, keeps local progress, and recovers after login",
+   "name": "S08 the server did NOT accept anything after revocation",
+   "ok": true,
+   "detail": "(1, 1000, 'dffdc998466eb93b80ea8a9918c8da778d3c855ddba8865601ec28713ab12b79', {'gp': 2, 'team': 'Account Team Team', 'coins': 1000, 'packs': 0, 'created': 1700000000000, 'players': 6, 'seasons': 0, 'updated': 1796576601115})"
+  },
+  {
+   "group": "S08  A revoked session stops saving, keeps local progress, and recovers after login",
+   "name": "S08 progress on this device is intact",
+   "ok": true,
+   "detail": "1500"
+  },
+  {
+   "group": "S08  A revoked session stops saving, keeps local progress, and recovers after login",
+   "name": "S08 the unsaved change is remembered (waiting to upload)",
+   "ok": true,
+   "detail": "['profile']"
+  },
+  {
+   "group": "S08  A revoked session stops saving, keeps local progress, and recovers after login",
+   "name": "S08 after logging in again the waiting progress is uploaded",
+   "ok": true,
+   "detail": "(2, 1500, 'cf55efe5908710b37b6724ff8b7322398c946d1e29972f50a859fccbf81ab44a', {'gp': 3, 'team': 'Account Team Team', 'coins': 1500, 'packs': 0, 'created': 1700000000000, 'players': 6, 'seasons': 0, 'updated': 1796576601145})"
+  },
+  {
+   "group": "S08  A revoked session stops saving, keeps local progress, and recovers after login",
+   "name": "S08 same account, no new empty account was created",
+   "ok": true,
+   "detail": "user:b6f5d76d-2e40-4983-89fb-ffd54212f747"
+  },
+  {
+   "group": "S09  Login from another device loads the cloud progress; two devices never overwrite silently",
+   "name": "S09 device B (empty browser) loads the progress saved by device A",
+   "ok": true,
+   "detail": "(777, {'id': 't-Device A Club', 'city': 'Device A Club', 'name': 'Team'})"
+  },
+  {
+   "group": "S09  Login from another device loads the cloud progress; two devices never overwrite silently",
+   "name": "S09 same account id on both devices",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S09  Login from another device loads the cloud progress; two devices never overwrite silently",
+   "name": "S09 no second (empty) cloud save was created",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "S09  Login from another device loads the cloud progress; two devices never overwrite silently",
+   "name": "S09 device B is told about the conflict instead of overwriting",
+   "ok": true,
+   "detail": "Choose a version"
+  },
+  {
+   "group": "S09  Login from another device loads the cloud progress; two devices never overwrite silently",
+   "name": "S09 the cloud still holds device A's newer progress (nothing was overwritten)",
+   "ok": true,
+   "detail": "(2, 900, '468b5ccbd4de984c9dc3a8c951e490a1b6c31db4f4032ae56ddfa6393bb2e83d', {'gp': 5, 'team': 'Device A Club Team', 'coins': 900, 'packs': 0, 'created': 1700000000000, 'players': 6, 'seasons': 0, 'updated': 1796576604304})"
+  },
+  {
+   "group": "S09  Login from another device loads the cloud progress; two devices never overwrite silently",
+   "name": "S09 after choosing, device B's version is saved",
+   "ok": true,
+   "detail": "(3, 800, '581a22690ca60db497c4d1888f63c621a5ce4babc91de0eebf4e4ef831c7dec8', {'gp': 5, 'team': 'Device B Club Team', 'coins': 800, 'packs': 0, 'created': 1700000000000, 'players': 6, 'seasons': 0, 'updated': 1796576605857})"
+  },
+  {
+   "group": "S09  Login from another device loads the cloud progress; two devices never overwrite silently",
+   "name": "S09 device A's version is kept in the history (nothing deleted)",
+   "ok": true,
+   "detail": "[(777, 'replaced'), (900, 'forced')]"
+  },
+  {
+   "group": "X05  \"Confirm email\" switched OFF on the server: sign-up is paused, self-check says FAIL",
+   "name": "X05 the sign-up form tells the player account creation is paused (not safe yet)",
+   "ok": true,
+   "detail": "\u00d7Your accountGContinue with Googleor with your emailLog inCreate accountCreating accounts is paused: email verification is switched off on the server, so it is not safe yet. (Owner: turn on \"Confirm email\" in Supabase, see the setup guide.)EmailPasswordAt least 10 characters. Three or four words in "
+  },
+  {
+   "group": "X05  \"Confirm email\" switched OFF on the server: sign-up is paused, self-check says FAIL",
+   "name": "X05 the \"Create account\" button is disabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X05  \"Confirm email\" switched OFF on the server: sign-up is paused, self-check says FAIL",
+   "name": "X05 nothing is sent to the server",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X05  \"Confirm email\" switched OFF on the server: sign-up is paused, self-check says FAIL",
+   "name": "X05 the security self-check shows FAIL for \"Email verification is required\"",
+   "ok": true,
+   "detail": "[{'area': 'Supabase', 'check': 'Email verification is required for new accounts', 'status': 'FAIL', 'detail': '\"Confirm email\" is OFF', 'fix': 'Supabase > Authentication > Providers > Email > turn ON \"Confirm email\".'}]"
+  },
+  {
+   "group": "X05  \"Confirm email\" switched OFF on the server: sign-up is paused, self-check says FAIL",
+   "name": "X05 the security self-check shows FAIL when anonymous sign-ins are on",
+   "ok": true,
+   "detail": "[{'area': 'Supabase', 'check': 'Anonymous sign-ins are off (guests stay on the device)', 'status': 'FAIL', 'detail': 'ON', 'fix': 'Supabase > Authentication > Sign In / Providers > turn OFF \"Allow anonymous sign-ins\".'}]"
+  },
+  {
+   "group": "X24  Opening the game while the server cannot be reached (token already expired)",
+   "name": "X24 still the same account, progress intact",
+   "ok": true,
+   "detail": "('user:e2d24e60-ea67-4ed3-8e18-ffdd75390a10', 2100)"
+  },
+  {
+   "group": "X24  Opening the game while the server cannot be reached (token already expired)",
+   "name": "X24 the chip says offline / waiting, NOT \"log in again\" (the login did not end, the network is down)",
+   "ok": true,
+   "detail": "Offline \u00b7 saved here"
+  },
+  {
+   "group": "X24  Opening the game while the server cannot be reached (token already expired)",
+   "name": "X24 no \"your login has ended\" banner is shown for a plain network outage",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X24  Opening the game while the server cannot be reached (token already expired)",
+   "name": "X24 when the network is back the session is renewed by itself and the waiting progress uploads",
+   "ok": true,
+   "detail": "(2, 2100, '9fae37e7207bb3adc3daf2d4dc88267926f07ef19885dd73a48d8d9b1603e7ba', {'gp': 4, 'team': 'Account Team Team', 'coins': 2100, 'packs': 0, 'created': 1700000000000, 'players': 6, 'seasons': 0, 'updated': 1796576614976})"
+  },
+  {
+   "group": "X09  CAPTCHA: the token is required, sent to Supabase, and single-use",
+   "name": "X09 without solving the check, login is stopped in the browser",
+   "ok": true,
+   "detail": "('Complete the security check first.', [])"
+  },
+  {
+   "group": "X09  CAPTCHA: the token is required, sent to Supabase, and single-use",
+   "name": "X09 a rejected token gives a plain message",
+   "ok": true,
+   "detail": "The security check did not pass. Complete it again and retry. "
+  },
+  {
+   "group": "X09  CAPTCHA: the token is required, sent to Supabase, and single-use",
+   "name": "X09 the used token is not reused: the player must solve it again",
+   "ok": true,
+   "detail": "Complete the security check first."
+  },
+  {
+   "group": "X09  CAPTCHA: the token is required, sent to Supabase, and single-use",
+   "name": "X09 with a good token the login succeeds",
+   "ok": true,
+   "detail": "{'identity': 'user:11adee15-b3d1-449f-a3d5-8b237bdd7a23', 'email': 'cap.ca82aa3be1@example.test', 'status': 'pending', 'dirty': ['profile'], 'conflict': [], 'slots': {}, 'transfer': None, 'method': 'Email and password', 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "X02  Unsafe configuration switches accounts off instead of leaking",
+   "name": "X02 a service_role JWT key: accounts are switched off and the game starts as a guest",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': False, 'problems': ['key']}"
+  },
+  {
+   "group": "X02  Unsafe configuration switches accounts off instead of leaking",
+   "name": "X02 a service_role JWT key: the key is never sent anywhere",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X02  Unsafe configuration switches accounts off instead of leaking",
+   "name": "X02 a service_role JWT key: no key text is shown to the player",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X02  Unsafe configuration switches accounts off instead of leaking",
+   "name": "X02 a service_role JWT key: the account window explains why, in plain words",
+   "ok": true,
+   "detail": "Online accounts are not availableThe key in this game has the role \"service_role\", which is NOT the public key. It was NOT used. Replace it with the public (anon / publishable) key and rotate the expo"
+  },
+  {
+   "group": "X02  Unsafe configuration switches accounts off instead of leaking",
+   "name": "X02 an sb_secret_ key: accounts are switched off and the game starts as a guest",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': False, 'problems': ['key']}"
+  },
+  {
+   "group": "X02  Unsafe configuration switches accounts off instead of leaking",
+   "name": "X02 an sb_secret_ key: the key is never sent anywhere",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X02  Unsafe configuration switches accounts off instead of leaking",
+   "name": "X02 an sb_secret_ key: no key text is shown to the player",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X02  Unsafe configuration switches accounts off instead of leaking",
+   "name": "X02 an sb_secret_ key: the account window explains why, in plain words",
+   "ok": true,
+   "detail": "Online accounts are not availableThe key in this game is a PRIVATE key (sb_secret_...). It was NOT used. Replace it with the public key (sb_publishable_... or the \"anon\" key) and rotate the private ke"
+  },
+  {
+   "group": "X02  Unsafe configuration switches accounts off instead of leaking",
+   "name": "X02 a page served over plain http (not localhost) cannot log in",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': False, 'problems': ['http']}"
+  },
+  {
+   "group": "X02  Unsafe configuration switches accounts off instead of leaking",
+   "name": "X02 a non-https Supabase address is refused",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': False, 'problems': ['url']}"
+  },
+  {
+   "group": "X02/S10  Shipped as-is (empty config): guest only, no login screen, no network",
+   "name": "game starts immediately with no login screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X02/S10  Shipped as-is (empty config): guest only, no login screen, no network",
+   "name": "chip says Guest",
+   "ok": true,
+   "detail": "Guest"
+  },
+  {
+   "group": "X02/S10  Shipped as-is (empty config): guest only, no login screen, no network",
+   "name": "the account window says online accounts are not switched on in this copy",
+   "ok": true,
+   "detail": "Online accounts are not availableOnline accounts are not switched on in this copy of the game.You can keep playing as a guest. Your progress is saved in this browser."
+  },
+  {
+   "group": "X02/S10  Shipped as-is (empty config): guest only, no login screen, no network",
+   "name": "no request was made to any Supabase address",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X02/S10  Shipped as-is (empty config): guest only, no login screen, no network",
+   "name": "status reports accounts=false",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X02/S10  Shipped as-is (empty config): guest only, no login screen, no network",
+   "name": "no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X07  The game inside another site's frame cannot be used to log in",
+   "name": "X07 in a foreign frame the login is switched off",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': False, 'problems': ['frame']}"
+  },
+  {
+   "group": "X07  The game inside another site's frame cannot be used to log in",
+   "name": "X07 no login screen is shown in the frame",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X07  The game inside another site's frame cannot be used to log in",
+   "name": "X07 no request reached the Supabase project from the frame",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X07  The game inside another site's frame cannot be used to log in",
+   "name": "X07 a site listed in allowEmbeddingFrom may show the login",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X22  Hostile text in an email address or a team name is shown as text, never run",
+   "name": "X22 an email address with HTML in it is shown as plain text",
+   "ok": true,
+   "detail": "None"
+  },
+  {
+   "group": "X22  Hostile text in an email address or a team name is shown as text, never run",
+   "name": "X22 a team name with HTML is shown as plain text in the transfer dialog",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X22  Hostile text in an email address or a team name is shown as text, never run",
+   "name": "X22 ...and in the account window",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Even if Supabase has other providers switched on, the game offers none of them",
+   "name": "entry screen has no Facebook/Apple/Microsoft entry even when enabled on the server",
+   "ok": true,
+   "detail": "gcontinue with googlethe quickest way. google only tells us your name and email address.continue with emaillog in, or create an account with your email address and a password.continue as guestplay str"
+  },
+  {
+   "group": "X01  Even if Supabase has other providers switched on, the game offers none of them",
+   "name": "the security self-check reports the extra providers as FAIL",
+   "ok": true,
+   "detail": "[{'area': 'Supabase', 'check': 'No other login provider is switched on (no Apple, Facebook, Microsoft ...)', 'status': 'FAIL', 'detail': 'ON: apple, azure, facebook', 'fix': 'Switch these providers OFF in Supabase > Authentication > Providers.'}]"
+  },
+  {
+   "group": "X01  Even if Supabase has other providers switched on, the game offers none of them",
+   "name": "...and tells the owner how to switch them off",
+   "ok": true,
+   "detail": "[{'area': 'Supabase', 'check': 'No other login provider is switched on (no Apple, Facebook, Microsoft ...)', 'status': 'FAIL', 'detail': 'ON: apple, azure, facebook', 'fix': 'Switch these providers OFF in Supabase > Authentication > Providers.'}]"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "exactly one OAuth call exists in the game (outside the library)",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "...and its provider is \"google\"",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithIdToken: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithSSO: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInAnonymously: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithOtp: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithWeb3: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls linkIdentity: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithPhone: 0 time(s)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "game code calls signInWithOAuth: 1 time(s)",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "no other provider name is used as a provider in the account module",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "no \"Continue with <other provider>\" text anywhere in the game",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "the Google button text exists",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "the account module defines the three entry buttons (Google, Email, Guest)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "no JWT-shaped key is hard-coded anywhere in the built file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "no Google OAuth client secret (GOCSPX-...) in the built file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "no database connection string or service key in the built file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "the shipped config block holds no private key: the key is empty or a public sb_publishable_ key, the address is empty or a bare https Supabase address, and they come as a pair",
+   "ok": true,
+   "detail": "window.C2C_CONFIG=window.C2C_CONFIG||{\"supabaseUrl\":\"https://fnywotjyvklkgvqggsgi.supabase.co\",\"supabaseKey\":\"sb_publishable_vgx73368bZ6Y9UVIrkbzbA_yHg3reFx\",\"siteUrl\":\"\",\"multiplayerUrl\":\"\",\"paymentsEnabled\":false,\"gameVersion\":\"v43\",\"env\":\"production\",\"googleLogin\":true,\"emailCodes\":true,\"password"
+  },
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "name": "the module never writes a password to storage",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X23  The existing save protection still works with the new account layer",
+   "name": "X23 writing a damaged profile is refused",
+   "ok": true,
+   "detail": "C2CSaveRefused"
+  },
+  {
+   "group": "X23  The existing save protection still works with the new account layer",
+   "name": "X23 ...the good profile is still there",
+   "ok": true,
+   "detail": "1500"
+  },
+  {
+   "group": "X23  The existing save protection still works with the new account layer",
+   "name": "X23 a normal save is accepted",
+   "ok": true,
+   "detail": "ok"
+  },
+  {
+   "group": "X23  The existing save protection still works with the new account layer",
+   "name": "X23 recovery copies are kept before a save is replaced",
+   "ok": true,
+   "detail": "2"
+  },
+  {
+   "group": "X13  Security self-check (what a visitor with only the public key can see)",
+   "name": "X13 well-configured project: no FAIL rows (page over localhost counts as secure context)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "X13  Security self-check (what a visitor with only the public key can see)",
+   "name": "X13 ...it checked: verification, providers, anonymous sign-in, anonymous RPC access, table exposure",
+   "ok": true,
+   "detail": "['Served over HTTPS (or localhost)', \"Not shown inside another site's frame\", 'Security headers come from the web host', 'Supabase address and public key are set', 'The key in the page is the PUBLIC key', 'siteUrl is set', 'The project answers (auth settings readable)', 'Email verification is required for new accounts', 'Google sign-in', 'No other login provider is switched on (no Apple, Facebook, Microsoft ...)', 'Anonymous sign-ins are off (guests stay on the device)', 'New sign-ups', 'Not-signed-in visitors cannot call the save functions', 'No table can be READ by someone who only has the public key', 'Tables visible to the public key', 'Signed-in checks']"
+  },
+  {
+   "group": "X13  Security self-check (what a visitor with only the public key can see)",
+   "name": "X13 the result says it is not a guarantee",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X13  Security self-check (what a visitor with only the public key can see)",
+   "name": "X13 a public table readable with the public key is reported as FAIL, by name",
+   "ok": true,
+   "detail": "[{'area': 'Server', 'check': 'No table can be READ by someone who only has the public key', 'status': 'FAIL', 'detail': 'readable by anyone: leaky_demo', 'fix': 'Run supabase/00_audit_readonly.sql, then 02_hardening.sql: turn Row Level Security on for these tables.'}]"
+  },
+  {
+   "group": "X12  \"Sign out on all devices\" ends the other device's login too",
+   "name": "X12 two devices are logged in (two sessions on the server)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X12  \"Sign out on all devices\" ends the other device's login too",
+   "name": "X12 all sessions of the account were ended on the server",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X12  \"Sign out on all devices\" ends the other device's login too",
+   "name": "X12 the other device can no longer save to the cloud and asks to log in again",
+   "ok": true,
+   "detail": "Log in again"
+  },
+  {
+   "group": "X12  \"Sign out on all devices\" ends the other device's login too",
+   "name": "X12 nothing from the ended session reached the server",
+   "ok": true,
+   "detail": "(1, 500, '11e17818a401b734c84823cadc943ce0c8344d6c28018af9a71f78a7d3d420ba', {'gp': 0, 'team': 'Fresh Team', 'coins': 500, 'packs': 0, 'created': 1700000000000, 'players': 3, 'seasons': 0, 'updated': 1796576641366})"
+  },
+  {
+   "group": "X08  Two tabs: a change of account in one tab is picked up by the other",
+   "name": "X08 the other tab reloaded by itself after the account changed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X08  Two tabs: a change of account in one tab is picked up by the other",
+   "name": "X08 both tabs now show the same account identity",
+   "ok": true,
+   "detail": "('user:de9890fb-7eeb-487b-9999-22dd9aeec2f0', 'user:de9890fb-7eeb-487b-9999-22dd9aeec2f0')"
+  },
+  {
+   "group": "X08  Two tabs: a change of account in one tab is picked up by the other",
+   "name": "X08 the other tab shows the moved progress (600 coins), not its old guest copy",
+   "ok": true,
+   "detail": "600"
+  },
+  {
+   "group": "X03/X04  Login tokens and codes placed in the address are never trusted",
+   "name": "X03 a link with ready-made tokens (implicit style) does not sign anyone in",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "X03/X04  Login tokens and codes placed in the address are never trusted",
+   "name": "X03 the tokens are removed from the address bar immediately",
+   "ok": true,
+   "detail": "http://127.0.0.1:8765/harness.html"
+  },
+  {
+   "group": "X03/X04  Login tokens and codes placed in the address are never trusted",
+   "name": "X03 no session was stored from that link",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X03/X04  Login tokens and codes placed in the address are never trusted",
+   "name": "X03 the player is told the link is from an older version and cannot be used",
+   "ok": true,
+   "detail": "That link is from an older version of the game and cannot be used. Ask for a new one from the login screen."
+  },
+  {
+   "group": "X03/X04  Login tokens and codes placed in the address are never trusted",
+   "name": "X04 a forged ?code= does not sign anyone in",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "X03/X04  Login tokens and codes placed in the address are never trusted",
+   "name": "X04 the code is removed from the address bar",
+   "ok": true,
+   "detail": "http://127.0.0.1:8765/harness.html"
+  },
+  {
+   "group": "X03/X04  Login tokens and codes placed in the address are never trusted",
+   "name": "X04 the player gets the plain \"different browser\" explanation",
+   "ok": true,
+   "detail": "That sign-in link was opened in a different browser than the one that asked for it (or it expired). Start again here, or use the 6-digit code from the email."
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 the real game reloads into the account",
+   "ok": true,
+   "detail": "{'identity': 'user:f487e3b3-6b8d-4a47-a43b-33bf2f985d9a', 'email': 'real.e71557c195@example.test', 'status': 'saved', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': 'Email and password', 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 the game's profile, settings and extras reached the server",
+   "ok": true,
+   "detail": "['extras', 'profile', 'settings']"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 the real profile passes every server check (shape, size, hash, coin range)",
+   "ok": true,
+   "detail": "('profile', 1, 2000, 33032, {'gp': 0, 'team': 'Des Moines Blizzard', 'coins': 2000, 'packs': 0, 'created': 1796576656397, 'players': 22, 'seasons': 0, 'updated': 1796576656533})"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 chip shows the cloud state",
+   "ok": true,
+   "detail": "Saved to cloud"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 the second device reaches the game (menu or first-launch screen) after logging in",
+   "ok": true,
+   "detail": "{'chip': True, 'play': False}"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 the first-launch choice made on device 1 follows the account (not asked again on device 2)",
+   "ok": true,
+   "detail": "{'chip': True, 'play': False}"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 another device logging in gets the same team from the cloud",
+   "ok": true,
+   "detail": "({'id': 'USR', 'city': 'Des Moines', 'name': 'Blizzard', 'abbr': 'DSM', 'country': 'USA', 'custom': True, 'colors': {'primary': '#5c1a1b', 'secondary': '#d9d4c7', 'tertiary': '#1b1b1b'}, 'logo': {'shape': 'shield', 'icon': 'snowflake', 'fg': '#d9d4c7', 'bg': '#5c1a1b', 'ring': '#1b1b1b', 'imageColors': {}, 'paint': {}}, 'logoImage': None, 'extraLogos': {'shoulders': {'use': 'off', 'kind': 'design', 'design': None, 'image': None}, 'pants': {'use': 'main', 'kind': 'design', 'design': None, 'image': None, 'leg': 'L'}}, 'home': {'pattern': 'classic', 'base': '#5c1a1b', 'stripe1': '#d9d4c7', 'stripe2': '#1b1b1b', 'sleeve': '#5c1a1b', 'shoulder': '#5c1a1b', 'number': '#d9d4c7', 'outline': '#1b1b1b', 'name': '#d9d4c7', 'pants': '#17181b', 'pantsStripe': '#d9d4c7', 'socks': '#5c1a1b', 'sock1': '#d9d4c7', 'sock2': '#1b1b1b', 'helmet': '#17181b', 'gloves': '#17181b', 'glovesCuff': '#5c1a1b'}, 'awa"
+  },
+  {
+   "group": "R03  Real game file: log in, the game's own save is stored in the cloud and passes server checks",
+   "name": "R03 no uncaught page errors on either device",
+   "ok": true,
+   "detail": "([], [])"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the settings line is present and readable",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the address is a bare https Supabase address",
+   "ok": true,
+   "detail": "https://fnywotjyvklkgvqggsgi.supabase.co"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the key in the file is a public key (sb_publishable_...), not a private one",
+   "ok": true,
+   "detail": "sb_publishable_vgx..."
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 production mode, payments off, version v43",
+   "ok": true,
+   "detail": "{'supabaseUrl': 'https://fnywotjyvklkgvqggsgi.supabase.co', 'supabaseKey': 'sb_publishable_vgx73368bZ6Y9UVIrkbzbA_yHg3reFx', 'siteUrl': '', 'multiplayerUrl': '', 'paymentsEnabled': False, 'gameVersion': 'v43', 'env': 'production', 'googleLogin': True, 'emailCodes': True, 'passwordBreachCheck': True, 'captcha': None, 'allowEmbeddingFrom': []}"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the page runs with the address from the file",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 accounts are on by the file's own settings (accounts=true)",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': True, 'problems': []}"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 server unreachable: the game still plays as a guest (the chip says Guest)",
+   "ok": true,
+   "detail": "Guest"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the game tried to reach no outside address except your Supabase project (and the font files it already used)",
+   "ok": true,
+   "detail": "['fnywotjyvklkgvqggsgi.supabase.co', 'fonts.googleapis.com']"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 the game did try the project address (it is really wired to it)",
+   "ok": true,
+   "detail": "['fnywotjyvklkgvqggsgi.supabase.co', 'fonts.googleapis.com']"
+  },
+  {
+   "group": "R06  Real game file exactly as delivered: its own settings line; the Supabase address is unreachable on purpose",
+   "name": "R06 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R01  Real game file, shipped config (no keys): plays as a guest, no login screen",
+   "name": "R01 the game's own first screen appears; no login screen without keys",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R01  Real game file, shipped config (no keys): plays as a guest, no login screen",
+   "name": "R01 account features are off (accounts=false), guest identity",
+   "ok": true,
+   "detail": "{'identity': 'guest', 'email': None, 'status': 'guest', 'dirty': [], 'conflict': [], 'slots': {}, 'transfer': None, 'method': None, 'accounts': False, 'problems': []}"
+  },
+  {
+   "group": "R01  Real game file, shipped config (no keys): plays as a guest, no login screen",
+   "name": "R01 the Account chip shows Guest in the real menu",
+   "ok": true,
+   "detail": "Guest"
+  },
+  {
+   "group": "R01  Real game file, shipped config (no keys): plays as a guest, no login screen",
+   "name": "R01 no request was made to any Supabase address",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R01  Real game file, shipped config (no keys): plays as a guest, no login screen",
+   "name": "R01 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 the real game offers to bring the guest progress along",
+   "ok": true,
+   "detail": "Welcome to your accountBring your guest progress with you?Your account is empty. Move the progress you played as a guest into it, so it is saved in th"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 the dialog names the guest team and coin count",
+   "ok": true,
+   "detail": "Welcome to your accountBring your guest progress with you?Your account is empty. Move the progress you played as a guest into it, so it is saved in the cloud and you can play it on any device.On this device (guest)Des Moines Blizzard \u00b7 3,333 coins \u00b7 0 games \u00b7 22 playersA copy of the guest progress a"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 after the move the game goes straight to its menu (the guest had already chosen Play Now on this device)",
+   "ok": true,
+   "detail": "{'chip': True, 'play': False}"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 the server holds the guest's real profile (3333 coins, same team)",
+   "ok": true,
+   "detail": "(1, 3333, '6fb22cb6b89a5a30d94a266812f09d490eade1e8f201c9c8f0b1b9f2f3ce16e2', {'gp': 0, 'team': 'Des Moines Blizzard', 'coins': 3333, 'packs': 2, 'created': 1796576980677, 'players': 22, 'seasons': 0, 'updated': 1796577037189})"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 the game now plays the moved progress",
+   "ok": true,
+   "detail": "(3333, 2)"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 the guest copy stays in the safe store, marked as transferred",
+   "ok": true,
+   "detail": "[('guest', '0b3e88aa-8f6a-421f-a69e-6bd6a17e4ca8')]"
+  },
+  {
+   "group": "R04  Real game file: guest progress moved into a new account",
+   "name": "R04 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 the real game shows: Google, Email, Guest, Log In, Create Account, Forgot Password",
+   "ok": true,
+   "detail": "['GContinue with GoogleThe quickest way. Google only tells us your name and email address.', 'Continue with EmailLog in, or create an account with your email address and a password.', 'Continue as GuestPlay straight away. Your progress is saved in this browser.', 'Log In', 'Create Account', 'Forgot Password']"
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 the game logo is used on the login screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 the game's own screens did not start behind the login screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 guest: the real menu opens and the chip says Guest",
+   "ok": true,
+   "detail": "Guest"
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 after a reload the login screen is not shown again (the choice is remembered)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "group": "R02  Real game file with keys: login screen first, guest works, not shown again",
+   "name": "R02 no uncaught page errors",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 the policy has the protective parts (no remote scripts, no framing, no plugins, limited connections)",
+   "ok": true,
+   "detail": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 login and cloud save work under the policy (the policy lets the game talk to Supabase)",
+   "ok": true,
+   "detail": "['extras', 'profile', 'settings']"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 nothing the game or the account layer needs was blocked by the policy",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 no uncaught page errors under the policy",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 the browser refuses a connection to an address that is not on the list",
+   "ok": true,
+   "detail": "('blocked: Failed to fetch', [{'d': 'connect-src', 'b': 'https://example.invalid/steal?x=1', 's': '', 'l': 1, 'sample': ''}])"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 the browser refuses a script from another website",
+   "ok": true,
+   "detail": "('blocked', [{'d': 'connect-src', 'b': 'https://example.invalid/steal?x=1', 's': '', 'l': 1, 'sample': ''}, {'d': 'script-src-elem', 'b': 'https://example.invalid/x.js', 's': '', 'l': 1, 'sample': ''}])"
+  },
+  {
+   "group": "R05  Real game file served WITH the security headers that hosting/make_hosting_files.py writes",
+   "name": "R05 the game does not load inside another site's frame (frame-ancestors / X-Frame-Options)",
+   "ok": true,
+   "detail": "['']"
+  }
+ ],
+ "amended": [
+  {
+   "group": "X01  Only Google, Email+Password and Guest exist in the code",
+   "first_run_failed_check": "the shipped config block has EMPTY url and key (the owner fills in the public key)",
+   "why": "it expected the game file to carry no Supabase address or key, but the file is now connected to your project, so it carries the public address and the public key.",
+   "change": "the check now accepts exactly that (empty, or a bare https Supabase address with an sb_publishable_ key, as a pair) and still refuses anything private.",
+   "rerun": "that test was run again on its own against the final file: 19 of 19 passed. Every other check comes from the full run, which passed.",
+   "rerun_total": 19,
+   "rerun_passed": 19
+  }
+ ]
+}

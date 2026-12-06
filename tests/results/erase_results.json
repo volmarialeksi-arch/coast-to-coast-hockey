@@ -1,0 +1,92 @@
+[
+ {
+  "group": "E",
+  "name": "test data exists for 3 players (saves, history, purchases for A and B)",
+  "ok": true,
+  "detail": "{'erase-a@test.dev': {'save_slots': 1, 'save_history': 1, 'accounts': 1, 'purchases': 1, 'coin_ledger': 1, 'audit_log': 1}, 'erase-b@test.dev': {'save_slots': 1, 'save_history': 1, 'accounts': 1, 'purchases': 1, 'coin_ledger': 1, 'audit_log': 1}, 'erase-c@test.dev': {'save_slots': 1, 'save_history': 1, 'accounts': 1, 'purchases': 0, 'coin_ledger': 0, 'audit_log': 0}}"
+ },
+ {
+  "group": "E",
+  "name": "dry run works (email match is not case sensitive) and reports what it would remove",
+  "ok": true,
+  "detail": "[(1, 'coin ledger lines', 1, 0), (2, 'purchases', 1, 0), (3, 'save history versions', 1, 0), (4, 'current saves', 1, 0), (5, 'audit lines', 1, 0), (6, 'game account row', 1, 0), (7, 'login sessions (removed with the login below)', 1, 0), (8, 'login (auth.users row)', 1, 0), (9, 'DRY RUN: nothing was changed. Set v_execute = true to remove it.', 0, 0)]"
+ },
+ {
+  "group": "E",
+  "name": "dry run changed nothing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "E",
+  "name": "real run is REFUSED while the player has purchase records (unless explicitly allowed)",
+  "ok": true,
+  "detail": "This player has 2 purchase / coin-ledger record(s). They may have to be kept by law. Nothing was changed. See the note at the top of this file.\nCONTEXT:  PL/pgSQL function inline_code_block line 22 at RAISE\n"
+ },
+ {
+  "group": "E",
+  "name": "... and the refusal changed nothing (transaction rolled back)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "E",
+  "name": "a player WITHOUT purchases is erased with the default settings",
+  "ok": true,
+  "detail": "[(1, 'coin ledger lines', 0, 0), (2, 'purchases', 0, 0), (3, 'save history versions', 1, 1), (4, 'current saves', 1, 1), (5, 'audit lines', 0, 0), (6, 'game account row', 1, 1), (7, 'login sessions (removed with the login below)', 1, 0), (8, 'login (auth.users row)', 1, 1), (9, 'DONE: the data above was removed', 0, 0)]"
+ },
+ {
+  "group": "E",
+  "name": "... all their game data and their login are gone",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "E",
+  "name": "... other players were not touched",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "E",
+  "name": "with v_allow_purchases = true the player WITH purchases is erased including the ledger",
+  "ok": true,
+  "detail": "(True, [(1, 'coin ledger lines', 1, 1), (2, 'purchases', 1, 1), (3, 'save history versions', 1, 1), (4, 'current saves', 1, 1), (5, 'audit lines', 1, 1), (6, 'game account row', 1, 1), (7, 'login sessions (removed with the login below)', 1, 0), (8, 'login (auth.users row)', 1, 1), (9, 'DONE: the data above was removed', 0, 0)])"
+ },
+ {
+  "group": "E",
+  "name": "... player B (who also has purchases) is completely untouched",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "E",
+  "name": "... and the ledger is still append-only for everybody else afterwards (the maintenance switch ended with the transaction)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "E",
+  "name": "a player with a coin-ledger line (no purchase) is refused too, with a readable message and nothing changed",
+  "ok": true,
+  "detail": "(False, 'This player has 1 purchase / coin-ledger record(s). They may have to be kept by law. Nothing was changed. See the note at the top of this file.\\nCONTEXT:  PL/pgSQL function inline_code_block line 22 at RAISE\\n')"
+ },
+ {
+  "group": "E",
+  "name": "... and with v_allow_purchases = true the ledger line is removed with the player",
+  "ok": true,
+  "detail": "(True, [(1, 'coin ledger lines', 1, 1), (2, 'purchases', 0, 0), (3, 'save history versions', 0, 0), (4, 'current saves', 1, 1), (5, 'audit lines', 0, 0), (6, 'game account row', 1, 1), (7, 'login sessions (removed with the login below)', 1, 0), (8, 'login (auth.users row)', 1, 1), (9, 'DONE: the data above was removed', 0, 0)])"
+ },
+ {
+  "group": "E",
+  "name": "... player B still untouched afterwards",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "group": "E",
+  "name": "an unknown email address stops with a clear message",
+  "ok": true,
+  "detail": "No account has the email address \"nobody@test.dev\". Nothing was changed.\nCONTEXT:  PL/pgSQL function inline_code_block line 16 at RAISE\n"
+ }
+]

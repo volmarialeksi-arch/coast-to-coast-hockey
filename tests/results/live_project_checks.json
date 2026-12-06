@@ -1,0 +1,327 @@
+{
+ "about": "Read-only evidence from the real Supabase project, 6 December 2026. No private key was used. Nothing here is a secret.",
+ "project": {
+  "ref": "fnywotjyvklkgvqggsgi",
+  "region": "us-east-1 (US East, N. Virginia)",
+  "postgres": "17.12",
+  "url": "https://fnywotjyvklkgvqggsgi.supabase.co"
+ },
+ "state_before_install": {
+  "public_tables": 0,
+  "auth_users": 0,
+  "edge_functions": 0,
+  "earlier_migrations": 0
+ },
+ "migration": {
+  "name": "c2c_01_install",
+  "version": "20261206164902",
+  "applied_utc": "2026-12-06T16:49:02Z",
+  "source": "supabase/01_install.sql without its first line begin; and its last line commit;"
+ },
+ "fingerprint": {
+  "compared_with": "PostgreSQL 16 test database built from the same files",
+  "objects_total": 73,
+  "objects_matching": 73,
+  "groups": {
+   "TOTAL": {
+    "objects": 73,
+    "checksum": "28b411a145cf3021dbdba66771ddafe6",
+    "live_equals_tested": true
+   },
+   "constraint": {
+    "objects": 31,
+    "checksum": "a2a949f3436d728fa503a31395f5fb6c",
+    "live_equals_tested": true
+   },
+   "function": {
+    "objects": 12,
+    "checksum": "aaac88b43241649c73e036193c1fdd4a",
+    "live_equals_tested": true
+   },
+   "index": {
+    "objects": 13,
+    "checksum": "1990f4c76ed6faf470bdf5566ccc0149",
+    "live_equals_tested": true
+   },
+   "policy": {
+    "objects": 6,
+    "checksum": "e1cf9bb9211171b5f4cb7f3557aff121",
+    "live_equals_tested": true
+   },
+   "schema": {
+    "objects": 1,
+    "checksum": "77f1b835ae72bb3c2c339dd219b2f485",
+    "live_equals_tested": true
+   },
+   "seed": {
+    "objects": 1,
+    "checksum": "d35bab918ceb42267db65c2a93dda17b",
+    "live_equals_tested": true
+   },
+   "table": {
+    "objects": 7,
+    "checksum": "24c1320ef766f8eac3323f316041acd6",
+    "live_equals_tested": true
+   },
+   "trigger": {
+    "objects": 2,
+    "checksum": "4633ca8453f2c25ce7de45b7770810e3",
+    "live_equals_tested": true
+   }
+  }
+ },
+ "permissions_read_from_live": {
+  "anon_can_run": [],
+  "authenticated_can_run": [
+   "get_client_policy",
+   "list_save_history",
+   "load_slots",
+   "my_purchases",
+   "restore_save_from_history",
+   "save_slot",
+   "touch_account"
+  ],
+  "service_role_can_run": [
+   "c2c_admin_record_purchase",
+   "c2c_admin_refund_purchase"
+  ],
+  "c2c_schema_usage": {
+   "anon": false,
+   "authenticated": false,
+   "service_role": false
+  },
+  "c2c_table_privileges_any": false,
+  "row_level_security_on": [
+   "accounts",
+   "audit_log",
+   "client_policy",
+   "coin_ledger",
+   "purchases",
+   "save_history",
+   "save_slots"
+  ],
+  "public_schema_relations": 0
+ },
+ "smoke_test": {
+  "method": "one transaction, ended by a deliberate error so that everything was rolled back",
+  "total": 30,
+  "as_intended": 30,
+  "left_behind": {
+   "auth_users": 0,
+   "auth_sessions": 0,
+   "c2c_rows_except_the_starting_row": 0,
+   "note": "two log counters moved forward by a few numbers"
+  },
+  "checks": [
+   {
+    "id": "A00",
+    "what": "identity as the verified player",
+    "result": "auth.uid() equals the player, role authenticated",
+    "as_intended": true
+   },
+   {
+    "id": "A01",
+    "what": "touch_account",
+    "result": "ok",
+    "as_intended": true
+   },
+   {
+    "id": "A02",
+    "what": "get_client_policy",
+    "result": "defaults returned (uploads not paused)",
+    "as_intended": true
+   },
+   {
+    "id": "A03",
+    "what": "first save of the profile",
+    "result": "ok, revision 1",
+    "as_intended": true
+   },
+   {
+    "id": "A04",
+    "what": "same bytes saved again",
+    "result": "ok, reported as unchanged",
+    "as_intended": true
+   },
+   {
+    "id": "A05",
+    "what": "wrong hash",
+    "result": "refused: hash_mismatch",
+    "as_intended": true
+   },
+   {
+    "id": "A06",
+    "what": "wrong shape",
+    "result": "refused: invalid_data",
+    "as_intended": true
+   },
+   {
+    "id": "A07",
+    "what": "second write within one second",
+    "result": "refused for now: too_fast",
+    "as_intended": true
+   },
+   {
+    "id": "A08",
+    "what": "forced save",
+    "result": "ok, revision 2 (previous version kept in history)",
+    "as_intended": true
+   },
+   {
+    "id": "A09",
+    "what": "negative coins",
+    "result": "refused: invalid_values",
+    "as_intended": true
+   },
+   {
+    "id": "A10",
+    "what": "coins above 2147483647",
+    "result": "refused: invalid_values",
+    "as_intended": true
+   },
+   {
+    "id": "A11",
+    "what": "unknown slot",
+    "result": "refused: bad_slot",
+    "as_intended": true
+   },
+   {
+    "id": "A12",
+    "what": "load_slots",
+    "result": "1 row, revision 2, data and hash equal",
+    "as_intended": true
+   },
+   {
+    "id": "A13",
+    "what": "list_save_history",
+    "result": "1 row, reason forced",
+    "as_intended": true
+   },
+   {
+    "id": "A14",
+    "what": "restore an earlier version",
+    "result": "ok, revision 3",
+    "as_intended": true
+   },
+   {
+    "id": "A15",
+    "what": "restore with a stale revision",
+    "result": "refused: conflict",
+    "as_intended": true
+   },
+   {
+    "id": "A16",
+    "what": "data after the restore",
+    "result": "revision 3, equals the earlier version",
+    "as_intended": true
+   },
+   {
+    "id": "B01",
+    "what": "guest (anonymous) session",
+    "result": "refused, SQLSTATE 28000",
+    "as_intended": true
+   },
+   {
+    "id": "B02",
+    "what": "unverified email address",
+    "result": "refused, SQLSTATE 28000",
+    "as_intended": true
+   },
+   {
+    "id": "B03",
+    "what": "session that no longer exists",
+    "result": "refused, SQLSTATE 28000",
+    "as_intended": true
+   },
+   {
+    "id": "B04",
+    "what": "public key without a login",
+    "result": "permission denied for the function, 42501",
+    "as_intended": true
+   },
+   {
+    "id": "B05",
+    "what": "read a private table as a player",
+    "result": "permission denied for schema c2c, 42501",
+    "as_intended": true
+   },
+   {
+    "id": "B06",
+    "what": "write a private table as a player",
+    "result": "permission denied for schema c2c, 42501",
+    "as_intended": true
+   },
+   {
+    "id": "B07",
+    "what": "call the private helper as a player",
+    "result": "permission denied for schema c2c, 42501",
+    "as_intended": true
+   },
+   {
+    "id": "B08",
+    "what": "player calls the purchase function",
+    "result": "permission denied for the function, 42501",
+    "as_intended": true
+   },
+   {
+    "id": "C01",
+    "what": "service role records a purchase",
+    "result": "ok, not a duplicate",
+    "as_intended": true
+   },
+   {
+    "id": "C02",
+    "what": "the same purchase again",
+    "result": "ok, recognised as a duplicate",
+    "as_intended": true
+   },
+   {
+    "id": "C03",
+    "what": "service role calls a player function",
+    "result": "permission denied for the function, 42501",
+    "as_intended": true
+   },
+   {
+    "id": "C04",
+    "what": "service role refunds the purchase",
+    "result": "ok",
+    "as_intended": true
+   },
+   {
+    "id": "C05",
+    "what": "player reads my_purchases",
+    "result": "1 purchase, status refunded, ledger +500 and -500",
+    "as_intended": true
+   }
+  ]
+ },
+ "advisor": {
+  "warnings": {
+   "authenticated_security_definer_function_executable": 7,
+   "meaning": "intended: the 7 player functions"
+  },
+  "notes": {
+   "rls_enabled_no_policy": "c2c.audit_log (intended)",
+   "unused_index": 4
+  }
+ },
+ "public_auth_settings": {
+  "email": true,
+  "confirm_email_required": true,
+  "anonymous_sign_ins": false,
+  "phone": false,
+  "google": false,
+  "other_providers": false,
+  "signups_open": true,
+  "saml": false
+ },
+ "not_covered": [
+  "sign-up and login through the real Supabase Auth service",
+  "real email delivery",
+  "real Google sign-in",
+  "CAPTCHA",
+  "dashboard-only settings (password length, redirect addresses, SMTP, templates, exposed schemas)",
+  "players' data (none exists yet)",
+  "repeating the 187 database tests"
+ ]
+}
