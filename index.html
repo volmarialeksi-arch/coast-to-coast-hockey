@@ -1,10 +1,72 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
+<!-- Advertising consent. Must stay above the AdSense tag. -->
+<script id="c2c-consent-gate">
+/* The AdSense tag below also shows Google's certified consent message (IAB TCF) where one is published for
+   visitors in the EEA, the UK and Switzerland. No ads are requested until the visitor's choice is known. */
+(function () {
+  var answered = false;
+  var EUROPE = /^(Europe|Arctic|Etc)\/|^(UTC|GMT|GB|GB-Eire|Eire|Iceland|Poland|Portugal|CET|MET|EET|WET)$|^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe|Jan_Mayen)$|^Asia\/(Nicosia|Famagusta)$|^Africa\/Ceuta$|^America\/(Cayenne|Guadeloupe|Martinique|Marigot)$|^Indian\/(Reunion|Mayotte)$/;
+
+  function ads() { return (window.adsbygoogle = window.adsbygoogle || []); }  // read it each time: Google's script may replace it
+  function zone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
+  function hold() { ads().pauseAdRequests = 1; }
+  function release(personalised) { var a = ads(); a.requestNonPersonalizedAds = personalised ? 0 : 1; a.pauseAdRequests = 0; }
+
+  function forgetAdCookies() {  // Google's advertising cookies on this domain, after "no" or a withdrawal
+    var host = location.hostname.replace(/^www\./, '');
+    ['__gads', '__gpi', '__eoi'].forEach(function (name) {
+      ['', '; domain=' + host, '; domain=.' + host].forEach(function (domain) {
+        document.cookie = name + '=; Max-Age=0; path=/' + domain;
+      });
+    });
+  }
+
+  function choice(tc, ok) {
+    if (!ok || !tc) return;
+    answered = true;
+    // Switzerland is outside the GDPR: a Swiss device still waits for a choice if the tool says GDPR does not apply
+    var swiss = zone() === 'Europe/Zurich';
+    document.documentElement.classList.toggle('c2c-gdpr', tc.gdprApplies === true || (swiss && !!tc.tcString));
+    if (tc.gdprApplies === false && !swiss) return release(true);
+    if (tc.eventStatus === 'cmpuishown') return hold();              // message open, nothing chosen yet
+    if (tc.eventStatus !== 'tcloaded' && tc.eventStatus !== 'useractioncomplete') return;
+    var purposes = (tc.purpose && tc.purpose.consents) || {};
+    var google = tc.vendor && tc.vendor.consents && tc.vendor.consents[755];  // 755 = Google Advertising Products
+    if (purposes[1] && google) release(!!(purposes[3] && purposes[4]));  // personalised only with purposes 3 and 4
+    else { hold(); forgetAdCookies(); }
+  }
+
+  hold();
+  var fc = window.googlefc = window.googlefc || {};
+  fc.callbackQueue = fc.callbackQueue || [];
+  fc.callbackQueue.push({ CONSENT_API_READY: function () {
+    if (window.__tcfapi) window.__tcfapi('addEventListener', 2, choice);
+  } });
+
+  // Google's message may not load at all outside Europe. If nothing has answered,
+  // ads are requested only on devices set to a time zone outside Europe.
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var tz = zone();
+      if (!answered && tz && !EUROPE.test(tz)) release(true);
+    }, 8000);
+  });
+
+  // "Privacy and cookie settings" buttons: reopen Google's message to change or withdraw consent
+  document.addEventListener('click', function (e) {
+    if (!(e.target && e.target.closest && e.target.closest('.c2c-consent'))) return;
+    window.googlefc.callbackQueue.push(function () {
+      if (window.googlefc.showRevocationMessage) window.googlefc.showRevocationMessage();
+    });
+  }, true);
+})();
+</script>
   <!-- Google AdSense -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9750622305885608"
      crossorigin="anonymous"></script>
-<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Coast to Coast Hockey | Free Hockey Game</title>
 <meta name="description" content="Play Coast to Coast Hockey for free! AI opponents, multiplayer vs friends and Career Mode on mobile and desktop. PlayStation and Xbox controller support.">
@@ -1342,7 +1404,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   // Focus a field shortly after a window opens, but never pull the cursor out of a field the player is already typing in.
   const focusSoon = (root, el) => setTimeout(() => { const a = document.activeElement; if (el && !(a && a.tagName === 'INPUT' && root.contains(a))) el.focus(); }, 30);
-  const GOOGLE_HINT = 'The quickest way. Google only shares your name and email address with us.';
+  const GOOGLE_HINT = 'The quickest way. Google shares your name, email address, profile picture and account ID with us.';
   const UI = {
     styled: false, busyEl: null, chip: null, banner: null, panelOpen: false,
     css() { if (this.styled) return; this.styled = true; document.head.append(h('style', { id: 'c2c-css' }, CSS)); },
@@ -1853,6 +1915,54 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<!-- Privacy footer: title screen and first-visit screens only, never during play -->
+<style id="c2c-legal-style">
+.c2c-legal { display: none; }
+@supports selector(:has(*)) {
+  :root { --c2c-legal-h: 34px; }
+  :root.short { --c2c-legal-h: 30px; }
+  .c2c-legal { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; box-sizing: border-box; align-items: center; gap: 18px;
+    height: calc(var(--c2c-legal-h) + var(--sa-bottom, 0px)); padding: 0 max(16px, calc(3 * var(--vw, 1vw))) var(--sa-bottom, 0px);
+    background: rgba(4, 7, 11, .94); border-top: 1px solid var(--line-2); color: var(--muted); font: 600 14px/1 var(--body); white-space: nowrap; }
+  .c2c-legal a, .c2c-legal button { display: inline-flex; align-items: center; align-self: stretch; color: var(--ice); font: 700 15px/1 var(--body);
+    text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  /* shown only where Google's consent message applies */
+  .c2c-legal button { display: none; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+  html.c2c-gdpr .c2c-legal button { display: inline-flex; }
+  .c2c-legal a:hover, .c2c-legal button:hover { color: var(--gold); }
+  .c2c-legal a:focus-visible, .c2c-legal button:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  #app:has(> #menu.home:not([hidden])) > .c2c-legal { display: flex; }
+  #app > #menu.home > .screen { margin-bottom: calc(var(--c2c-legal-h) + var(--sa-bottom, 0px)); }
+  body:has(#app > #menu.home:not([hidden])) > .padhint { bottom: calc(var(--c2c-legal-h) + 8px + env(safe-area-inset-bottom, 0px)); }
+  /* first-visit screens: small corner buttons on phones (nothing moves), a bottom bar on larger screens */
+  .c2c-legal.c2c-legal-start { position: fixed; z-index: 9695; top: calc(6px + env(safe-area-inset-top, 0px)); bottom: auto;
+    left: calc(8px + env(safe-area-inset-left, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); height: 30px; padding: 0; gap: 8px;
+    flex-direction: row-reverse; justify-content: space-between; background: none; border: 0; pointer-events: none; }
+  .c2c-legal-start a, .c2c-legal-start button { pointer-events: auto; height: 30px; padding: 0 9px; font-size: 13px;
+    background: rgba(4, 7, 11, .94); border: 1px solid var(--line-2); border-radius: var(--r); }
+  .c2c-legal-start span { display: none; }
+  body:has(> #c2c-entry) > .c2c-legal-start, body:has(> #fz-first) > .c2c-legal-start { display: flex; }
+  html.fz-site body > footer.c2c-legal-start:not(#fz-site) { display: flex !important; }
+  @media (max-width: 600px), (max-height: 600px) {
+    html.fz-site body > footer.c2c-legal.c2c-legal-start { top: auto; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
+  }
+  /* upright phones with both buttons: start the screen below them so they do not cover the logo */
+  @media (max-width: 600px) and (orientation: portrait) {
+    html.c2c-gdpr body > #c2c-entry.fz-first, html.c2c-gdpr body > #fz-first.fz-first { padding-top: calc(44px + env(safe-area-inset-top, 0px)); }
+  }
+  @media (min-width: 601px) and (min-height: 601px) {
+    .c2c-legal.c2c-legal-start { left: 0; right: 0; top: auto; bottom: 0; flex-direction: row; justify-content: center; gap: 18px; pointer-events: auto;
+      background: rgba(4, 7, 11, .94); border-top: 1px solid var(--line-2);
+      height: calc(var(--c2c-legal-h) + env(safe-area-inset-bottom, 0px)); padding: 0 16px env(safe-area-inset-bottom, 0px); }
+    .c2c-legal-start a, .c2c-legal-start button { height: auto; padding: 0; font-size: 15px; background: none; border: 0; border-radius: 0; }
+    .c2c-legal-start span { display: inline; }
+    body > #c2c-entry.fz-first, body > #fz-first.fz-first { padding-bottom: calc(var(--c2c-legal-h) + 14px + env(safe-area-inset-bottom, 0px)); }
+  }
+}
+/* two views hide everything else on the page; Google's consent message must stay usable on them */
+html.fz-site body > div.fc-consent-root:not(#fz-site) { display: block !important; }
+body.fz-watching > div.fc-consent-root:not(#app) { opacity: 1 !important; pointer-events: auto !important; }
+</style>
 <style>
 :root {
   /* (ui/viewport.js: the game's own width and height as units, the safe areas on its own edges) */
@@ -5208,7 +5318,9 @@ window.__LOADING_BG__ = ["data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wB
 <div id="app">
   <canvas id="view" tabindex="0" aria-label="Hockey rink"></canvas>
   <div id="boot-error" class="boot-error" hidden></div>
+  <footer class="c2c-legal"><a href="https://coast-to-coast-hockey.com/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a><button type="button" class="c2c-consent">Privacy and cookie settings</button><span>Coast to Coast Hockey</span></footer>
 </div>
+<footer class="c2c-legal c2c-legal-start"><a href="https://coast-to-coast-hockey.com/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a><button type="button" class="c2c-consent">Privacy and cookie settings</button><span>Coast to Coast Hockey</span></footer>
 <script>
 console.warn('Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation'),
 /**
