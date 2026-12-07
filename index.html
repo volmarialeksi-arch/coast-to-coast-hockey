@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="C2C Hockey">
-<script id="c2c-config">window.C2C_CONFIG=window.C2C_CONFIG||{"supabaseUrl":"https://fnywotjyvklkgvqggsgi.supabase.co","supabaseKey":"sb_publishable_vgx73368bZ6Y9UVIrkbzbA_yHg3reFx","siteUrl":"","multiplayerUrl":"","paymentsEnabled":false,"gameVersion":"v43","env":"production","googleLogin":true,"emailCodes":true,"passwordBreachCheck":true,"captcha":null,"allowEmbeddingFrom":[]};</script>
+<script id="c2c-config">window.C2C_CONFIG=window.C2C_CONFIG||{"supabaseUrl":"https://fnywotjyvklkgvqggsgi.supabase.co","supabaseKey":"sb_publishable_vgx73368bZ6Y9UVIrkbzbA_yHg3reFx","siteUrl":"","multiplayerUrl":"","paymentsEnabled":false,"gameVersion":"v44","env":"production","googleLogin":true,"googleLogoUrl":"","allowEmbeddingFrom":[]};</script>
 <script id="c2c-supabase">/* @supabase/supabase-js 2.120.0 (MIT) */
 var supabase=(function(e){function t(e,t){var n={};for(var r in e)Object.prototype.hasOwnProperty.call(e,r)&&t.indexOf(r)<0&&(n[r]=e[r]);if(e!=null&&typeof Object.getOwnPropertySymbols==`function`)for(var i=0,r=Object.getOwnPropertySymbols(e);i<r.length;i++)t.indexOf(r[i])<0&&Object.prototype.propertyIsEnumerable.call(e,r[i])&&(n[r[i]]=e[r[i]]);return n}function n(e,t,n,r){function i(e){return e instanceof n?e:new n(function(t){t(e)})}return new(n||=Promise)(function(n,a){function o(e){try{c(r.next(e))}catch(e){a(e)}}function s(e){try{c(r.throw(e))}catch(e){a(e)}}function c(e){e.done?n(e.value):i(e.value).then(o,s)}c((r=r.apply(e,t||[])).next())})}let r=e=>e?(...t)=>e(...t):(...e)=>fetch(...e);var i=class extends Error{constructor(e,t=`FunctionsError`,n){super(e),this.name=t,this.context=n}toJSON(){return{name:this.name,message:this.message,context:this.context}}},a=class extends i{constructor(e){super(`Failed to send a request to the Edge Function`,`FunctionsFetchError`,e)}},o=class extends i{constructor(e){super(`Relay Error invoking the Edge Function`,`FunctionsRelayError`,e)}},s=class extends i{constructor(e){super(`Edge Function returned a non-2xx status code`,`FunctionsHttpError`,e)}},c;(function(e){e.Any=`any`,e.ApNortheast1=`ap-northeast-1`,e.ApNortheast2=`ap-northeast-2`,e.ApSouth1=`ap-south-1`,e.ApSoutheast1=`ap-southeast-1`,e.ApSoutheast2=`ap-southeast-2`,e.CaCentral1=`ca-central-1`,e.EuCentral1=`eu-central-1`,e.EuWest1=`eu-west-1`,e.EuWest2=`eu-west-2`,e.EuWest3=`eu-west-3`,e.SaEast1=`sa-east-1`,e.UsEast1=`us-east-1`,e.UsWest1=`us-west-1`,e.UsWest2=`us-west-2`})(c||={});var l=class{constructor(e,{headers:t={},customFetch:n,region:i=c.Any}={}){this.url=e,this.headers=t,this.region=i,this.fetch=r(n)}setAuth(e){this.headers.Authorization=`Bearer ${e}`}invoke(e){return n(this,arguments,void 0,function*(e,t={}){var n;let r,i,c;try{let{headers:n,method:l,body:u,signal:d,timeout:f}=t,p={},{region:m}=t;m||=this.region;let h=new URL(`${this.url}/${e}`);m&&m!==`any`&&(p[`x-region`]=m,h.searchParams.set(`forceFunctionRegion`,m));let g,ee=!!n&&Object.keys(n).some(e=>e.toLowerCase()===`content-type`);u&&!ee?typeof Blob<`u`&&u instanceof Blob||u instanceof ArrayBuffer?(p[`Content-Type`]=u.type||`application/octet-stream`,g=u):typeof u==`string`?(p[`Content-Type`]=`text/plain`,g=u):typeof FormData<`u`&&u instanceof FormData?g=u:(p[`Content-Type`]=`application/json`,g=JSON.stringify(u)):g=u&&typeof u!=`string`&&!(typeof Blob<`u`&&u instanceof Blob)&&!(u instanceof ArrayBuffer)&&!(typeof FormData<`u`&&u instanceof FormData)?JSON.stringify(u):u;let te=d;f&&(i=new AbortController,r=setTimeout(()=>i.abort(),f),d?(te=i.signal,c=()=>i.abort(),d.addEventListener(`abort`,c)):te=i.signal);let _=yield this.fetch(h.toString(),{method:l||`POST`,headers:Object.assign(Object.assign(Object.assign({},p),this.headers),n),body:g,signal:te}).catch(e=>{throw new a(e)}),ne=_.headers.get(`x-relay-error`);if(ne&&ne===`true`)throw new o(_);if(!_.ok)throw new s(_);let v=(_.headers.get(`Content-Type`)??`text/plain`).split(`;`)[0].trim().toLowerCase(),re;return re=v===`application/json`?yield _.json():v===`application/octet-stream`||v===`application/pdf`?yield _.blob():v===`text/event-stream`?_:v===`multipart/form-data`?yield _.formData():yield _.text(),{data:re,error:null,response:_}}catch(e){return{data:null,error:e,response:e instanceof s||e instanceof o?e.context:void 0}}finally{r&&clearTimeout(r),c&&((n=t.signal)==null||n.removeEventListener(`abort`,c))}})}},u=class extends Error{constructor(e){super(e.message),this.name=`PostgrestError`,this.details=e.details,this.hint=e.hint,this.code=e.code}toJSON(){return{name:this.name,message:this.message,details:this.details,hint:this.hint,code:this.code}}};let d=e=>Math.min(1e3*2**e,3e4),f=[520,503],p=[`GET`,`HEAD`,`OPTIONS`];function m(e){"@babel/helpers - typeof";return m=typeof Symbol==`function`&&typeof Symbol.iterator==`symbol`?function(e){return typeof e}:function(e){return e&&typeof Symbol==`function`&&e.constructor===Symbol&&e!==Symbol.prototype?`symbol`:typeof e},m(e)}function h(e,t){if(m(e)!=`object`||!e)return e;var n=e[Symbol.toPrimitive];if(n!==void 0){var r=n.call(e,t||`default`);if(m(r)!=`object`)return r;throw TypeError(`@@toPrimitive must return a primitive value.`)}return(t===`string`?String:Number)(e)}function g(e){var t=h(e,`string`);return m(t)==`symbol`?t:t+``}function ee(e,t,n){return(t=g(t))in e?Object.defineProperty(e,t,{value:n,enumerable:!0,configurable:!0,writable:!0}):e[t]=n,e}function te(e,t){var n=Object.keys(e);if(Object.getOwnPropertySymbols){var r=Object.getOwnPropertySymbols(e);t&&(r=r.filter(function(t){return Object.getOwnPropertyDescriptor(e,t).enumerable})),n.push.apply(n,r)}return n}function _(e){for(var t=1;t<arguments.length;t++){var n=arguments[t]==null?{}:arguments[t];t%2?te(Object(n),!0).forEach(function(t){ee(e,t,n[t])}):Object.getOwnPropertyDescriptors?Object.defineProperties(e,Object.getOwnPropertyDescriptors(n)):te(Object(n)).forEach(function(t){Object.defineProperty(e,t,Object.getOwnPropertyDescriptor(n,t))})}return e}function ne(e,t){return new Promise(n=>{if(t?.aborted){n();return}let r=setTimeout(()=>{t?.removeEventListener(`abort`,i),n()},e);function i(){clearTimeout(r),n()}t?.addEventListener(`abort`,i)})}function v(e,t,n,r){return!(!r||n>=3||!p.includes(e)||!f.includes(t))}async function re(e,t,n,r){let i=0;for(;;){let a=_({},n.headers);i>0&&(a[`X-Retry-Count`]=String(i));let o;try{o=await e(t,{method:n.method,headers:a,body:n.body,signal:n.signal})}catch(e){if(e?.name===`AbortError`||e?.code===`ABORT_ERR`||e?.name===`TimeoutError`&&n.signal?.aborted||!p.includes(n.method))throw e;if(r&&i<3){let e=d(i);i++,await ne(e,n.signal);continue}throw e}if(v(n.method,o.status,i,r)){let e=o.headers?.get(`Retry-After`)??null,t=e===null?d(i):Math.max(0,parseInt(e,10)||0)*1e3;await o.text(),i++,await ne(t,n.signal);continue}return o}}var ie=class{constructor(e){this.shouldThrowOnError=!1,this.retryEnabled=!0,this.method=e.method,this.url=e.url,this.headers=new Headers(e.headers),this.schema=e.schema,this.body=e.body,this.shouldThrowOnError=e.shouldThrowOnError??!1,this.signal=e.signal,this.isMaybeSingle=e.isMaybeSingle??!1,this.shouldStripNulls=e.shouldStripNulls??!1,this.urlLengthLimit=e.urlLengthLimit??8e3,this.retryEnabled=e.retry??!0,e.fetch?this.fetch=e.fetch:this.fetch=fetch}throwOnError(){return this.shouldThrowOnError=!0,this}stripNulls(){if(this.headers.get(`Accept`)===`text/csv`)throw Error(`stripNulls() cannot be used with csv()`);return this.shouldStripNulls=!0,this}setHeader(e,t){return this.headers=new Headers(this.headers),this.headers.set(e,t),this}retry(e){return this.retryEnabled=e,this}then(e,t){var n=this;if(this.schema===void 0||([`GET`,`HEAD`].includes(this.method)?this.headers.set(`Accept-Profile`,this.schema):this.headers.set(`Content-Profile`,this.schema)),this.method!==`GET`&&this.method!==`HEAD`&&this.headers.set(`Content-Type`,`application/json`),this.shouldStripNulls){let e=this.headers.get(`Accept`);e===`application/vnd.pgrst.object+json`?this.headers.set(`Accept`,`application/vnd.pgrst.object+json;nulls=stripped`):(!e||e===`application/json`)&&this.headers.set(`Accept`,`application/vnd.pgrst.array+json;nulls=stripped`)}let r=this.fetch,i=(async()=>{let e={};n.headers.forEach((t,n)=>{e[n]=t});let t=await re(r,n.url.toString(),{method:n.method,headers:e,body:JSON.stringify(n.body,(e,t)=>typeof t==`bigint`?t.toString():t),signal:n.signal},n.retryEnabled);return await n.processResponse(t)})();return this.shouldThrowOnError||(i=i.catch(e=>{let t=``,n=``,r=``,i=e?.cause;if(i){let n=i?.message??``,r=i?.code??``;t=`${e?.name??`FetchError`}: ${e?.message}`,t+=`\n\nCaused by: ${i?.name??`Error`}: ${n}`,r&&(t+=` (${r})`),i?.stack&&(t+=`\n${i.stack}`)}else t=e?.stack??``;let a=this.url.toString().length;return e?.name===`AbortError`||e?.code===`ABORT_ERR`?(r=``,n=`Request was aborted (timeout or manual cancellation)`,a>this.urlLengthLimit&&(n+=`. Note: Your request URL is ${a} characters, which may exceed server limits. If selecting many fields, consider using views. If filtering with large arrays (e.g., .in('id', [many IDs])), consider using an RPC function to pass values server-side.`)):(i?.name===`HeadersOverflowError`||i?.code===`UND_ERR_HEADERS_OVERFLOW`)&&(r=``,n=`HTTP headers exceeded server limits (typically 16KB)`,a>this.urlLengthLimit&&(n+=`. Your request URL is ${a} characters. If selecting many fields, consider using views. If filtering with large arrays (e.g., .in('id', [200+ IDs])), consider using an RPC function instead.`)),{success:!1,error:{message:`${e?.name??`FetchError`}: ${e?.message}`,details:t,hint:n,code:r},data:null,count:null,status:0,statusText:``}})),i.then(e,t)}async processResponse(e){var t=this;let n=null,r=null,i=null,a=e.status,o=e.statusText;if(e.ok){if(t.method!==`HEAD`){let i=await e.text();if(i!==``)if(t.headers.get(`Accept`)===`text/csv`)r=i;else if(t.headers.get(`Accept`)&&t.headers.get(`Accept`)?.includes(`application/vnd.pgrst.plan+text`))r=i;else try{r=JSON.parse(i)}catch{if(n={message:i},r=null,t.shouldThrowOnError)throw new u({message:i,details:``,hint:``,code:``})}}let s=t.headers.get(`Prefer`)?.match(/count=(exact|planned|estimated)/),c=e.headers.get(`content-range`)?.split(`/`);if(s&&c&&c.length>1&&(i=parseInt(c[1])),t.isMaybeSingle&&Array.isArray(r))if(r.length>1){if(n={code:`PGRST116`,details:`Results contain ${r.length} rows, application/vnd.pgrst.object+json requires 1 row`,hint:null,message:`JSON object requested, multiple (or no) rows returned`},r=null,i=null,a=406,o=`Not Acceptable`,t.shouldThrowOnError)throw new u(_(_({},n),{},{hint:n.hint??``}))}else r=r.length===1?r[0]:null}else{let i=await e.text();try{n=JSON.parse(i),Array.isArray(n)&&e.status===404&&(r=[],n=null,a=200,o=`OK`)}catch{e.status===404&&i===``?(a=204,o=`No Content`):n={message:i}}if(n&&t.shouldThrowOnError)throw new u(n)}return{success:n===null,error:n,data:r,count:i,status:a,statusText:o}}returns(){return this}overrideTypes(){return this}},ae=class extends ie{throwOnError(){return super.throwOnError()}select(e){let t=!1,n=(e??`*`).split(``).map(e=>/\s/.test(e)&&!t?``:(e===`"`&&(t=!t),e)).join(``);return this.url.searchParams.set(`select`,n),this.headers.append(`Prefer`,`return=representation`),this}order(e,{ascending:t=!0,nullsFirst:n,foreignTable:r,referencedTable:i=r}={}){let a=i?`${i}.order`:`order`,o=this.url.searchParams.get(a);return this.url.searchParams.set(a,`${o?`${o},`:``}${e}.${t?`asc`:`desc`}${n===void 0?``:n?`.nullsfirst`:`.nullslast`}`),this}limit(e,{foreignTable:t,referencedTable:n=t}={}){let r=n===void 0?`limit`:`${n}.limit`;return this.url.searchParams.set(r,`${e}`),this}range(e,t,{foreignTable:n,referencedTable:r=n}={}){let i=r===void 0?`offset`:`${r}.offset`,a=r===void 0?`limit`:`${r}.limit`;return this.url.searchParams.set(i,`${e}`),this.url.searchParams.set(a,`${t-e+1}`),this}abortSignal(e){return this.signal=e,this}single(){return this.headers.set(`Accept`,`application/vnd.pgrst.object+json`),this}maybeSingle(){return this.isMaybeSingle=!0,this}csv(){return this.headers.set(`Accept`,`text/csv`),this}geojson(){return this.headers.set(`Accept`,`application/geo+json`),this}explain({analyze:e=!1,verbose:t=!1,settings:n=!1,buffers:r=!1,wal:i=!1,format:a=`text`}={}){let o=[e?`analyze`:null,t?`verbose`:null,n?`settings`:null,r?`buffers`:null,i?`wal`:null].filter(Boolean).join(`|`),s=this.headers.get(`Accept`)??`application/json`;return this.headers.set(`Accept`,`application/vnd.pgrst.plan+${a}; for="${s}"; options=${o};`),this}rollback(){return this.headers.append(`Prefer`,`tx=rollback`),this}returns(){return this}maxAffected(e){return this.headers.append(`Prefer`,`handling=strict`),this.headers.append(`Prefer`,`max-affected=${e}`),this}};let oe=RegExp(`[,()]`);var se=class extends ae{throwOnError(){return super.throwOnError()}eq(e,t){return this.url.searchParams.append(e,`eq.${t}`),this}neq(e,t){return this.url.searchParams.append(e,`neq.${t}`),this}gt(e,t){return this.url.searchParams.append(e,`gt.${t}`),this}gte(e,t){return this.url.searchParams.append(e,`gte.${t}`),this}lt(e,t){return this.url.searchParams.append(e,`lt.${t}`),this}lte(e,t){return this.url.searchParams.append(e,`lte.${t}`),this}like(e,t){return this.url.searchParams.append(e,`like.${t}`),this}likeAllOf(e,t){return this.url.searchParams.append(e,`like(all).{${t.join(`,`)}}`),this}likeAnyOf(e,t){return this.url.searchParams.append(e,`like(any).{${t.join(`,`)}}`),this}ilike(e,t){return this.url.searchParams.append(e,`ilike.${t}`),this}ilikeAllOf(e,t){return this.url.searchParams.append(e,`ilike(all).{${t.join(`,`)}}`),this}ilikeAnyOf(e,t){return this.url.searchParams.append(e,`ilike(any).{${t.join(`,`)}}`),this}regexMatch(e,t){return this.url.searchParams.append(e,`match.${t}`),this}regexIMatch(e,t){return this.url.searchParams.append(e,`imatch.${t}`),this}is(e,t){return this.url.searchParams.append(e,`is.${t}`),this}isDistinct(e,t){return this.url.searchParams.append(e,`isdistinct.${t}`),this}in(e,t){let n=Array.from(new Set(t)).map(e=>typeof e==`string`&&oe.test(e)?`"${e}"`:`${e}`).join(`,`);return this.url.searchParams.append(e,`in.(${n})`),this}notIn(e,t){let n=Array.from(new Set(t)).map(e=>typeof e==`string`&&oe.test(e)?`"${e}"`:`${e}`).join(`,`);return this.url.searchParams.append(e,`not.in.(${n})`),this}contains(e,t){return typeof t==`string`?this.url.searchParams.append(e,`cs.${t}`):Array.isArray(t)?this.url.searchParams.append(e,`cs.{${t.join(`,`)}}`):this.url.searchParams.append(e,`cs.${JSON.stringify(t)}`),this}containedBy(e,t){return typeof t==`string`?this.url.searchParams.append(e,`cd.${t}`):Array.isArray(t)?this.url.searchParams.append(e,`cd.{${t.join(`,`)}}`):this.url.searchParams.append(e,`cd.${JSON.stringify(t)}`),this}rangeGt(e,t){return this.url.searchParams.append(e,`sr.${t}`),this}rangeGte(e,t){return this.url.searchParams.append(e,`nxl.${t}`),this}rangeLt(e,t){return this.url.searchParams.append(e,`sl.${t}`),this}rangeLte(e,t){return this.url.searchParams.append(e,`nxr.${t}`),this}rangeAdjacent(e,t){return this.url.searchParams.append(e,`adj.${t}`),this}overlaps(e,t){return typeof t==`string`?this.url.searchParams.append(e,`ov.${t}`):this.url.searchParams.append(e,`ov.{${t.join(`,`)}}`),this}textSearch(e,t,{config:n,type:r}={}){let i=``;r===`plain`?i=`pl`:r===`phrase`?i=`ph`:r===`websearch`&&(i=`w`);let a=n===void 0?``:`(${n})`;return this.url.searchParams.append(e,`${i}fts${a}.${t}`),this}match(e){return Object.entries(e).filter(([e,t])=>t!==void 0).forEach(([e,t])=>{this.url.searchParams.append(e,`eq.${t}`)}),this}not(e,t,n){return this.url.searchParams.append(e,`not.${t}.${n}`),this}or(e,{foreignTable:t,referencedTable:n=t}={}){let r=n?`${n}.or`:`or`;return this.url.searchParams.append(r,`(${e})`),this}filter(e,t,n){return this.url.searchParams.append(e,`${t}.${n}`),this}},ce=class{constructor(e,{headers:t={},schema:n,fetch:r,urlLengthLimit:i=8e3,retry:a}){this.url=e,this.headers=new Headers(t),this.schema=n,this.fetch=r,this.urlLengthLimit=i,this.retry=a}cloneRequestState(){return{url:new URL(this.url.toString()),headers:new Headers(this.headers)}}select(e,t){let{head:n=!1,count:r}=t??{},i=n?`HEAD`:`GET`,a=!1,o=(e??`*`).split(``).map(e=>/\s/.test(e)&&!a?``:(e===`"`&&(a=!a),e)).join(``),{url:s,headers:c}=this.cloneRequestState();return s.searchParams.set(`select`,o),r&&c.append(`Prefer`,`count=${r}`),new se({method:i,url:s,headers:c,schema:this.schema,fetch:this.fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}insert(e,{count:t,defaultToNull:n=!0}={}){let{url:r,headers:i}=this.cloneRequestState();if(t&&i.append(`Prefer`,`count=${t}`),n||i.append(`Prefer`,`missing=default`),Array.isArray(e)){let t=e.reduce((e,t)=>e.concat(Object.keys(t)),[]);if(t.length>0){let e=[...new Set(t)].map(e=>`"${e}"`);r.searchParams.set(`columns`,e.join(`,`))}}return new se({method:`POST`,url:r,headers:i,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}upsert(e,{onConflict:t,ignoreDuplicates:n=!1,count:r,defaultToNull:i=!0}={}){let{url:a,headers:o}=this.cloneRequestState();if(o.append(`Prefer`,`resolution=${n?`ignore`:`merge`}-duplicates`),t!==void 0&&a.searchParams.set(`on_conflict`,t),r&&o.append(`Prefer`,`count=${r}`),i||o.append(`Prefer`,`missing=default`),Array.isArray(e)){let t=e.reduce((e,t)=>e.concat(Object.keys(t)),[]);if(t.length>0){let e=[...new Set(t)].map(e=>`"${e}"`);a.searchParams.set(`columns`,e.join(`,`))}}return new se({method:`POST`,url:a,headers:o,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}update(e,{count:t}={}){let{url:n,headers:r}=this.cloneRequestState();return t&&r.append(`Prefer`,`count=${t}`),new se({method:`PATCH`,url:n,headers:r,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}delete({count:e}={}){let{url:t,headers:n}=this.cloneRequestState();return e&&n.append(`Prefer`,`count=${e}`),new se({method:`DELETE`,url:t,headers:n,schema:this.schema,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}};function le(e,t){try{let t=JSON.parse(e);if(t&&typeof t==`object`&&!Array.isArray(t))return new u({message:String(t.message??e),details:t.details??``,hint:t.hint??``,code:t.code??``})}catch{}return new u({message:e||t,details:``,hint:``,code:``})}function ue(e,t,n){let r=e;return{success:!1,error:new u({message:`${r?.name??`FetchError`}: ${r?.message}`,details:``,hint:``,code:``}),data:null,count:null,status:t,statusText:n}}function de(e,t){return t===void 0||t<=0?e:(n,r)=>{let i=new AbortController,a=setTimeout(()=>i.abort(),t),o=r?.signal;if(o){if(o.aborted)return clearTimeout(a),e(n,r);let t=()=>{clearTimeout(a),i.abort()};return o.addEventListener(`abort`,t,{once:!0}),e(n,_(_({},r),{},{signal:i.signal})).finally(()=>{clearTimeout(a),o.removeEventListener(`abort`,t)})}return e(n,_(_({},r),{},{signal:i.signal})).finally(()=>clearTimeout(a))}}var fe=class e{constructor(e,{headers:t={},schema:n,fetch:r,timeout:i,urlLengthLimit:a=8e3,retry:o,wrapFetch:s}={}){this.url=e,this.headers=new Headers(t),this.schemaName=n,this.urlLengthLimit=a,this.timeout=i,this.wrapFetch=s,this.baseFetch=r??globalThis.fetch,this.fetch=this.baseFetch?this.decorateFetch(this.baseFetch):void 0,this.retry=o}decorateFetch(e){return de(this.wrapFetch?this.wrapFetch(e):e,this.timeout)}from(e,t){if(!e||typeof e!=`string`||e.trim()===``)throw Error(`Invalid relation name: relation must be a non-empty string.`);return new ce(new URL(`${this.url}/${e}`),{headers:new Headers(this.headers),schema:this.schemaName,fetch:t?.fetch?this.decorateFetch(t.fetch):this.fetch,urlLengthLimit:t?.urlLengthLimit??this.urlLengthLimit,retry:t?.retry??this.retry})}schema(t){return new e(this.url,{headers:this.headers,schema:t,fetch:this.baseFetch,timeout:this.timeout,wrapFetch:this.wrapFetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}async getOpenApiSpec(){var e=this;let t=new Headers(e.headers);t.set(`Accept`,`application/openapi+json`),e.schemaName&&t.set(`Accept-Profile`,e.schemaName);let n={};t.forEach((e,t)=>{n[t]=e});let r=e.fetch??globalThis.fetch,i;try{i=await re(r,`${e.url}/`,{method:`GET`,headers:n},e.retry??!0)}catch(e){return ue(e,0,``)}let a;try{a=await i.text()}catch(e){return ue(e,i.status,i.statusText)}if(i.ok)try{return{success:!0,error:null,data:JSON.parse(a),count:null,status:i.status,statusText:i.statusText}}catch{}return{success:!1,error:le(a,i.statusText),data:null,count:null,status:i.status,statusText:i.statusText}}rpc(e,t={},{head:n=!1,get:r=!1,count:i}={}){let a,o=new URL(`${this.url}/rpc/${e}`),s,c=e=>typeof e==`object`&&!!e&&(!Array.isArray(e)||e.some(c)),l=n&&Object.values(t).some(c);l?(a=`POST`,s=t):n||r?(a=n?`HEAD`:`GET`,Object.entries(t).filter(([e,t])=>t!==void 0).map(([e,t])=>[e,Array.isArray(t)?`{${t.join(`,`)}}`:`${t}`]).forEach(([e,t])=>{o.searchParams.append(e,t)})):(a=`POST`,s=t);let u=new Headers(this.headers);return l?u.set(`Prefer`,i?`count=${i},return=minimal`:`return=minimal`):i&&u.set(`Prefer`,`count=${i}`),new se({method:a,url:o,headers:u,schema:this.schemaName,body:s,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}},pe=class{constructor(){}static detectEnvironment(){if(typeof WebSocket<`u`)return{type:`native`,wsConstructor:WebSocket};let e=globalThis;if(typeof globalThis<`u`&&e.WebSocket!==void 0)return{type:`native`,wsConstructor:e.WebSocket};let t=typeof global<`u`?global:void 0;if(t&&t.WebSocket!==void 0)return{type:`native`,wsConstructor:t.WebSocket};if(typeof globalThis<`u`&&e.WebSocketPair!==void 0&&globalThis.WebSocket===void 0)return{type:`cloudflare`,error:`Cloudflare Workers detected. WebSocket clients are not supported in Cloudflare Workers.`,workaround:`Use Cloudflare Workers WebSocket API for server-side WebSocket handling, or deploy to a different runtime.`};if(typeof globalThis<`u`&&e.EdgeRuntime||typeof navigator<`u`&&navigator.userAgent?.includes(`Vercel-Edge`))return{type:`unsupported`,error:`Edge runtime detected (Vercel Edge/Netlify Edge). WebSockets are not supported in edge functions.`,workaround:`Use serverless functions or a different deployment target for WebSocket functionality.`};let n=globalThis.process;if(n){let e=n.versions;if(e&&e.node)return{type:`unsupported`,error:`Node.js detected but native WebSocket not found.`,workaround:`Ensure you are running Node.js 22+ or provide a WebSocket implementation via the transport option.`}}return{type:`unsupported`,error:`Unknown JavaScript runtime without WebSocket support.`,workaround:`Ensure you're running in a supported environment (browser, Node.js, Deno) or provide a custom WebSocket implementation.`}}static getWebSocketConstructor(){let e=this.detectEnvironment();if(e.wsConstructor)return e.wsConstructor;let t=e.error||`WebSocket not supported in this environment.`;throw e.workaround&&(t+=`\n\nSuggested solution: ${e.workaround}`),Error(t)}static isWebSocketSupported(){try{return this.detectEnvironment().type===`native`}catch{return!1}}};let me=`1.0.0`,y={closed:`closed`,errored:`errored`,joined:`joined`,joining:`joining`,leaving:`leaving`},he={close:`phx_close`,error:`phx_error`,join:`phx_join`,reply:`phx_reply`,leave:`phx_leave`,access_token:`access_token`},ge={connecting:`connecting`,open:`open`,closing:`closing`,closed:`closed`};var _e=class e{constructor(t){this.HEADER_LENGTH=1,this.USER_BROADCAST_PUSH_META_LENGTH=6,this.KINDS={userBroadcastPush:3,userBroadcast:4},this.BINARY_ENCODING=0,this.JSON_ENCODING=1,this.BROADCAST_EVENT=`broadcast`,this.allowedMetadataKeys=e.DEFAULT_METADATA_KEYS,this.allowedMetadataKeys=t??e.DEFAULT_METADATA_KEYS}encode(e,t){if(e.event===this.BROADCAST_EVENT&&!(e.payload instanceof ArrayBuffer)&&typeof e.payload.event==`string`)return t(this._binaryEncodeUserBroadcastPush(e));let n=[e.join_ref,e.ref,e.topic,e.event,e.payload];return t(JSON.stringify(n))}_binaryEncodeUserBroadcastPush(e){return this._isArrayBuffer(e.payload?.payload)?this._encodeBinaryUserBroadcastPush(e):this._encodeJsonUserBroadcastPush(e)}_encodeBinaryUserBroadcastPush(e){let t=e.payload?.payload??new ArrayBuffer(0);return this._encodeUserBroadcastPush(e,this.BINARY_ENCODING,t)}_encodeJsonUserBroadcastPush(e){let t=e.payload?.payload??{},n=new TextEncoder().encode(JSON.stringify(t)).buffer;return this._encodeUserBroadcastPush(e,this.JSON_ENCODING,n)}_encodeUserBroadcastPush(e,t,n){let r=new TextEncoder,i=r.encode(e.topic),a=r.encode(e.ref??``),o=r.encode(e.join_ref??``),s=r.encode(e.payload.event),c=this.allowedMetadataKeys?this._pick(e.payload,this.allowedMetadataKeys):{},l=r.encode(Object.keys(c).length===0?``:JSON.stringify(c));if(o.length>255)throw Error(`joinRef length ${o.length} exceeds maximum of 255`);if(a.length>255)throw Error(`ref length ${a.length} exceeds maximum of 255`);if(i.length>255)throw Error(`topic length ${i.length} exceeds maximum of 255`);if(s.length>255)throw Error(`userEvent length ${s.length} exceeds maximum of 255`);if(l.length>255)throw Error(`metadata length ${l.length} exceeds maximum of 255`);let u=this.USER_BROADCAST_PUSH_META_LENGTH+o.length+a.length+i.length+s.length+l.length,d=new ArrayBuffer(this.HEADER_LENGTH+u),f=new DataView(d),p=new Uint8Array(d),m=0;f.setUint8(m++,this.KINDS.userBroadcastPush),f.setUint8(m++,o.length),f.setUint8(m++,a.length),f.setUint8(m++,i.length),f.setUint8(m++,s.length),f.setUint8(m++,l.length),f.setUint8(m++,t),p.set(o,m),m+=o.length,p.set(a,m),m+=a.length,p.set(i,m),m+=i.length,p.set(s,m),m+=s.length,p.set(l,m),m+=l.length;var h=new Uint8Array(d.byteLength+n.byteLength);return h.set(new Uint8Array(d),0),h.set(new Uint8Array(n),d.byteLength),h.buffer}decode(e,t){if(this._isArrayBuffer(e))return t(this._binaryDecode(e));if(typeof e==`string`){let[n,r,i,a,o]=JSON.parse(e);return t({join_ref:n,ref:r,topic:i,event:a,payload:o})}return t({})}_binaryDecode(e){let t=new DataView(e),n=t.getUint8(0),r=new TextDecoder;switch(n){case this.KINDS.userBroadcast:return this._decodeUserBroadcast(e,t,r)}}_decodeUserBroadcast(e,t,n){let r=t.getUint8(1),i=t.getUint8(2),a=t.getUint8(3),o=t.getUint8(4),s=this.HEADER_LENGTH+4,c=n.decode(e.slice(s,s+r));s+=r;let l=n.decode(e.slice(s,s+i));s+=i;let u=n.decode(e.slice(s,s+a));s+=a;let d=e.slice(s,e.byteLength),f=o===this.JSON_ENCODING?JSON.parse(n.decode(d)):d,p={type:this.BROADCAST_EVENT,event:l,payload:f};return a>0&&(p.meta=JSON.parse(u)),{join_ref:null,ref:null,topic:c,event:this.BROADCAST_EVENT,payload:p}}_isArrayBuffer(e){return e instanceof ArrayBuffer||e?.constructor?.name===`ArrayBuffer`}_pick(e,t){return!e||typeof e!=`object`?{}:Object.fromEntries(Object.entries(e).filter(([e])=>t.includes(e)))}};_e.DEFAULT_METADATA_KEYS=[`persist`];var ve=_e,b;(function(e){e.abstime=`abstime`,e.bool=`bool`,e.date=`date`,e.daterange=`daterange`,e.float4=`float4`,e.float8=`float8`,e.int2=`int2`,e.int4=`int4`,e.int4range=`int4range`,e.int8=`int8`,e.int8range=`int8range`,e.json=`json`,e.jsonb=`jsonb`,e.money=`money`,e.numeric=`numeric`,e.oid=`oid`,e.reltime=`reltime`,e.text=`text`,e.time=`time`,e.timestamp=`timestamp`,e.timestamptz=`timestamptz`,e.timetz=`timetz`,e.tsrange=`tsrange`,e.tstzrange=`tstzrange`})(b||={});let ye=(e,t,n={})=>{let r=n.skipTypes??[];return t?Object.keys(t).reduce((n,i)=>(n[i]=be(i,e,t,r),n),{}):{}},be=(e,t,n,r)=>{let i=t.find(t=>t.name===e)?.type,a=n[e];return i&&!r.includes(i)?xe(i,a):Se(a)},xe=(e,t)=>{if(e.charAt(0)===`_`)return Ee(t,e.slice(1,e.length));switch(e){case b.bool:return Ce(t);case b.float4:case b.float8:case b.int2:case b.int4:case b.int8:case b.numeric:case b.oid:return we(t);case b.json:case b.jsonb:return Te(t);case b.timestamp:return De(t);case b.abstime:case b.date:case b.daterange:case b.int4range:case b.int8range:case b.money:case b.reltime:case b.text:case b.time:case b.timestamptz:case b.timetz:case b.tsrange:case b.tstzrange:return Se(t);default:return Se(t)}},Se=e=>e,Ce=e=>{switch(e){case`t`:return!0;case`f`:return!1;default:return e}},we=e=>{if(typeof e==`string`){let t=parseFloat(e);if(!Number.isNaN(t))return t}return e},Te=e=>{if(typeof e==`string`)try{return JSON.parse(e)}catch{return e}return e},Ee=(e,t)=>{if(typeof e!=`string`)return e;let n=e.length-1,r=e[n];if(e[0]===`{`&&r===`}`){let r,i=e.slice(1,n);try{r=JSON.parse(`[`+i+`]`)}catch{r=i?i.split(`,`):[]}return r.map(e=>xe(t,e))}return e},De=e=>typeof e==`string`?e.replace(` `,`T`):e,Oe=e=>{let t=new URL(e);return t.protocol=t.protocol.replace(/^ws/i,`http`),t.pathname=t.pathname.replace(/\/+$/,``).replace(/\/socket\/websocket$/i,``).replace(/\/socket$/i,``).replace(/\/websocket$/i,``),t.pathname===``||t.pathname===`/`?t.pathname=`/api/broadcast`:t.pathname+=`/api/broadcast`,t.href};var ke=e=>typeof e==`function`?e:function(){return e},Ae=typeof self<`u`?self:null,x=typeof window<`u`?window:null,S=Ae||x||globalThis,je=`2.0.0`,Me=1e4,Ne=1e3,Pe=100,C={connecting:0,open:1,closing:2,closed:3},w={closed:`closed`,errored:`errored`,joined:`joined`,joining:`joining`,leaving:`leaving`},T={close:`phx_close`,error:`phx_error`,join:`phx_join`,reply:`phx_reply`,leave:`phx_leave`},Fe={longpoll:`longpoll`,websocket:`websocket`},Ie={complete:4},Le=`base64url.bearer.phx.`,Re=class{constructor(e,t,n,r){this.channel=e,this.event=t,this.payload=n||function(){return{}},this.receivedResp=null,this.timeout=r,this.timeoutTimer=null,this.recHooks=[],this.sent=!1,this.ref=void 0}resend(e){this.timeout=e,this.reset(),this.send()}send(){this.hasReceived(`timeout`)||(this.startTimeout(),this.sent=!0,this.channel.socket.push({topic:this.channel.topic,event:this.event,payload:this.payload(),ref:this.ref,join_ref:this.channel.joinRef()}))}receive(e,t){return this.hasReceived(e)&&t(this.receivedResp.response),this.recHooks.push({status:e,callback:t}),this}reset(){this.cancelRefEvent(),this.ref=null,this.refEvent=null,this.receivedResp=null,this.sent=!1}destroy(){this.cancelRefEvent(),this.cancelTimeout()}matchReceive({status:e,response:t,_ref:n}){this.recHooks.filter(t=>t.status===e).forEach(e=>e.callback(t))}cancelRefEvent(){this.refEvent&&this.channel.off(this.refEvent)}cancelTimeout(){clearTimeout(this.timeoutTimer),this.timeoutTimer=null}startTimeout(){this.timeoutTimer&&this.cancelTimeout(),this.ref=this.channel.socket.makeRef(),this.refEvent=this.channel.replyEventName(this.ref),this.channel.on(this.refEvent,e=>{this.cancelRefEvent(),this.cancelTimeout(),this.receivedResp=e,this.matchReceive(e)}),this.timeoutTimer=setTimeout(()=>{this.trigger(`timeout`,{})},this.timeout)}hasReceived(e){return this.receivedResp&&this.receivedResp.status===e}trigger(e,t){this.channel.trigger(this.refEvent,{status:e,response:t})}},ze=class{constructor(e,t){this.callback=e,this.timerCalc=t,this.timer=void 0,this.tries=0}reset(){this.tries=0,clearTimeout(this.timer)}scheduleTimeout(){clearTimeout(this.timer),this.timer=setTimeout(()=>{this.tries+=1,this.callback()},this.timerCalc(this.tries+1))}},Be=class{constructor(e,t,n){this.state=w.closed,this.topic=e,this.params=ke(t||{}),this.socket=n,this.bindings=[],this.bindingRef=0,this.timeout=this.socket.timeout,this.joinedOnce=!1,this.joinPush=new Re(this,T.join,this.params,this.timeout),this.pushBuffer=[],this.stateChangeRefs=[],this.rejoinTimer=new ze(()=>{this.socket.isConnected()&&this.rejoin()},this.socket.rejoinAfterMs),this.stateChangeRefs.push(this.socket.onError(()=>this.rejoinTimer.reset())),this.stateChangeRefs.push(this.socket.onOpen(()=>{this.rejoinTimer.reset(),this.isErrored()&&this.rejoin()})),this.joinPush.receive(`ok`,()=>{this.state=w.joined,this.rejoinTimer.reset(),this.pushBuffer.forEach(e=>e.send()),this.pushBuffer=[]}),this.joinPush.receive(`error`,e=>{this.state=w.errored,this.socket.hasLogger()&&this.socket.log(`channel`,`error ${this.topic}`,e),this.socket.isConnected()&&this.rejoinTimer.scheduleTimeout()}),this.onClose(()=>{this.rejoinTimer.reset(),this.socket.hasLogger()&&this.socket.log(`channel`,`close ${this.topic}`),this.state=w.closed,this.socket.remove(this)}),this.onError(e=>{this.socket.hasLogger()&&this.socket.log(`channel`,`error ${this.topic}`,e),this.isJoining()&&this.joinPush.reset(),this.state=w.errored,this.socket.isConnected()&&this.rejoinTimer.scheduleTimeout()}),this.joinPush.receive(`timeout`,()=>{this.socket.hasLogger()&&this.socket.log(`channel`,`timeout ${this.topic}`,this.joinPush.timeout),new Re(this,T.leave,ke({}),this.timeout).send(),this.state=w.errored,this.joinPush.reset(),this.socket.isConnected()&&this.rejoinTimer.scheduleTimeout()}),this.on(T.reply,(e,t)=>{this.trigger(this.replyEventName(t),e)})}join(e=this.timeout){if(this.joinedOnce)throw Error(`tried to join multiple times. 'join' can only be called a single time per channel instance`);return this.timeout=e,this.joinedOnce=!0,this.rejoin(),this.joinPush}teardown(){this.pushBuffer.forEach(e=>e.destroy()),this.pushBuffer=[],this.rejoinTimer.reset(),this.joinPush.destroy(),this.state=w.closed,this.bindings=[]}onClose(e){this.on(T.close,e)}onError(e){return this.on(T.error,t=>e(t))}on(e,t){let n=this.bindingRef++;return this.bindings.push({event:e,ref:n,callback:t}),n}off(e,t){this.bindings=this.bindings.filter(n=>!(n.event===e&&(t===void 0||t===n.ref)))}canPush(){return this.socket.isConnected()&&this.isJoined()}push(e,t,n=this.timeout){if(t||={},!this.joinedOnce)throw Error(`tried to push '${e}' to '${this.topic}' before joining. Use channel.join() before pushing events`);let r=new Re(this,e,function(){return t},n);return this.canPush()?r.send():(r.startTimeout(),this.pushBuffer.push(r)),r}leave(e=this.timeout){this.rejoinTimer.reset(),this.joinPush.cancelTimeout(),this.state=w.leaving;let t=()=>{this.socket.hasLogger()&&this.socket.log(`channel`,`leave ${this.topic}`),this.trigger(T.close,`leave`)},n=new Re(this,T.leave,ke({}),e);return n.receive(`ok`,()=>t()).receive(`timeout`,()=>t()),n.send(),this.canPush()||n.trigger(`ok`,{}),n}onMessage(e,t,n){return t}filterBindings(e,t,n){return!0}isMember(e,t,n,r){return this.topic===e?r&&r!==this.joinRef()?(this.socket.hasLogger()&&this.socket.log(`channel`,`dropping outdated message`,{topic:e,event:t,payload:n,joinRef:r}),!1):!0:!1}joinRef(){return this.joinPush.ref}rejoin(e=this.timeout){this.isLeaving()||(this.socket.leaveOpenTopic(this.topic),this.state=w.joining,this.joinPush.resend(e))}trigger(e,t,n,r){let i=this.onMessage(e,t,n,r);if(t&&!i)throw Error(`channel onMessage callbacks must return the payload, modified or unmodified`);let a=this.bindings.filter(r=>r.event===e&&this.filterBindings(r,t,n));for(let e=0;e<a.length;e++)a[e].callback(i,n,r||this.joinRef())}replyEventName(e){return`chan_reply_${e}`}isClosed(){return this.state===w.closed}isErrored(){return this.state===w.errored}isJoined(){return this.state===w.joined}isJoining(){return this.state===w.joining}isLeaving(){return this.state===w.leaving}},Ve=class{static request(e,t,n,r,i,a,o){if(S.XDomainRequest){let n=new S.XDomainRequest;return this.xdomainRequest(n,e,t,r,i,a,o)}else if(S.XMLHttpRequest){let s=new S.XMLHttpRequest;return this.xhrRequest(s,e,t,n,r,i,a,o)}else if(S.fetch&&S.AbortController)return this.fetchRequest(e,t,n,r,i,a,o);else throw Error(`No suitable XMLHttpRequest implementation found`)}static fetchRequest(e,t,n,r,i,a,o){let s={method:e,headers:n,body:r},c=null;return i&&(c=new AbortController,setTimeout(()=>c.abort(),i),s.signal=c.signal),S.fetch(t,s).then(e=>e.text()).then(e=>this.parseJSON(e)).then(e=>o&&o(e)).catch(e=>{e.name===`AbortError`&&a?a():o&&o(null)}),c}static xdomainRequest(e,t,n,r,i,a,o){return e.timeout=i,e.open(t,n),e.onload=()=>{let t=this.parseJSON(e.responseText);o&&o(t)},a&&(e.ontimeout=a),e.onprogress=()=>{},e.send(r),e}static xhrRequest(e,t,n,r,i,a,o,s){e.open(t,n,!0),e.timeout=a;for(let[t,n]of Object.entries(r))e.setRequestHeader(t,n);return e.onerror=()=>s&&s(null),e.onreadystatechange=()=>{e.readyState===Ie.complete&&s&&s(this.parseJSON(e.responseText))},o&&(e.ontimeout=o),e.send(i),e}static parseJSON(e){if(!e||e===``)return null;try{return JSON.parse(e)}catch{return console&&console.log(`failed to parse JSON response`,e),null}}static serialize(e,t){let n=[];for(var r in e){if(!Object.prototype.hasOwnProperty.call(e,r))continue;let i=t?`${t}[${r}]`:r,a=e[r];typeof a==`object`?n.push(this.serialize(a,i)):n.push(encodeURIComponent(i)+`=`+encodeURIComponent(a))}return n.join(`&`)}static appendParams(e,t){return Object.keys(t).length===0?e:`${e}${e.match(/\?/)?`&`:`?`}${this.serialize(t)}`}},He=e=>{let t=``,n=new Uint8Array(e),r=n.byteLength;for(let e=0;e<r;e++)t+=String.fromCharCode(n[e]);return btoa(t)},Ue=class{constructor(e,t){t&&t.length===2&&t[1].startsWith(Le)&&(this.authToken=atob(t[1].slice(Le.length))),this.endPoint=null,this.token=null,this.skipHeartbeat=!0,this.reqs=new Set,this.awaitingBatchAck=!1,this.currentBatch=null,this.currentBatchTimer=null,this.batchBuffer=[],this.onopen=function(){},this.onerror=function(){},this.onmessage=function(){},this.onclose=function(){},this.pollEndpoint=this.normalizeEndpoint(e),this.readyState=C.connecting,setTimeout(()=>this.poll(),0)}normalizeEndpoint(e){return e.replace(`ws://`,`http://`).replace(`wss://`,`https://`).replace(RegExp(`(.*)/`+Fe.websocket),`$1/`+Fe.longpoll)}endpointURL(){return Ve.appendParams(this.pollEndpoint,{token:this.token})}closeAndRetry(e,t,n){this.close(e,t,n),this.readyState=C.connecting}ontimeout(){this.onerror(`timeout`),this.closeAndRetry(1005,`timeout`,!1)}isActive(){return this.readyState===C.open||this.readyState===C.connecting}poll(){let e={Accept:`application/json`};this.authToken&&(e[`X-Phoenix-AuthToken`]=this.authToken),this.ajax(`GET`,e,null,()=>this.ontimeout(),e=>{if(e){var{status:t,token:n,messages:r}=e;if(t===410&&this.token!==null){this.onerror(410),this.closeAndRetry(3410,`session_gone`,!1);return}this.token=n}else t=0;switch(t){case 200:r.forEach(e=>{setTimeout(()=>this.onmessage({data:e}),0)}),this.poll();break;case 204:this.poll();break;case 410:this.readyState=C.open,this.onopen({}),this.poll();break;case 403:this.onerror(403),this.close(1008,`forbidden`,!1);break;case 0:case 500:this.onerror(500),this.closeAndRetry(1011,`internal server error`,500);break;default:throw Error(`unhandled poll status ${t}`)}})}send(e){typeof e!=`string`&&(e=He(e)),this.currentBatch?this.currentBatch.push(e):this.awaitingBatchAck?this.batchBuffer.push(e):(this.currentBatch=[e],this.currentBatchTimer=setTimeout(()=>{this.batchSend(this.currentBatch),this.currentBatch=null},0))}batchSend(e,t=0){this.awaitingBatchAck=!0;let n=t+Pe,r=e.slice(t,n);this.ajax(`POST`,{"Content-Type":`application/x-ndjson`},r.join(`
 `),()=>this.onerror(`timeout`),t=>{!t||t.status!==200?(this.awaitingBatchAck=!1,this.onerror(t&&t.status),this.closeAndRetry(1011,`internal server error`,!1)):n<e.length?this.batchSend(e,n):this.batchBuffer.length>0?(this.batchSend(this.batchBuffer),this.batchBuffer=[]):this.awaitingBatchAck=!1})}close(e,t,n){for(let e of this.reqs)e.abort();this.readyState=C.closed;let r=Object.assign({code:1e3,reason:void 0,wasClean:!0},{code:e,reason:t,wasClean:n});this.batchBuffer=[],clearTimeout(this.currentBatchTimer),this.currentBatchTimer=null,typeof CloseEvent<`u`?this.onclose(new CloseEvent(`close`,r)):this.onclose(r)}ajax(e,t,n,r,i){let a;a=Ve.request(e,this.endpointURL(),t,n,this.timeout,()=>{this.reqs.delete(a),r()},e=>{this.reqs.delete(a),this.isActive()&&i(e)}),this.reqs.add(a)}},We=class e{constructor(t,n={}){let r=n.events||{state:`presence_state`,diff:`presence_diff`};this.state=Object.create(null),this.pendingDiffs=[],this.channel=t,this.joinRef=null,this.caller={onJoin:function(){},onLeave:function(){},onSync:function(){}},this.channel.on(r.state,t=>{let{onJoin:n,onLeave:r,onSync:i}=this.caller;this.joinRef=this.channel.joinRef(),this.state=e.syncState(this.state,t,n,r),this.pendingDiffs.forEach(t=>{this.state=e.syncDiff(this.state,t,n,r)}),this.pendingDiffs=[],i()}),this.channel.on(r.diff,t=>{let{onJoin:n,onLeave:r,onSync:i}=this.caller;this.inPendingSyncState()?this.pendingDiffs.push(t):(this.state=e.syncDiff(this.state,t,n,r),i())})}onJoin(e){this.caller.onJoin=e}onLeave(e){this.caller.onLeave=e}onSync(e){this.caller.onSync=e}list(t){return e.list(this.state,t)}inPendingSyncState(){return!this.joinRef||this.joinRef!==this.channel.joinRef()}static syncState(e,t,n,r){let i=this.toNullProtoObj(this.clone(e));t=this.toNullProtoObj(t);let a=Object.create(null),o=Object.create(null);return this.map(i,(e,n)=>{t[e]||(o[e]=n)}),this.map(t,(e,t)=>{let n=i[e];if(n){let r=t.metas.map(e=>e.phx_ref),i=n.metas.map(e=>e.phx_ref),s=t.metas.filter(e=>i.indexOf(e.phx_ref)<0),c=n.metas.filter(e=>r.indexOf(e.phx_ref)<0);s.length>0&&(a[e]=t,a[e].metas=s),c.length>0&&(o[e]=this.clone(n),o[e].metas=c)}else a[e]=t}),this.syncDiff(i,{joins:a,leaves:o},n,r)}static syncDiff(e,t,n,r){e=this.toNullProtoObj(e);let{joins:i,leaves:a}=this.clone(t);return n||=function(){},r||=function(){},this.map(i,(t,r)=>{let i=e[t];if(e[t]=this.clone(r),i){let n=e[t].metas.map(e=>e.phx_ref),r=i.metas.filter(e=>n.indexOf(e.phx_ref)<0);e[t].metas.unshift(...r)}n(t,i,r)}),this.map(a,(t,n)=>{let i=e[t];if(!i)return;let a=n.metas.map(e=>e.phx_ref);i.metas=i.metas.filter(e=>a.indexOf(e.phx_ref)<0),r(t,i,n),i.metas.length===0&&delete e[t]}),e}static list(e,t){return t||=function(e,t){return t},this.map(e,(e,n)=>t(e,n))}static map(e,t){return Object.getOwnPropertyNames(e).map(n=>t(n,e[n]))}static toNullProtoObj(e){if(Object.getPrototypeOf(e)===null)return e;let t=Object.create(null);return Object.getOwnPropertyNames(e).forEach(n=>{t[n]=e[n]}),t}static clone(e){return JSON.parse(JSON.stringify(e))}},Ge={HEADER_LENGTH:1,META_LENGTH:4,KINDS:{push:0,reply:1,broadcast:2},encode(e,t){if(e.payload.constructor===ArrayBuffer)return t(this.binaryEncode(e));{let n=[e.join_ref,e.ref,e.topic,e.event,e.payload];return t(JSON.stringify(n))}},decode(e,t){if(e.constructor===ArrayBuffer)return t(this.binaryDecode(e));{let[n,r,i,a,o]=JSON.parse(e);return t({join_ref:n,ref:r,topic:i,event:a,payload:o})}},binaryEncode(e){let{join_ref:t,ref:n,event:r,topic:i,payload:a}=e,o=new TextEncoder,s=o.encode(t),c=o.encode(n),l=o.encode(i),u=o.encode(r);this.assertFieldSize(s.byteLength,`join_ref`),this.assertFieldSize(c.byteLength,`ref`),this.assertFieldSize(l.byteLength,`topic`),this.assertFieldSize(u.byteLength,`event`);let d=this.META_LENGTH+s.byteLength+c.byteLength+l.byteLength+u.byteLength,f=new ArrayBuffer(this.HEADER_LENGTH+d),p=new Uint8Array(f),m=new DataView(f),h=0;m.setUint8(h++,this.KINDS.push),m.setUint8(h++,s.byteLength),m.setUint8(h++,c.byteLength),m.setUint8(h++,l.byteLength),m.setUint8(h++,u.byteLength),p.set(s,h),h+=s.byteLength,p.set(c,h),h+=c.byteLength,p.set(l,h),h+=l.byteLength,p.set(u,h),h+=u.byteLength;var g=new Uint8Array(f.byteLength+a.byteLength);return g.set(p,0),g.set(new Uint8Array(a),f.byteLength),g.buffer},assertFieldSize(e,t){if(e>255)throw Error(`unable to convert ${t} to binary: must be less than or equal to 255 bytes, but is ${e} bytes`)},binaryDecode(e){let t=new DataView(e),n=t.getUint8(0),r=new TextDecoder;switch(n){case this.KINDS.push:return this.decodePush(e,t,r);case this.KINDS.reply:return this.decodeReply(e,t,r);case this.KINDS.broadcast:return this.decodeBroadcast(e,t,r)}},decodePush(e,t,n){let r=t.getUint8(1),i=t.getUint8(2),a=t.getUint8(3),o=this.HEADER_LENGTH+this.META_LENGTH-1,s=n.decode(e.slice(o,o+r));o+=r;let c=n.decode(e.slice(o,o+i));o+=i;let l=n.decode(e.slice(o,o+a));return o+=a,{join_ref:s,ref:null,topic:c,event:l,payload:e.slice(o,e.byteLength)}},decodeReply(e,t,n){let r=t.getUint8(1),i=t.getUint8(2),a=t.getUint8(3),o=t.getUint8(4),s=this.HEADER_LENGTH+this.META_LENGTH,c=n.decode(e.slice(s,s+r));s+=r;let l=n.decode(e.slice(s,s+i));s+=i;let u=n.decode(e.slice(s,s+a));s+=a;let d=n.decode(e.slice(s,s+o));s+=o;let f={status:d,response:e.slice(s,e.byteLength)};return{join_ref:c,ref:l,topic:u,event:T.reply,payload:f}},decodeBroadcast(e,t,n){let r=t.getUint8(1),i=t.getUint8(2),a=this.HEADER_LENGTH+2,o=n.decode(e.slice(a,a+r));a+=r;let s=n.decode(e.slice(a,a+i));return a+=i,{join_ref:null,ref:null,topic:o,event:s,payload:e.slice(a,e.byteLength)}}},Ke=class{constructor(e,t={}){this.stateChangeCallbacks={open:[],close:[],error:[],message:[]},this.channels=[],this.sendBuffer=[],this.ref=0,this.fallbackRef=null,this.timeout=t.timeout||Me,this.transport=t.transport||S.WebSocket||Ue,this.conn=void 0,this.primaryPassedHealthCheck=!1,this.longPollFallbackMs=t.longPollFallbackMs,this.fallbackTimer=null;let n=null;try{n=S&&S.sessionStorage}catch{}this.sessionStore=t.sessionStorage||n,this.establishedConnections=0,this.defaultEncoder=Ge.encode.bind(Ge),this.defaultDecoder=Ge.decode.bind(Ge),this.closeWasClean=!0,this.disconnecting=!1,this.binaryType=t.binaryType||`arraybuffer`,this.connectClock=1,this.pageHidden=!1,this.encode=void 0,this.decode=void 0,this.transport===Ue?(this.encode=this.defaultEncoder,this.decode=this.defaultDecoder):(this.encode=t.encode||this.defaultEncoder,this.decode=t.decode||this.defaultDecoder);let r=null;x&&x.addEventListener&&(x.addEventListener(`pagehide`,e=>{this.conn&&(this.disconnect(),r=this.connectClock)}),x.addEventListener(`pageshow`,e=>{r===this.connectClock&&(r=null,this.connect())}),x.addEventListener(`visibilitychange`,()=>{document.visibilityState===`hidden`?this.pageHidden=!0:(this.pageHidden=!1,!this.isConnected()&&!this.closeWasClean&&this.teardown(()=>this.connect()))})),this.heartbeatIntervalMs=t.heartbeatIntervalMs||3e4,this.autoSendHeartbeat=t.autoSendHeartbeat??!0,this.heartbeatCallback=t.heartbeatCallback??(()=>{}),this.rejoinAfterMs=e=>t.rejoinAfterMs?t.rejoinAfterMs(e):[1e3,2e3,5e3][e-1]||1e4,this.reconnectAfterMs=e=>t.reconnectAfterMs?t.reconnectAfterMs(e):[10,50,100,150,200,250,500,1e3,2e3][e-1]||5e3,this.logger=t.logger||null,!this.logger&&t.debug&&(this.logger=(e,t,n)=>{console.log(`${e}: ${t}`,n)}),this.longpollerTimeout=t.longpollerTimeout||2e4,this.params=ke(t.params||{}),this.endPoint=`${e}/${Fe.websocket}`,this.vsn=t.vsn||je,this.heartbeatTimeoutTimer=null,this.heartbeatTimer=null,this.heartbeatSentAt=null,this.pendingHeartbeatRef=null,this.reconnectTimer=new ze(()=>{if(this.pageHidden){this.log(`Not reconnecting as page is hidden!`),this.teardown();return}this.teardown(async()=>{t.beforeReconnect&&await t.beforeReconnect(),this.connect()})},this.reconnectAfterMs),this.authToken=t.authToken&&ke(t.authToken)}getLongPollTransport(){return Ue}replaceTransport(e){this.connectClock++,this.closeWasClean=!0,clearTimeout(this.fallbackTimer),this.reconnectTimer.reset(),this.conn&&=(this.conn.close(),null),this.transport=e}protocol(){return location.protocol.match(/^https/)?`wss`:`ws`}endPointURL(){let e=Ve.appendParams(Ve.appendParams(this.endPoint,this.params()),{vsn:this.vsn});return e.charAt(0)===`/`?e.charAt(1)===`/`?`${this.protocol()}:${e}`:`${this.protocol()}://${location.host}${e}`:e}disconnect(e,t,n){this.connectClock++,this.disconnecting=!0,this.closeWasClean=!0,clearTimeout(this.fallbackTimer),this.reconnectTimer.reset(),this.teardown(()=>{this.disconnecting=!1,e&&e()},t,n)}connect(e){e&&(console&&console.log(`passing params to connect is deprecated. Instead pass :params to the Socket constructor`),this.params=ke(e)),!(this.conn&&!this.disconnecting)&&(this.longPollFallbackMs&&this.transport!==Ue?this.connectWithFallback(Ue,this.longPollFallbackMs):this.transportConnect())}log(e,t,n){this.logger&&this.logger(e,t,n)}hasLogger(){return this.logger!==null}onOpen(e){let t=this.makeRef();return this.stateChangeCallbacks.open.push([t,e]),t}onClose(e){let t=this.makeRef();return this.stateChangeCallbacks.close.push([t,e]),t}onError(e){let t=this.makeRef();return this.stateChangeCallbacks.error.push([t,e]),t}onMessage(e){let t=this.makeRef();return this.stateChangeCallbacks.message.push([t,e]),t}onHeartbeat(e){this.heartbeatCallback=e}ping(e){if(!this.isConnected())return!1;let t=this.makeRef(),n=Date.now();this.push({topic:`phoenix`,event:`heartbeat`,payload:{},ref:t});let r=this.onMessage(i=>{i.ref===t&&(this.off([r]),e(Date.now()-n))});return!0}transportName(e){switch(e){case Ue:return`LongPoll`;default:return e.name}}transportConnect(){this.connectClock++,this.closeWasClean=!1;let e;this.authToken&&(e=[`phoenix`,`${Le}${btoa(this.authToken()).replace(/=/g,``)}`]),this.conn=new this.transport(this.endPointURL(),e),this.conn.binaryType=this.binaryType,this.conn.timeout=this.longpollerTimeout,this.conn.onopen=()=>this.onConnOpen(),this.conn.onerror=e=>this.onConnError(e),this.conn.onmessage=e=>this.onConnMessage(e),this.conn.onclose=e=>this.onConnClose(e)}getSession(e){return this.sessionStore&&this.sessionStore.getItem(e)}storeSession(e,t){this.sessionStore&&this.sessionStore.setItem(e,t)}connectWithFallback(e,t=2500){clearTimeout(this.fallbackTimer);let n=!1,r=!0,i,a=this.transportName(e),o=t=>{this.log(`transport`,`falling back to ${a}...`,t),this.off([void 0,i]),r=!1,this.replaceTransport(e),this.transportConnect()};if(this.getSession(`phx:fallback:${a}`))return o(`memorized`);this.fallbackTimer=setTimeout(o,t),i=this.onError(e=>{this.log(`transport`,`error`,e),r&&!n&&(clearTimeout(this.fallbackTimer),o(e))}),this.fallbackRef&&this.off([this.fallbackRef]),this.fallbackRef=this.onOpen(()=>{if(n=!0,!r){let t=this.transportName(e);return this.primaryPassedHealthCheck||this.storeSession(`phx:fallback:${t}`,`true`),this.log(`transport`,`established ${t} fallback`)}clearTimeout(this.fallbackTimer),this.fallbackTimer=setTimeout(o,t),this.ping(e=>{this.log(`transport`,`connected to primary after`,e),this.primaryPassedHealthCheck=!0,clearTimeout(this.fallbackTimer)})}),this.transportConnect()}clearHeartbeats(){clearTimeout(this.heartbeatTimer),clearTimeout(this.heartbeatTimeoutTimer)}onConnOpen(){this.hasLogger()&&this.log(`transport`,`connected to ${this.endPointURL()}`),this.closeWasClean=!1,this.disconnecting=!1,this.establishedConnections++,this.flushSendBuffer(),this.reconnectTimer.reset(),this.autoSendHeartbeat&&this.resetHeartbeat(),this.triggerStateCallbacks(`open`)}heartbeatTimeout(){if(this.pendingHeartbeatRef){this.pendingHeartbeatRef=null,this.heartbeatSentAt=null,this.hasLogger()&&this.log(`transport`,`heartbeat timeout. Attempting to re-establish connection`);try{this.heartbeatCallback(`timeout`)}catch(e){this.log(`error`,`error in heartbeat callback`,e)}this.triggerChanError(Error(`heartbeat timeout`)),this.closeWasClean=!1,this.teardown(()=>this.reconnectTimer.scheduleTimeout(),Ne,`heartbeat timeout`)}}resetHeartbeat(){this.conn&&this.conn.skipHeartbeat||(this.pendingHeartbeatRef=null,this.clearHeartbeats(),this.heartbeatTimer=setTimeout(()=>this.sendHeartbeat(),this.heartbeatIntervalMs))}teardown(e,t,n){if(!this.conn)return e&&e();let r=this.conn;this.waitForBufferDone(r,()=>{t?r.close(t,n||``):r.close(),this.waitForSocketClosed(r,()=>{this.conn===r&&(this.conn.onopen=function(){},this.conn.onerror=function(){},this.conn.onmessage=function(){},this.conn.onclose=function(){},this.conn=null),e&&e()})})}waitForBufferDone(e,t,n=1){if(n===5||!e.bufferedAmount){t();return}setTimeout(()=>{this.waitForBufferDone(e,t,n+1)},150*n)}waitForSocketClosed(e,t,n=1){if(n===5||e.readyState===C.closed){t();return}setTimeout(()=>{this.waitForSocketClosed(e,t,n+1)},150*n)}onConnClose(e){this.conn&&(this.conn.onclose=()=>{}),this.hasLogger()&&this.log(`transport`,`close`,e),this.triggerChanError(e),this.clearHeartbeats(),this.closeWasClean||this.reconnectTimer.scheduleTimeout(),this.triggerStateCallbacks(`close`,e)}onConnError(e){this.hasLogger()&&this.log(`transport`,`error`,e);let t=this.transport,n=this.establishedConnections;this.triggerStateCallbacks(`error`,e,t,n),(t===this.transport||n>0)&&this.triggerChanError(e)}triggerChanError(e){this.channels.forEach(t=>{t.isErrored()||t.isLeaving()||t.isClosed()||t.trigger(T.error,e)})}connectionState(){switch(this.conn&&this.conn.readyState){case C.connecting:return`connecting`;case C.open:return`open`;case C.closing:return`closing`;default:return`closed`}}isConnected(){return this.connectionState()===`open`}remove(e){this.off(e.stateChangeRefs),this.channels=this.channels.filter(t=>t!==e)}off(e){for(let t in this.stateChangeCallbacks)this.stateChangeCallbacks[t]=this.stateChangeCallbacks[t].filter(([t])=>e.indexOf(t)===-1)}channel(e,t={}){let n=new Be(e,t,this);return this.channels.push(n),n}push(e){if(this.hasLogger()){let{topic:t,event:n,payload:r,ref:i,join_ref:a}=e;this.log(`push`,`${t} ${n} (${a}, ${i})`,r)}this.isConnected()?this.encode(e,e=>this.conn.send(e)):this.sendBuffer.push(()=>this.encode(e,e=>this.conn.send(e)))}makeRef(){let e=this.ref+1;return e===this.ref?this.ref=0:this.ref=e,this.ref.toString()}sendHeartbeat(){if(!this.isConnected()){try{this.heartbeatCallback(`disconnected`)}catch(e){this.log(`error`,`error in heartbeat callback`,e)}return}if(this.pendingHeartbeatRef){this.heartbeatTimeout();return}this.pendingHeartbeatRef=this.makeRef(),this.heartbeatSentAt=Date.now(),this.push({topic:`phoenix`,event:`heartbeat`,payload:{},ref:this.pendingHeartbeatRef});try{this.heartbeatCallback(`sent`)}catch(e){this.log(`error`,`error in heartbeat callback`,e)}this.heartbeatTimeoutTimer=setTimeout(()=>this.heartbeatTimeout(),this.heartbeatIntervalMs)}flushSendBuffer(){this.isConnected()&&this.sendBuffer.length>0&&(this.sendBuffer.forEach(e=>e()),this.sendBuffer=[])}onConnMessage(e){this.decode(e.data,e=>{let{topic:t,event:n,payload:r,ref:i,join_ref:a}=e;if(i&&i===this.pendingHeartbeatRef){let e=this.heartbeatSentAt?Date.now()-this.heartbeatSentAt:void 0;this.clearHeartbeats();try{this.heartbeatCallback(r.status===`ok`?`ok`:`error`,e)}catch(e){this.log(`error`,`error in heartbeat callback`,e)}this.pendingHeartbeatRef=null,this.heartbeatSentAt=null,this.autoSendHeartbeat&&(this.heartbeatTimer=setTimeout(()=>this.sendHeartbeat(),this.heartbeatIntervalMs))}this.hasLogger()&&this.log(`receive`,`${r.status||``} ${t} ${n} ${i&&`(`+i+`)`||``}`.trim(),r);for(let e=0;e<this.channels.length;e++){let o=this.channels[e];o.isMember(t,n,r,a)&&o.trigger(n,r,i,a)}this.triggerStateCallbacks(`message`,e)})}triggerStateCallbacks(e,...t){try{this.stateChangeCallbacks[e].forEach(([n,r])=>{try{r(...t)}catch(t){this.log(`error`,`error in ${e} callback`,t)}})}catch(t){this.log(`error`,`error triggering ${e} callbacks`,t)}}leaveOpenTopic(e){let t=this.channels.find(t=>t.topic===e&&(t.isJoined()||t.isJoining()));t&&(this.hasLogger()&&this.log(`transport`,`leaving duplicate topic "${e}"`),t.leave())}},qe=class e{constructor(t,n){let r=Xe(n);this.presence=new We(t.getChannel(),r),this.presence.onJoin((n,r,i)=>{let a=e.onJoinPayload(n,r,i);t.getChannel().trigger(`presence`,a)}),this.presence.onLeave((n,r,i)=>{let a=e.onLeavePayload(n,r,i);t.getChannel().trigger(`presence`,a)}),this.presence.onSync(()=>{t.getChannel().trigger(`presence`,{event:`sync`})})}get state(){return e.transformState(this.presence.state)}static transformState(e){return e=Ye(e),Object.getOwnPropertyNames(e).reduce((t,n)=>{let r=e[n];return t[n]=Je(r),t},{})}static onJoinPayload(e,t,n){return{event:`join`,key:e,currentPresences:Ze(t),newPresences:Je(n)}}static onLeavePayload(e,t,n){return{event:`leave`,key:e,currentPresences:Ze(t),leftPresences:Je(n)}}};function Je(e){return e.metas.map(e=>{let t=Object.getOwnPropertyDescriptors(e),n=Object.defineProperties({},t);return n.presence_ref=n.phx_ref,delete n.phx_ref,delete n.phx_ref_prev,n})}function Ye(e){return JSON.parse(JSON.stringify(e))}function Xe(e){return e?.events&&{events:e.events}}function Ze(e){return e?.metas?Je(e):[]}var Qe;(function(e){e.SYNC=`sync`,e.JOIN=`join`,e.LEAVE=`leave`})(Qe||={});var $e=class{get state(){return this.presenceAdapter.state}constructor(e,t){this.channel=e,this.presenceAdapter=new qe(this.channel.channelAdapter,t)}};function et(e){if(e instanceof Error)return e;if(typeof e==`string`)return Error(e);if(e&&typeof e==`object`){let t=e;if(typeof t.code==`number`){let n=typeof t.reason==`string`&&t.reason?` (${t.reason})`:``;return Error(`socket closed: ${t.code}${n}`,{cause:e})}return Error(`channel error: transport failure`,{cause:e})}return Error(`channel error: connection lost`)}var tt=class{constructor(e,t,n){let r=nt(n);this.channel=e.getSocket().channel(t,r),this.socket=e}get state(){return this.channel.state}set state(e){this.channel.state=e}get joinedOnce(){return this.channel.joinedOnce}get joinPush(){return this.channel.joinPush}get rejoinTimer(){return this.channel.rejoinTimer}on(e,t){return this.channel.on(e,t)}off(e,t){this.channel.off(e,t)}subscribe(e){return this.channel.join(e)}unsubscribe(e){return this.channel.leave(e)}teardown(){this.channel.teardown()}onClose(e){this.channel.onClose(e)}onError(e){return this.channel.onError(e)}push(e,t,n){let r;try{r=this.channel.push(e,t,n)}catch{throw Error(`tried to push '${e}' to '${this.channel.topic}' before joining. Use channel.subscribe() before pushing events`)}if(this.channel.pushBuffer.length>100){let e=this.channel.pushBuffer.shift();e.cancelTimeout(),this.socket.log(`channel`,`discarded push due to buffer overflow: ${e.event}`,e.payload())}return r}updateJoinPayload(e){let t=this.channel.joinPush.payload();this.channel.joinPush.payload=()=>Object.assign(Object.assign({},t),e)}canPush(){return this.socket.isConnected()&&this.state===y.joined}isJoined(){return this.state===y.joined}isJoining(){return this.state===y.joining}isClosed(){return this.state===y.closed}isLeaving(){return this.state===y.leaving}updateFilterBindings(e){this.channel.filterBindings=e}updatePayloadTransform(e){this.channel.onMessage=e}getChannel(){return this.channel}};function nt(e){return{config:Object.assign({broadcast:{ack:!1,self:!1},presence:{key:``,enabled:!1},private:!1},e.config)}}let rt=/[,()"\\]/,it=e=>rt.test(e)||e!==e.trim(),at=e=>`"${e.replace(/\\/g,`\\\\`).replace(/"/g,`\\"`)}"`,ot=e=>{let t=e===null?`null`:String(e);return it(t)?at(t):t},st=e=>e===null?`null`:String(e),ct=(e,t)=>{if(e===`in`){let e=Array.isArray(t)?t:[t];if(e.length===0)throw Error("Realtime `in` filter requires at least one value.");return`in.(${Array.from(new Set(e)).map(e=>ot(e)).join(`,`)})`}return e===`is`?`is.${st(t)}`:`${e}.${ot(t)}`};var lt=class{constructor(){this.filters=[]}add(e,t,n,r=!1){let i=r?`not.`:``;return this.filters.push(`${e}=${i}${ct(t,n)}`),this}eq(e,t){return this.add(e,`eq`,t)}neq(e,t){return this.add(e,`neq`,t)}gt(e,t){return this.add(e,`gt`,t)}gte(e,t){return this.add(e,`gte`,t)}lt(e,t){return this.add(e,`lt`,t)}lte(e,t){return this.add(e,`lte`,t)}in(e,t){return this.add(e,`in`,t)}like(e,t){return this.add(e,`like`,t)}ilike(e,t){return this.add(e,`ilike`,t)}match(e,t){return this.add(e,`match`,t)}imatch(e,t){return this.add(e,`imatch`,t)}is(e,t){return this.add(e,`is`,t)}isDistinct(e,t){return this.add(e,`isdistinct`,t)}not(e,t,n){return this.add(e,t,n,!0)}build(){return this.filters.join(`,`)}toString(){return this.build()}};let ut=()=>new lt;var dt;(function(e){e.ALL=`*`,e.INSERT=`INSERT`,e.UPDATE=`UPDATE`,e.DELETE=`DELETE`})(dt||={});var E;(function(e){e.BROADCAST=`broadcast`,e.PRESENCE=`presence`,e.POSTGRES_CHANGES=`postgres_changes`,e.SYSTEM=`system`})(E||={});var D;(function(e){e.SUBSCRIBED=`SUBSCRIBED`,e.TIMED_OUT=`TIMED_OUT`,e.CLOSED=`CLOSED`,e.CHANNEL_ERROR=`CHANNEL_ERROR`})(D||={});let ft=y;var pt=class e{get state(){return this.channelAdapter.state}set state(e){this.channelAdapter.state=e}get joinedOnce(){return this.channelAdapter.joinedOnce}get timeout(){return this.socket.timeout}get joinPush(){return this.channelAdapter.joinPush}get rejoinTimer(){return this.channelAdapter.rejoinTimer}constructor(e,t={config:{}},n){if(this.topic=e,this.params=t,this.socket=n,this.bindings={},this.subTopic=e.replace(/^realtime:/i,``),this.params.config=Object.assign({broadcast:{ack:!1,self:!1},presence:{key:``,enabled:!1},private:!1},t.config),this.channelAdapter=new tt(this.socket.socketAdapter,e,this.params),this.presence=new $e(this),this._onClose(()=>{this.socket._remove(this)}),this._updateFilterTransform(),this.broadcastEndpointURL=Oe(this.socket.socketAdapter.endPointURL()),this.private=this.params.config.private||!1,!this.private&&this.params.config?.broadcast?.replay)throw Error(`tried to use replay on public channel '${this.topic}'. It must be a private channel.`)}subscribe(e,t=this.timeout){if(this.socket.isConnected()||this.socket.connect(),this.channelAdapter.isClosed()){let{config:{broadcast:n,presence:r,private:i,postgres_changes_options:a}}=this.params,o=this.bindings.postgres_changes?.map(e=>e.filter)??[],s=!!this.bindings[E.PRESENCE]&&this.bindings[E.PRESENCE].length>0||this.params.config.presence?.enabled===!0,c={},l=Object.assign({broadcast:n,presence:Object.assign(Object.assign({},r),{enabled:s}),postgres_changes:o,private:i},a?{postgres_changes_options:a}:{});this.socket.accessTokenValue&&(c.access_token=this.socket.accessTokenValue),this._onError(t=>{e?.(D.CHANNEL_ERROR,et(t))}),this._onClose(()=>e?.(D.CLOSED)),this.updateJoinPayload(Object.assign({config:l},c)),this._updateFilterMessage();let u=a?.wait&&o.length>0?Math.max(t,(a.timeout??15e3)+1e4):t;this.channelAdapter.subscribe(u).receive(`ok`,async({postgres_changes:t})=>{if(this.socket._isManualToken()||this.socket.setAuth(),t===void 0){e?.(D.SUBSCRIBED);return}this._updatePostgresBindings(t,e)}).receive(`error`,t=>{this.state=y.errored;let n=Object.values(t).join(`, `)||`error`;e?.(D.CHANNEL_ERROR,Error(n,{cause:t}))}).receive(`timeout`,()=>{e?.(D.TIMED_OUT)})}return this}_updatePostgresBindings(t,n){let r=this.bindings.postgres_changes,i=r?.length??0,a=[];for(let o=0;o<i;o++){let i=r[o],{filter:{event:s,schema:c,table:l,filter:u}}=i,d=t&&t[o];if(d&&d.event===s&&e.isFilterValueEqual(d.schema,c)&&e.isFilterValueEqual(d.table,l)&&e.isFilterValueEqual(d.filter,u))a.push(Object.assign(Object.assign({},i),{id:d.id}));else{this.unsubscribe(),this.state=y.errored,n?.(D.CHANNEL_ERROR,Error(`mismatch between server and client bindings for postgres changes`));return}}this.bindings.postgres_changes=a,this.state!=y.errored&&n&&n(D.SUBSCRIBED)}presenceState(){return this.presence.state}async track(e,t={}){return await this.send({type:`presence`,event:`track`,payload:e},t)}async untrack(e={}){return await this.send({type:`presence`,event:`untrack`},e)}on(e,t,n){let r=this.channelAdapter.isJoined()||this.channelAdapter.isJoining(),i=e===E.PRESENCE||e===E.POSTGRES_CHANGES;if(r&&i)throw this.socket.log(`channel`,`cannot add \`${e}\` callbacks for ${this.topic} after \`subscribe()\`.`),Error(`cannot add \`${e}\` callbacks for ${this.topic} after \`subscribe()\`.`);return this._on(e,t,n)}async httpSend(e,t,n={}){if(t==null)return Promise.reject(Error(`Payload is required for httpSend()`));let r=t instanceof ArrayBuffer||ArrayBuffer.isView(t),i={apikey:this.socket.apiKey?this.socket.apiKey:``,"Content-Type":r?`application/octet-stream`:`application/json`};this.socket.accessTokenValue&&(i.Authorization=`Bearer ${this.socket.accessTokenValue}`);let a=new URL(this.broadcastEndpointURL);if(a.pathname+=`/${encodeURIComponent(this.subTopic)}/events/${encodeURIComponent(e)}`,this.private&&a.searchParams.set(`private`,`true`),n.persist){if(!this.private)return Promise.reject(Error(`Realtime httpSend() cannot store a message on a public channel.`));let e=typeof n.persist==`object`?n.persist.ttl:void 0;e===void 0?a.searchParams.set(`persist`,`true`):a.searchParams.set(`persist[ttl]`,String(e))}let o={method:`POST`,headers:i,body:r?t:JSON.stringify(t)},s=await this._fetchWithTimeout(a.toString(),o,n.timeout??this.timeout);if(s.status===202)return{success:!0};if(s.status===404)return Promise.reject(Error(`httpSend() requires Realtime server v2.97.0 or newer; the endpoint returned 404. Update your Supabase CLI to a recent version, or upgrade the Realtime server in your self-hosted setup. See https://github.com/supabase/supabase-js/blob/master/packages/core/realtime-js/migrations/httpsend-server-version.md`));let c=s.statusText;try{let e=await s.json();c=e.error||e.message||c}catch{}return Promise.reject(Error(c))}async send(e,t={}){if(e.type===`broadcast`&&e.persist&&(!this.private||this.socket.vsn===me)){let e=this.private?`Realtime send() cannot store a message with protocol 1.0.0. Use httpSend() or connect with vsn 2.0.0.`:`Realtime send() cannot store a message on a public channel.`;return this.socket.hasLogger()?this.socket.log(`channel`,e):console.error(e),`error`}if(!this.channelAdapter.canPush()&&e.type===`broadcast`){let n=`Realtime send() is automatically falling back to REST API. This behavior will be deprecated in the future. Please use httpSend() explicitly for REST delivery.`;this.socket.hasLogger()?this.socket.log(`channel`,n):console.warn(n);let{event:r,payload:i}=e;if(e.persist){let e=`Realtime send() fell back to REST and cannot store this message. The batch endpoint does not support persistence. Use httpSend() or send after the channel is connected and subscribed.`;return this.socket.hasLogger()?this.socket.log(`channel`,e):console.error(e),`error`}let a={apikey:this.socket.apiKey?this.socket.apiKey:``,"Content-Type":`application/json`};this.socket.accessTokenValue&&(a.Authorization=`Bearer ${this.socket.accessTokenValue}`);let o={method:`POST`,headers:a,body:JSON.stringify({messages:[{topic:this.subTopic,event:r,payload:i,private:this.private}]})};try{let e=await this._fetchWithTimeout(this.broadcastEndpointURL,o,t.timeout??this.timeout);return await e.body?.cancel(),e.ok?`ok`:`error`}catch(e){return e instanceof Error&&e.name===`AbortError`?`timed out`:`error`}}else return new Promise(n=>{let r=this.channelAdapter.push(e.type,e,t.timeout||this.timeout);e.type===`broadcast`&&!this.params?.config?.broadcast?.ack&&n(`ok`),r.receive(`ok`,()=>n(`ok`)),r.receive(`error`,t=>n(e.persist&&typeof t?.error==`string`?t.error:`error`)),r.receive(`timeout`,()=>n(`timed out`))})}updateJoinPayload(e){this.channelAdapter.updateJoinPayload(e)}async unsubscribe(e=this.timeout){return new Promise(t=>{this.channelAdapter.unsubscribe(e).receive(`ok`,()=>t(`ok`)).receive(`timeout`,()=>t(`timed out`)).receive(`error`,()=>t(`error`))})}teardown(){this.channelAdapter.teardown()}async _fetchWithTimeout(e,t,n){let r=new AbortController,i=setTimeout(()=>r.abort(),n),a=await this.socket.fetch(e,Object.assign(Object.assign({},t),{signal:r.signal}));return clearTimeout(i),a}_on(t,n,r){let i=t.toLocaleLowerCase(),a=n?.filter;if((a instanceof lt||typeof a==`object`&&a&&typeof a.build==`function`)&&(n=Object.assign(Object.assign({},n),{filter:a.build()})),i===E.POSTGRES_CHANGES&&this.bindings[i]?.find(t=>e.isSamePostgresFilter(t.filter,n)))return this.socket.log(`error`,`duplicate \`postgres_changes\` binding for ${this.topic} ignored`,n),this;let o=this.channelAdapter.on(t,r),s={type:i,filter:n,callback:r,ref:o};return this.bindings[i]?this.bindings[i].push(s):this.bindings[i]=[s],this._updateFilterMessage(),this}_onClose(e){this.channelAdapter.onClose(e)}_onError(e){this.channelAdapter.onError(e)}_updateFilterMessage(){this.channelAdapter.updateFilterBindings((e,t,n)=>{let r=e.event.toLocaleLowerCase();if(this._notThisChannelEvent(r,n))return!1;let i=this.bindings[r]?.find(t=>t.ref===e.ref);if(!i)return!0;if([`broadcast`,`presence`,`postgres_changes`].includes(r))if(`id`in i){let e=i.id,n=i.filter?.event;return e&&t.ids?.includes(e)&&(n===`*`||n?.toLocaleLowerCase()===t.data?.type.toLocaleLowerCase())}else{let e=(i?.filter?.event)?.toLocaleLowerCase();return e===`*`||e===(t?.event)?.toLocaleLowerCase()}else return i.type.toLocaleLowerCase()===r})}_notThisChannelEvent(e,t){let{close:n,error:r,leave:i,join:a}=he;return t&&[n,r,i,a].includes(e)&&t!==this.joinPush.ref}_updateFilterTransform(){this.channelAdapter.updatePayloadTransform((e,t,n)=>{if(typeof t==`object`&&`ids`in t){let e=t.data,{schema:n,table:r,commit_timestamp:i,type:a,errors:o}=e,s={schema:n,table:r,commit_timestamp:i,eventType:a,new:{},old:{},errors:o};return Object.assign(Object.assign({},s),this._getPayloadRecords(e))}return t})}copyBindings(e){if(this.joinedOnce)throw Error(`cannot copy bindings into joined channel`);for(let t in e.bindings)for(let n of e.bindings[t])this._on(n.type,n.filter,n.callback)}static isFilterValueEqual(e,t){return(e??void 0)===(t??void 0)}static isSamePostgresFilter(t,n){let r=(t?.select)?.join()??void 0,i=(n?.select)?.join()??void 0;return t?.event===n?.event&&e.isFilterValueEqual(t?.schema,n?.schema)&&e.isFilterValueEqual(t?.table,n?.table)&&e.isFilterValueEqual(t?.filter,n?.filter)&&r===i}_getPayloadRecords(e){let t={new:{},old:{}};return(e.type===`INSERT`||e.type===`UPDATE`)&&(t.new=ye(e.columns,e.record)),(e.type===`UPDATE`||e.type===`DELETE`)&&(t.old=ye(e.columns,e.old_record)),t}},mt=class{constructor(e,t){this.socket=new Ke(e,t)}get timeout(){return this.socket.timeout}get endPoint(){return this.socket.endPoint}get transport(){return this.socket.transport}get heartbeatIntervalMs(){return this.socket.heartbeatIntervalMs}get heartbeatCallback(){return this.socket.heartbeatCallback}set heartbeatCallback(e){this.socket.heartbeatCallback=e}get heartbeatTimer(){return this.socket.heartbeatTimer}get pendingHeartbeatRef(){return this.socket.pendingHeartbeatRef}get reconnectTimer(){return this.socket.reconnectTimer}get vsn(){return this.socket.vsn}get encode(){return this.socket.encode}get decode(){return this.socket.decode}get reconnectAfterMs(){return this.socket.reconnectAfterMs}get sendBuffer(){return this.socket.sendBuffer}get stateChangeCallbacks(){return this.socket.stateChangeCallbacks}connect(){this.socket.connect()}disconnect(e,t,n,r=1e4){return new Promise(i=>{setTimeout(()=>i(`timeout`),r),this.socket.disconnect(()=>{e(),i(`ok`)},t,n)})}push(e){this.socket.push(e)}log(e,t,n){this.socket.log(e,t,n)}hasLogger(){return this.socket.hasLogger()}makeRef(){return this.socket.makeRef()}onOpen(e){this.socket.onOpen(e)}onClose(e){this.socket.onClose(e)}onError(e){this.socket.onError(e)}onMessage(e){this.socket.onMessage(e)}isConnected(){return this.socket.isConnected()}isConnecting(){return this.socket.connectionState()==ge.connecting}isDisconnecting(){return this.socket.connectionState()==ge.closing}connectionState(){return this.socket.connectionState()}endPointURL(){return this.socket.endPointURL()}sendHeartbeat(){this.socket.sendHeartbeat()}getSocket(){return this.socket}};let ht={HEARTBEAT_INTERVAL:25e3,RECONNECT_DELAY:10,HEARTBEAT_TIMEOUT_FALLBACK:100},gt=[1e3,2e3,5e3,1e4];function _t(){let e=new Map;return{get length(){return e.size},clear(){e.clear()},getItem(t){return e.has(t)?e.get(t):null},key(t){return Array.from(e.keys())[t]??null},removeItem(t){e.delete(t)},setItem(t,n){e.set(t,String(n))}}}function vt(){try{if(typeof globalThis<`u`&&globalThis.sessionStorage)return globalThis.sessionStorage}catch{}return _t()}var yt=class{get endPoint(){return this.socketAdapter.endPoint}get timeout(){return this.socketAdapter.timeout}get transport(){return this.socketAdapter.transport}get heartbeatCallback(){return this.socketAdapter.heartbeatCallback}get heartbeatIntervalMs(){return this.socketAdapter.heartbeatIntervalMs}get heartbeatTimer(){return this.worker?this._workerHeartbeatTimer:this.socketAdapter.heartbeatTimer}get pendingHeartbeatRef(){return this.worker?this._pendingWorkerHeartbeatRef:this.socketAdapter.pendingHeartbeatRef}get reconnectTimer(){return this.socketAdapter.reconnectTimer}get vsn(){return this.socketAdapter.vsn}get encode(){return this.socketAdapter.encode}get decode(){return this.socketAdapter.decode}get reconnectAfterMs(){return this.socketAdapter.reconnectAfterMs}get sendBuffer(){return this.socketAdapter.sendBuffer}get stateChangeCallbacks(){return this.socketAdapter.stateChangeCallbacks}constructor(e,t){if(this.channels=[],this.accessTokenValue=null,this.accessToken=null,this.apiKey=null,this.httpEndpoint=``,this.headers={},this.params={},this.ref=0,this.serializer=new ve,this._manuallySetToken=!1,this._authPromise=null,this._authGeneration=0,this._workerHeartbeatTimer=void 0,this._pendingWorkerHeartbeatRef=null,this._pendingDisconnectTimer=null,this._disconnectOnEmptyChannelsAfterMs=0,this._resolveFetch=e=>e?(...t)=>e(...t):(...e)=>fetch(...e),!t?.params?.apikey)throw Error(`API key is required to connect to Realtime`);this.apiKey=t.params.apikey,this.socketAdapter=new mt(e,this._initializeOptions(t)),this.httpEndpoint=Oe(e),this.fetch=this._resolveFetch(t?.fetch)}connect(){if(!(this.isConnecting()||this.isDisconnecting()||this.isConnected())){this.accessToken&&!this._authPromise&&this._setAuthSafely(`connect`),this._setupConnectionHandlers();try{this.socketAdapter.connect()}catch(e){let t=e.message;throw Error(`WebSocket not available: ${t}`)}this._handleNodeJsRaceCondition()}}endpointURL(){return this.socketAdapter.endPointURL()}async disconnect(e,t){return this._cancelPendingDisconnect(),this.isDisconnecting()?`ok`:await this.socketAdapter.disconnect(()=>{clearInterval(this._workerHeartbeatTimer),this._terminateWorker()},e,t)}getChannels(){return this.channels}async removeChannel(e){let t=await e.unsubscribe();return t===`ok`&&e.teardown(),t}async removeAllChannels(){let e=this.channels.map(async e=>{let t=await e.unsubscribe();return e.teardown(),t}),t=await Promise.all(e);return await this.disconnect(),t}log(e,t,n){this.socketAdapter.log(e,t,n)}hasLogger(){return this.socketAdapter.hasLogger()}connectionState(){return this.socketAdapter.connectionState()||ge.closed}isConnected(){return this.socketAdapter.isConnected()}isConnecting(){return this.socketAdapter.isConnecting()}isDisconnecting(){return this.socketAdapter.isDisconnecting()}channel(e,t={config:{}}){let n=`realtime:${e}`,r=this.getChannels().find(e=>e.topic===n);if(r)return r;{let n=new pt(`realtime:${e}`,t,this);return this._cancelPendingDisconnect(),this.channels.push(n),n}}push(e){this.socketAdapter.push(e)}async setAuth(e=null){let t=++this._authGeneration,n=this._performAuth(e,t);t===this._authGeneration&&(this._authPromise=n);try{await n}finally{this._authPromise===n&&(this._authPromise=null)}}_isManualToken(){return this._manuallySetToken}async sendHeartbeat(){this.socketAdapter.sendHeartbeat()}onHeartbeat(e){this.socketAdapter.heartbeatCallback=this._wrapHeartbeatCallback(e)}_makeRef(){return this.socketAdapter.makeRef()}_remove(e){this.channels=this.channels.filter(t=>t.topic!==e.topic),this.channels.length===0&&(this.log(`transport`,`no channels remaining, scheduling disconnect`),this._schedulePendingDisconnect())}_schedulePendingDisconnect(){if(this._cancelPendingDisconnect(),this._disconnectOnEmptyChannelsAfterMs===0){this.log(`transport`,`disconnecting immediately - no channels`),this.disconnect();return}this._pendingDisconnectTimer=setTimeout(()=>{this._pendingDisconnectTimer=null,this.channels.length===0&&(this.log(`transport`,`deferred disconnect fired - no channels, disconnecting`),this.disconnect())},this._disconnectOnEmptyChannelsAfterMs),this.log(`transport`,`deferred disconnect scheduled in ${this._disconnectOnEmptyChannelsAfterMs}ms`)}_cancelPendingDisconnect(){this._pendingDisconnectTimer!==null&&(this.log(`transport`,`pending disconnect cancelled - channel activity detected`),clearTimeout(this._pendingDisconnectTimer),this._pendingDisconnectTimer=null)}async _performAuth(e,t){let n,r=!1;if(e)n=e,r=!0;else if(this.accessToken)try{n=await this.accessToken()}catch(e){this.log(`error`,`Error fetching access token from callback`,e),n=this.accessTokenValue}else n=this.accessTokenValue;t===this._authGeneration&&(this.accessToken?this._manuallySetToken=!1:r&&(this._manuallySetToken=!0),this.accessTokenValue!=n&&(this.accessTokenValue=n,this.channels.forEach(e=>{let t={access_token:n,version:`realtime-js/2.120.0`};e.updateJoinPayload(t),e.joinedOnce&&e.channelAdapter.isJoined()&&e.channelAdapter.push(he.access_token,{access_token:n})})))}async _waitForAuthIfNeeded(){this._authPromise&&await this._authPromise}_setAuthSafely(e=`general`){this._isManualToken()||this.setAuth().catch(t=>{this.log(`error`,`Error setting auth in ${e}`,t)})}_setupConnectionHandlers(){this.socketAdapter.onOpen(()=>{(this._authPromise||(this.accessToken&&!this.accessTokenValue?this.setAuth():Promise.resolve())).catch(e=>{this.log(`error`,`error waiting for auth on connect`,e)}),this.worker&&!this.workerRef&&this._startWorkerHeartbeat()}),this.socketAdapter.onClose(()=>{this.worker&&this.workerRef&&this._terminateWorker()}),this.socketAdapter.onMessage(e=>{e.ref&&e.ref===this._pendingWorkerHeartbeatRef&&(this._pendingWorkerHeartbeatRef=null)})}_handleNodeJsRaceCondition(){this.socketAdapter.isConnected()&&this.socketAdapter.getSocket().onConnOpen()}_wrapHeartbeatCallback(e){return(t,n)=>{t!==`disconnected`&&(t==`sent`&&this._setAuthSafely(),e&&e(t,n))}}_startWorkerHeartbeat(){this.workerUrl?this.log(`worker`,`starting worker for from ${this.workerUrl}`):this.log(`worker`,`starting default worker`);let e=this._workerObjectUrl(this.workerUrl);this.workerRef=new Worker(e),this.workerRef.onerror=e=>{this.log(`worker`,`worker error`,e.message),this._terminateWorker(),this.disconnect()},this.workerRef.onmessage=e=>{e.data.event===`keepAlive`&&this.sendHeartbeat()},this.workerRef.postMessage({event:`start`,interval:this.heartbeatIntervalMs})}_terminateWorker(){this.workerRef&&=(this.log(`worker`,`terminating worker`),this.workerRef.terminate(),void 0)}_workerObjectUrl(e){let t;if(e)t=e;else{let e=new Blob([`
@@ -31,7 +31,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
  * Sits between the game and browser storage. The game's own save code is unchanged.
  *   1. Save guard: refuses to write damaged saves, keeps recovery copies before a save is
  *      replaced, and never lets an older build overwrite a save written by a newer one.
- *   2. Accounts (optional, Supabase Auth): play as a guest, or log in / create an account.
+ *   2. Accounts (optional, Supabase Auth): play as a guest, or continue with Google. Google is the only way to log in.
  *   3. Cloud saves: each save slot is uploaded with the revision it was based on; the server
  *      refuses stale writes, so two devices can never silently overwrite each other.
  *   4. Identity switching: guest and account progress are kept apart on a shared device.
@@ -45,11 +45,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   const CFG = Object.assign({
     supabaseUrl: '', supabaseKey: '', siteUrl: '', multiplayerUrl: '',
     paymentsEnabled: false, gameVersion: 'dev', env: 'local',
-    // sign-in options: Google, e-mail + password and guest are the only ones that exist
-    googleLogin: true,            // show "Continue with Google" (it only works once Google is set up in Supabase)
-    emailCodes: true,             // offer "type the 6-digit code" next to e-mail links (needs {{ .Token }} in the e-mail templates)
-    passwordBreachCheck: true,    // refuse passwords found in known breaches (only 5 characters of a hash leave the device)
-    captcha: null,                // { provider: 'turnstile' | 'hcaptcha', siteKey: '...' } when CAPTCHA is on in Supabase
+    // sign-in options: Google and guest are the only ones that exist. There is no e-mail, password or other login.
+    googleLogin: true,            // show "Continue with Google" (it only works once Google is set up in Supabase); false = guest only
+    googleLogoUrl: '',            // optional: address of Google's official logo file (a file on this site is best, see docs/SETUP-GUIDE.md); empty = a plain "G" mark
     allowEmbeddingFrom: []        // origins that may show the game in a frame (login is switched off in any other frame)
   }, window.C2C_CONFIG || {});
   const HTTP_PAGE = /^https?:$/.test(location.protocol);
@@ -80,7 +78,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (kp) CONFIG_PROBLEMS.push({ id: 'key', fatal: true, text: kp });
     if (CFG.supabaseUrl && !urlOk(CFG.supabaseUrl)) CONFIG_PROBLEMS.push({ id: 'url', fatal: true, text: 'The Supabase address must start with https://. Accounts are switched off until it does.' });
     if (CFG.siteUrl && !urlOk(CFG.siteUrl)) CONFIG_PROBLEMS.push({ id: 'site', fatal: true, text: 'The siteUrl must start with https://. Accounts are switched off until it does.' });
-    if (/^http:$/.test(location.protocol) && !LOCAL_HOST) CONFIG_PROBLEMS.push({ id: 'http', fatal: true, text: 'This page is not served over HTTPS, so accounts are switched off to protect passwords and login tokens. Use the https:// address.' });
+    if (/^http:$/.test(location.protocol) && !LOCAL_HOST) CONFIG_PROBLEMS.push({ id: 'http', fatal: true, text: 'This page is not served over HTTPS, so accounts are switched off to protect login tokens. Use the https:// address.' });
     if (FRAMED && !frameAllowed()) CONFIG_PROBLEMS.push({ id: 'frame', fatal: true, text: 'The game is shown inside another page, so logging in is switched off here (a page that frames a login can trick people into clicking). Open the game in its own tab to log in.' });
   }
   const CLOUD_CONFIGURED = !!(CFG.supabaseUrl && CFG.supabaseKey) && !CONFIG_PROBLEMS.some(p => p.fatal);
@@ -487,7 +485,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   // ------------------------------------------------------------------ Supabase client
   let sb = null, session = null, authEvent = null;
-  // How the page was opened. Google sign-in and e-mail links come back here with a one-time "code"
+  // How the page was opened. Google sign-in comes back here with a one-time "code"
   // (PKCE flow): the browser that started the sign-in is the only one that can finish it. Login
   // tokens placed directly in the address (the old "implicit" style) are never accepted: that is how
   // a crafted link could sign someone into the attacker's account.
@@ -500,7 +498,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (err) { out.error = String(err).slice(0, 300); out.code = q.get('error_code') || hs.get('error_code') || null; out.kind = String(q.get('error') || hs.get('error') || '').slice(0, 60); }
       if (q.get('code')) out.hasCode = true;
       if (hs.get('access_token') || hs.get('refresh_token')) out.legacyToken = true;
-      if (hs.get('type')) out.type = hs.get('type');
     } catch (e) { /* ignore */ }
     return Object.keys(out).length ? out : null;
   })();
@@ -529,7 +526,6 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (ev === 'SIGNED_OUT' && prev && !Account.signingOut) Account.sessionLost();
       if (s && (ev === 'TOKEN_REFRESHED' || ev === 'SIGNED_IN')) Account.sessionUnknown = false;
       if (ev === 'TOKEN_REFRESHED') { Sync.authOk(); if (['offline', 'signin', 'retrying', 'waiting'].includes(Sync.status) && signedInId()) Sync.schedule(500); }
-      if (ev === 'PASSWORD_RECOVERY') Account.recovery = true;
     });
     return sb;
   }
@@ -557,7 +553,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     },
     // true / false when the server says so, null when unknown
     googleOn() { const s = this.settings; return s && s.external ? !!s.external.google : null; },
-    autoconfirm() { const s = this.settings; return s ? !!s.mailer_autoconfirm : null; },
+    emailOn() { const s = this.settings; return s && s.external ? !!s.external.email : null; },
     signupsClosed() { const s = this.settings; return s ? !!s.disable_signup : null; },
     otherProviders() {
       const s = this.settings, out = [];
@@ -566,12 +562,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     }
   };
   const isNetErr = e => !!e && (e.c2cTimeout || /fetch|network|Failed to fetch|NetworkError|Load failed|timed out/i.test(String(e.message || e)) || e.status === 0 || e.status >= 500 || e.code === '503');
-  const isAuthErr = e => !!e && (e.status === 401 || /JWT|jwt|not signed in|permission denied/i.test(String(e.message || '')) || e.code === 'PGRST301' || e.code === '28000');
+  // "googleRequired" is NOT an ended login: the login is fine, but no Google account is linked to it (an account made
+  // before the game became Google-only). Nothing is lost; saving to the cloud waits until the player continues with Google.
+  const isAuthErr = e => !!e && !e.googleRequired && (e.status === 401 || /JWT|jwt|not signed in|permission denied/i.test(String(e.message || '')) || e.code === 'PGRST301' || e.code === '28000');
   async function rpc(fn, args, ms) {
     const c = client();
     if (!c) throw new Error('Cloud saves are not configured');
     const r = await withTimeout(c.rpc(fn, args || {}), ms || 20000, fn);
-    if (r.error) { const e = new Error(r.error.message || 'request failed'); e.status = r.status; e.code = r.error.code; throw e; }
+    if (r.error) {
+      const e = new Error(r.error.message || 'request failed'); e.status = r.status; e.code = r.error.code;
+      if (r.error.hint === 'google_required' || /Google login required/i.test(String(r.error.message || ''))) { e.googleRequired = true; Account.markGoogleNeeded(); }
+      throw e;
+    }
     return r.data;
   }
 
@@ -592,6 +594,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       opts = opts || {};
       if (!signedInId() || !client()) return { ok: false, why: 'signed-out' };
       if (this.busy) { this.schedule(1500); return { ok: false, why: 'busy' }; }
+      if (Account.googleNeeded) { this.setStatus('google'); return { ok: false, why: 'google-required' }; }
       if (Account.policyBlock) { this.setStatus('update', Account.policyBlock); return { ok: false, why: 'update' }; }
       const todo = SLOTS.filter(s => (meta.dirty[s] || meta.force[s]) && !meta.conflict[s]);
       if (!todo.length) { this.setStatus(Object.keys(meta.conflict).length ? 'conflict' : 'saved'); if (meta.transfer) setTimeout(() => Account.verifyTransfer(), 0); return { ok: true }; }
@@ -616,6 +619,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         if (meta.transfer) setTimeout(() => Account.verifyTransfer(), 0);   // after this run has released the lock
         return { ok: true };
       } catch (e) {
+        if (e && e.googleRequired) { this.setStatus('google'); return { ok: false, why: 'google-required' }; }
         if (isAuthErr(e)) { this.authBroken = true; this.setStatus('signin'); setTimeout(() => Account.recheckLogin(), 0); }
         else { this.setStatus(navigator.onLine === false ? 'offline' : 'retrying'); }
         this.backoff = Math.min(300000, this.backoff ? this.backoff * 2 : 5000);
@@ -728,7 +732,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
 
   // ------------------------------------------------------------------ accounts
-  // Where Google and e-mail links send the player back to. It is always this page, on an address the
+  // Where Google sends the player back to. It is always this page, on an address the
   // owner has approved (siteUrl), and Supabase must also have it in its list of allowed redirect URLs.
   const originOk = () => {
     if (!HTTP_PAGE) return false;
@@ -774,83 +778,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
   }
   async function dropSafeCopy(id) { try { await Vault.del('identities', id); } catch (e) { /* ignore */ } rawDel(BACKUP_PREFIX + id); }
 
-  // ---- password rules (advice for the player; the real minimum is set in Supabase too)
-  const WEAK_PASSWORDS = new Set(['password', 'password1', 'password12', 'password123', 'passw0rd', 'qwertyuiop', 'qwerty123', 'qwerty1234', '1234567890', '12345678910', '0123456789', 'iloveyou1', 'letmein123', 'welcome123', 'abc1234567', 'hockey1234', 'hockey2024', 'hockey2025', 'hockey2026', 'coasttocoast', 'icehockey1', 'changeme123', 'administrator']);
-  function passwordProblem(pw, email) {
-    pw = String(pw || '');
-    if (pw.length < 10) return 'Use at least 10 characters. Three or four words in a row make a strong password that is easy to remember.';
-    if (byteLen(pw) > 72) return 'Use at most 72 characters.';
-    const low = pw.toLowerCase();
-    if (WEAK_PASSWORDS.has(low) || /^(.)\1+$/.test(pw) || /^(0123456789|1234567890|abcdefghij)/.test(low)) return 'That password is too easy to guess. Choose another one.';
-    const local = String(email || '').split('@')[0].toLowerCase();
-    if (local.length >= 4 && low.includes(local)) return 'The password should not contain the first part of your email address.';
-    return null;
-  }
-  // "Has this password appeared in a data breach?" Only the first 5 characters of its SHA-1 hash are sent
-  // (k-anonymity); the answer is checked here. If the check cannot run, the password is accepted.
-  async function passwordBreached(pw) {
-    if (!CFG.passwordBreachCheck || !crypto || !crypto.subtle) return false;
-    try {
-      const buf = await crypto.subtle.digest('SHA-1', new TextEncoder().encode(pw));
-      const hex = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
-      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 4000);
-      const r = await fetch('https://api.pwnedpasswords.com/range/' + hex.slice(0, 5), { headers: { 'Add-Padding': 'true' }, signal: ctl.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
-      clearTimeout(t);
-      if (!r.ok) return false;
-      const rest = hex.slice(5);
-      return (await r.text()).split('\n').some(line => { const [h, n] = line.trim().split(':'); return h === rest && (+n || 0) > 0; });
-    } catch (e) { return false; }
-  }
-
-  // ---- a brake on repeated wrong passwords from this browser (a convenience: the real limits are Supabase's)
-  const Throttle = {
-    key: 'c2c-auth-fails',
-    list() { const a = parse(rawGet(this.key)); return (Array.isArray(a) ? a : []).filter(t => now() - t < 15 * 60 * 1000); },
-    fail() { const a = this.list(); a.push(now()); rawSet(this.key, JSON.stringify(a.slice(-30))); },
-    ok() { rawDel(this.key); },
-    waitMs() {
-      const a = this.list();
-      if (a.length < 5) return 0;
-      const wait = Math.min(15 * 60 * 1000, 20000 * Math.pow(2, a.length - 5));
-      return Math.max(0, a[a.length - 1] + wait - now());
-    }
-  };
-
-  // ---- CAPTCHA (optional): Cloudflare Turnstile or hCaptcha, when it is switched on in Supabase too
-  const Captcha = {
-    widget: null, tok: null, loading: null,
-    cfg() { const c = CFG.captcha; return c && c.siteKey && (c.provider === 'turnstile' || c.provider === 'hcaptcha') ? c : null; },
-    api() { const c = this.cfg(); return c ? (c.provider === 'turnstile' ? window.turnstile : window.hcaptcha) : null; },
-    load() {
-      const c = this.cfg();
-      if (!c) return Promise.resolve(false);
-      if (this.api()) return Promise.resolve(true);
-      if (this.loading) return this.loading;
-      this.loading = new Promise(res => {
-        const s = document.createElement('script');
-        s.src = c.provider === 'turnstile' ? 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit' : 'https://js.hcaptcha.com/1/api.js?render=explicit';
-        s.async = true; s.referrerPolicy = 'no-referrer';
-        s.onload = () => res(!!this.api()); s.onerror = () => { this.loading = null; res(false); };
-        document.head.append(s);
-        setTimeout(() => res(!!this.api()), 12000);
-      });
-      return this.loading;
-    },
-    async mount(el) {
-      const c = this.cfg();
-      if (!c) return false;
-      this.tok = null;
-      if (!(await this.load())) { el.textContent = 'The security check could not be loaded. Check your connection and reload the page.'; return false; }
-      this.widget = this.api().render(el, { sitekey: c.siteKey, callback: t => { this.tok = t; }, 'expired-callback': () => { this.tok = null; }, 'error-callback': () => { this.tok = null; } });
-      return true;
-    },
-    token() { return this.tok || undefined; },
-    needed() { return !!this.cfg(); },
-    reset() { this.tok = null; try { if (this.widget != null && this.api()) this.api().reset(this.widget); } catch (e) { /* ignore */ } }
-  };
+  // The official Google logo is Google's artwork, not drawn here. Until the owner adds Google's logo file (CFG.googleLogoUrl),
+  // the button shows a plain "G" mark. The address must be a file on this site, an https:// address or an inline image.
+  const logoUrlOk = u => typeof u === 'string' && u.length > 0 && u.length < 30000 &&
+    (/^data:image\/(svg\+xml|png|webp|jpeg|gif)(;base64)?,/i.test(u) || /^https:\/\/[^\s]+$/i.test(u) ||
+     (/^[\w./~-]+$/.test(u) && !/^\/\//.test(u)));
 
   const Account = {
-    signingOut: false, recovery: false, policyBlock: null, adopting: false,
+    signingOut: false, googleNeeded: false, policyBlock: null, adopting: false,
     sessionUnknown: false,   // a login is stored but the server could not be reached to renew it (not the same as logged out)
     available() { return CLOUD_CONFIGURED && !!(window.supabase && window.supabase.createClient); },
     unavailableReason() {
@@ -869,15 +804,18 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (CFG.googleLogin === false) return 'Google sign-in is switched off in this copy of the game.';
       if (!HTTP_PAGE) return 'Google sign-in needs the game to be opened from its web address (https://), not from a file on this computer.';
       if (!originOk()) return 'Open the game at its official web address to sign in with Google.';
-      if (Server.googleOn() === false) return 'Google sign-in is not switched on for this game yet. Use your email, or play as a guest.';
+      if (Server.googleOn() === false) return 'Google sign-in is not switched on for this game yet. You can play as a guest for now.';
       return null;
     },
     // "Continue with Google": the official Supabase OAuth flow. The browser goes to Google's own page; only
     // your name, email address and picture are shared (no Gmail, Drive, contacts or anything else is requested).
     async googleLogin() {
+      if (navigator.onLine === false) throw Object.assign(new Error('There is no internet connection right now. Connect and try again. You can keep playing, and nothing on this device is lost.'), { c2cMessage: true });
+      if (!Server.settings) Server.lastTry = 0;   // the player asked: try again now
       await Server.load();
       const why = this.googleProblem();
       if (why) throw Object.assign(new Error(why), { c2cMessage: true });
+      if (!Server.settings) throw Object.assign(new Error('The sign-in service cannot be reached right now. Try again in a moment. You can keep playing, and nothing on this device is lost.'), { c2cMessage: true });
       meta.oauth = { provider: 'google', at: now() }; saveMeta();
       const { data, error } = await withTimeout(client().auth.signInWithOAuth({
         provider: 'google',
@@ -893,75 +831,35 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       location.assign(u.toString());
       return new Promise(() => { /* the page is leaving */ });
     },
-    // Rules for a NEW password: advice here, enforced again by Supabase.
-    async checkNewPassword(pw, email) {
-      const p = passwordProblem(pw, email);
-      if (p) return p;
-      if (await passwordBreached(pw)) return 'That password has appeared in known data breaches, so it is not safe to use. Choose another one.';
-      return null;
+    // Does this login have a Google account behind it? true / false, or null when the login does not say.
+    isGoogleUser(u) {
+      u = u || (session && session.user);
+      if (!u) return null;
+      const am = u.app_metadata || {};
+      const provs = Array.isArray(u.identities) ? u.identities.map(i => i && i.provider)
+        : Array.isArray(am.providers) ? am.providers : am.provider ? [am.provider] : null;
+      return provs ? provs.includes('google') : null;
     },
-    signupBlock() {
-      if (Server.signupsClosed() === true) return 'New accounts are closed right now.';
-      if (Server.autoconfirm() === true && CFG.env === 'production') return 'Creating accounts is paused: email verification is switched off on the server, so it is not safe yet. (Owner: turn on "Confirm email" in Supabase, see the setup guide.)';
-      return null;
-    },
-    async signUp(email, password) {
-      const block = this.signupBlock();
-      if (block) throw Object.assign(new Error(block), { c2cMessage: true });
-      const wait = Throttle.waitMs();
-      if (wait) throw Object.assign(new Error('Too many attempts. Wait ' + Math.ceil(wait / 1000) + ' seconds and try again.'), { c2cMessage: true });
-      const { data, error } = await withTimeout(client().auth.signUp({ email, password, options: { emailRedirectTo: redirectUrl(), captchaToken: Captcha.token() } }), 20000, 'Creating the account');
-      Captcha.reset();
-      if (error) throw error;
-      if (data && data.session) { session = data.session; return { signedIn: true }; }
-      // an address that already has an account gets the very same answer: nobody can use this form to find out who has an account
-      return { checkEmail: true };
-    },
-    async resend(email) {
-      const { error } = await withTimeout(client().auth.resend({ type: 'signup', email, options: { emailRedirectTo: redirectUrl(), captchaToken: Captcha.token() } }), 20000, 'Sending the email');
-      Captcha.reset();
-      if (error) throw error;
-    },
-    async logIn(email, password) {
-      const wait = Throttle.waitMs();
-      if (wait) throw Object.assign(new Error('Too many attempts. Wait ' + Math.ceil(wait / 1000) + ' seconds and try again.'), { c2cMessage: true });
-      const { data, error } = await withTimeout(client().auth.signInWithPassword({ email, password, options: { captchaToken: Captcha.token() } }), 20000, 'Logging in');
-      Captcha.reset();
-      if (error) { if (error.code === 'invalid_credentials' || /Invalid login credentials/i.test(error.message || '')) Throttle.fail(); throw error; }
-      Throttle.ok();
-      session = data.session;
-      return data.session;
-    },
-    async forgot(email) {
-      const { error } = await withTimeout(client().auth.resetPasswordForEmail(email, { redirectTo: redirectUrl(), captchaToken: Captcha.token() }), 20000, 'Sending the email');
-      Captcha.reset();
-      if (error) throw error;
-    },
-    // The 6-digit code from the email: works on any device (an email link only works in the browser that asked for it).
-    async verifyCode(email, code, type) {
-      const wait = Throttle.waitMs();
-      if (wait) throw Object.assign(new Error('Too many attempts. Wait ' + Math.ceil(wait / 1000) + ' seconds and try again.'), { c2cMessage: true });
-      const token = String(code || '').replace(/\s+/g, '');
-      if (!/^\d{6,8}$/.test(token)) throw Object.assign(new Error('Enter the 6-digit code from the email.'), { c2cMessage: true });
-      const { data, error } = await withTimeout(client().auth.verifyOtp({ email, token, type, options: { captchaToken: Captcha.token() } }), 20000, 'Checking the code');
-      Captcha.reset();
-      if (error) { Throttle.fail(); throw error; }
-      Throttle.ok();
-      if (type === 'recovery') this.recovery = true;
-      session = data.session;
-      return data.session;
-    },
-    async setPassword(pw) {
-      const { error } = await withTimeout(client().auth.updateUser({ password: pw }), 20000, 'Saving the password');
-      if (error) throw error;
+    // The server says this login has no Google account linked: an account made before the game became Google-only.
+    // Nothing is deleted or changed. The progress stays on this device and in the cloud; saving to the cloud waits
+    // until the player continues with Google (the same email address is linked to the same account automatically).
+    markGoogleNeeded() {
+      if (this.googleNeeded) return;
+      this.googleNeeded = true;
+      clearTimeout(Sync.timer);
+      const uid = signedInId();
+      if (uid) {
+        if (!(meta.legacy && meta.legacy.uid === uid)) meta.legacy = { uid, email: meta.email || (session && session.user && session.user.email) || null, at: now() };
+        meta.google = false; saveMeta();
+      }
+      Sync.setStatus('google');
+      if (UI.booted) UI.googleBanner();
     },
     // How this account signs in, for the account panel
     method() {
       const u = session && session.user;
       if (!u) return null;
-      const provs = (u.identities || []).map(i => i.provider);
-      const p = (u.app_metadata && u.app_metadata.provider) || provs[0] || 'email';
-      return provs.includes('google') && provs.includes('email') ? 'Google and email' : p === 'google' ? 'Google' : 'Email and password';
+      return this.googleNeeded || this.isGoogleUser(u) === false ? 'Not Google yet' : 'Google';
     },
 
     // A signed-in account that is not the one whose progress is in this browser right now.
@@ -971,14 +869,19 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (!takeSwitchLock()) { UI.toast('Another tab of the game is switching accounts right now. Wait a moment and try again.', 5); return false; }
       this.adopting = true;
       const uid = sess.user.id, email = sess.user.email, from = meta.identity, fromGuest = from === 'guest';
+      // The progress on this device belongs to an earlier account that is not known to have a Google login (an account made
+      // before the game became Google-only), and now a DIFFERENT Google account signs in: that progress is offered to the
+      // new account exactly like guest progress, and the earlier account stays untouched in the cloud.
+      const fromLegacy = !fromGuest && ((meta.legacy && 'user:' + meta.legacy.uid === from) || meta.google !== true);
+      const fromLocalOnly = fromGuest || fromLegacy;
       try {
         const here = await captureIdentity();
         const fromUnsynced = !fromGuest && (SLOTS.some(s => meta.dirty[s] || meta.force[s]) || Object.keys(meta.conflict).length > 0);
         // guest progress is always kept; another account's only if part of it never reached the cloud.
         // The copy is read back to prove it is really stored: if it cannot be kept safely, nothing is changed.
-        if (fromGuest || fromUnsynced) {
+        if (fromLocalOnly || fromUnsynced) {
           const where = await keepSafeCopy(from, Object.assign({ email: meta.email, savedAt: now() }, here,
-            fromGuest ? {} : { unsynced: true, meta: { slots: meta.slots, dirty: meta.dirty, force: meta.force } }));
+            fromGuest ? {} : { unsynced: fromUnsynced, meta: { slots: meta.slots, dirty: meta.dirty, force: meta.force } }));
           if (!where && (fromUnsynced || meaningful(here))) {
             await this.cancelLogin();
             UI.toast('Your progress on this device could not be copied to a safe place first (the browser refused to store it), so nothing was changed and you are still playing as before.', 9);
@@ -1009,7 +912,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         }
         const cloudHas = Object.keys(remote).length > 0;
         const own = await getSafeCopy('user:' + uid);
-        const localHas = fromGuest && meaningful(here);
+        const localHas = fromLocalOnly && meaningful(here);
         let choices = {};
         if (own && own.unsynced) {
           // this account's own progress that never reached the cloud (kept at an earlier sign-out)
@@ -1027,11 +930,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
             for (const c of conflicts) choices[c.slot] = ch[c.slot] === 'local' ? 'own' : 'cloud';
           }
         } else if (localHas && !cloudHas) {
-          const pick = await UI.askTransfer(here);
+          const pick = await UI.askTransfer(here, fromLegacy);
           if (pick === 'cancel') { await this.cancelLogin(); return false; }
           if (pick === 'move') for (const s of SLOTS) if (here.slots[s] != null) choices[s] = 'local';
         } else if (localHas && cloudHas) {
-          const pick = await UI.askMerge(here, remote);
+          const pick = await UI.askMerge(here, remote, fromLegacy);
           if (!pick) { await this.cancelLogin(); return false; }
           choices = pick;
         } else {
@@ -1082,7 +985,8 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         if (own && own.unsynced) await dropSafeCopy('user:' + uid);
         Object.assign(meta, {
           identity: 'user:' + uid, email, entry: 'account', slots: slotsMeta, dirty, force, conflict: {},
-          pendingAdopt: null, transfer: moved.length && fromGuest ? { uid, slots: moved, startedAt: now() } : null
+          pendingAdopt: null, legacy: null, google: Account.isGoogleUser(sess.user) !== false,
+          transfer: moved.length && fromLocalOnly ? { uid, slots: moved, startedAt: now(), from: fromGuest ? 'guest' : from } : null
         });
         saveMeta();
         UI.busy('Loading your progress…');
@@ -1115,9 +1019,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         const ok = t.slots.every(s => { const r = (list || []).find(x => x.slot === s); return r && meta.slots[s] && r.sha256 === meta.slots[s].hash; });
         if (!ok) return false;
         await rpc('touch_account', { p_display_name: null, p_guest_linked: true }, 10000).catch(() => null);
-        await patchSafeCopy('guest', { transferredTo: t.uid, transferredAt: now() });
+        await patchSafeCopy(t.from || 'guest', { transferredTo: t.uid, transferredAt: now() });
         meta.transfer = null; saveMeta();
-        UI.toast('Your guest progress is now saved in your account.', 5);
+        UI.toast(t.from && t.from !== 'guest' ? 'Your earlier progress is now saved in your Google account.' : 'Your guest progress is now saved in your account.', 5);
         UI.refresh && UI.refresh();
         return true;
       } catch (e) { return false; }
@@ -1139,14 +1043,14 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       const unsynced = SLOTS.some(s => meta.dirty[s] || meta.force[s]) || Object.keys(meta.conflict).length > 0;
       if (unsynced) {
         const go = await UI.confirm('Some progress is not in the cloud yet',
-          'Your latest progress could not be uploaded (no connection, or a choice is waiting). If you sign out now it stays safely on this device and is uploaded the next time you log in here.',
+          'Your latest progress could not be uploaded (no connection, or a choice is waiting). If you sign out now it stays safely on this device and is uploaded the next time you continue with Google here.',
           'Sign out and keep it here', 'Stay logged in');
         if (!go) return;
       } else {
         const go = await UI.confirm(scope === 'global' ? 'Sign out on every device?' : 'Sign out?',
           scope === 'global'
             ? 'This logs your account out everywhere: on this device and on every other phone, tablet and computer where you are logged in. Your progress is safe in your account. After signing out, this browser plays as a guest.'
-            : 'Your progress is safe in your account. Log in again on any device to continue. After signing out, this browser plays as a guest.',
+            : 'Your progress is safe in your account. Continue with Google again on any device to pick up where you left off. After signing out, this browser plays as a guest.',
           'Sign out', 'Cancel');
         if (!go) return;
       }
@@ -1167,7 +1071,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       switching = true;
       const guest = await getSafeCopy('guest');
       await restoreIdentity(guest && !guest.transferredTo ? guest : null);
-      Object.assign(meta, { identity: 'guest', email: null, slots: {}, dirty: {}, force: {}, conflict: {}, transfer: null, pendingAdopt: null, oauth: null });
+      Object.assign(meta, { identity: 'guest', email: null, slots: {}, dirty: {}, force: {}, conflict: {}, transfer: null, pendingAdopt: null, oauth: null, legacy: null, google: null });
       saveMeta();
       reloadSoon();
     },
@@ -1192,14 +1096,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     needLogin() {
       Sync.setStatus('signin');
       if (!UI.booted) return;   // afterBoot shows the same banner
-      UI.showBanner('Your login has ended. Log in again to keep saving to the cloud (your progress is safe on this device).', 'Log in', () => this.loginAgain());
+      UI.showBanner('Your login has ended. Continue with Google to keep saving to the cloud (your progress is safe on this device).', 'Continue with Google', () => this.loginAgain());
     },
-    async loginAgain() {
-      const s = await UI.auth('login');
-      if (!s) return;
-      if (s.user.id === signedInId()) { session = s; Sync.authBroken = true; Sync.authOk(); Sync.schedule(200); UI.refresh(); }
-      else await this.adopt(s);
-    },
+    // Google opens in this tab and brings the player back to this page, so there is no result to wait for here.
+    loginAgain(why) { return UI.signIn(why || 'ended'); },
 
     async policyCheck() {
       const p = await rpc('get_client_policy', {}, 6000);
@@ -1212,7 +1112,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     async preBoot() {
       let plan;
       try { plan = await withTimeout(compareWithCloud(), 9000, 'Checking the cloud'); }
-      catch (e) { Sync.setStatus(isAuthErr(e) ? 'signin' : 'offline'); return; }
+      catch (e) { Sync.setStatus(e && e.googleRequired ? 'google' : isAuthErr(e) ? 'signin' : 'offline'); return; }
       if (plan.conflicts.length) {
         const ch = await UI.askConflicts(plan.conflicts, false);
         for (const c of plan.conflicts) {
@@ -1264,7 +1164,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     },
 
     async checkForNewer() {
-      if (!signedInId() || !session || Sync.busy || navigator.onLine === false) return;
+      if (!signedInId() || !session || Account.googleNeeded || Sync.busy || navigator.onLine === false) return;
       try {
         const plan = await compareWithCloud();
         if (plan.download.length && !SLOTS.some(s => meta.dirty[s])) UI.newerAvailable(plan.download);
@@ -1315,10 +1215,10 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     return delta;
   }
 
-  // what to tell the player when a sign-in link or Google sign-in comes back with an error
+  // what to tell the player when Google sign-in comes back with an error
   const arrivalText = a => {
     const e = String((a && a.error) || ''), c = String((a && a.code) || ''), k = String((a && a.kind) || '');
-    if (/otp_expired|expired|already used|invalid/i.test(e + ' ' + c)) return 'That link has expired or was already used. Ask for a new one from the login screen.';
+    if (/otp_expired|expired|already used|invalid/i.test(e + ' ' + c)) return 'That sign-in took too long or was already used. Start again with "Continue with Google".';
     if (/identity_already_exists|already linked/i.test(e + ' ' + c)) return 'That Google account is already linked to a different account.';
     if (/access_denied|denied|cancel/i.test(e + ' ' + c + ' ' + k)) return 'The sign-in was cancelled, so nothing changed.';
     return 'That sign-in did not finish. Please try again.';
@@ -1326,23 +1226,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   function friendly(e) {
     if (e && e.c2cMessage) return e.message;     // our own, already written for players
+    if (e && e.googleRequired) return 'This account was made before the game switched to Google sign-in. Continue with Google using the same email address to keep saving.';
     const m = String((e && (e.message || e.error_description)) || e || '');
     const code = e && (e.code || e.error_code);
-    if (code === 'invalid_credentials' || /Invalid login credentials/i.test(m)) return 'The email or password is not right.';
-    if (code === 'email_not_confirmed' || /Email not confirmed/i.test(m)) return 'This email address is not verified yet. Open the link we emailed you (or type the code from the email), or send it again.';
-    if (code === 'weak_password' || /Password should|weak password|password is known to be weak/i.test(m)) return 'Choose a stronger password: at least 10 characters, not a common word and not one from a known breach.';
-    if (code === 'same_password' || /should be different from the old password/i.test(m)) return 'Choose a password that is different from the old one.';
-    if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' || code === 'over_sms_send_rate_limit' || /rate limit|too many/i.test(m) || (e && e.status === 429)) return 'Too many attempts. Wait a few minutes and try again.';
-    if (code === 'captcha_failed' || /captcha/i.test(m)) return 'The security check did not pass. Complete it again and retry.';
-    if (code === 'otp_expired' || /token has expired|otp.*expired|invalid or has expired|expired or is invalid/i.test(m)) return 'That code or link has expired or was already used. Ask for a new one.';
+    if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' || /rate limit|too many/i.test(m) || (e && e.status === 429)) return 'Too many attempts. Wait a few minutes and try again.';
     if (code === 'signup_disabled' || /signups not allowed|signup is disabled|signups are disabled/i.test(m)) return 'New accounts are closed right now.';
     if (code === 'user_banned' || /user is banned/i.test(m)) return 'This account is not available. Contact support.';
-    if (code === 'provider_disabled' || /provider is not enabled|unsupported provider/i.test(m)) return 'This way of signing in is not switched on.';
-    if (code === 'flow_state_not_found' || code === 'flow_state_expired' || /code verifier|flow state|PKCE/i.test(m)) return 'That sign-in link was opened in a different browser than the one that asked for it (or it expired). Start again here, or use the 6-digit code from the email.';
-    if (code === 'session_not_found' || code === 'refresh_token_not_found' || /session.*(not found|expired)|refresh token/i.test(m)) return 'Your login has ended. Log in again.';
-    if (/valid email|invalid format|unable to validate email/i.test(m)) return 'Enter a valid email address.';
+    if (code === 'provider_disabled' || /provider is not enabled|unsupported provider/i.test(m)) return 'Google sign-in is not switched on for this game yet.';
+    if (code === 'bad_oauth_state' || code === 'bad_oauth_callback' || code === 'flow_state_not_found' || code === 'flow_state_expired' || /code verifier|flow state|PKCE|oauth state/i.test(m)) return 'That sign-in was opened in a different browser than the one that started it, or it took too long. Start again here with "Continue with Google".';
+    if (code === 'session_not_found' || code === 'refresh_token_not_found' || /session.*(not found|expired)|refresh token/i.test(m)) return 'Your login has ended. Continue with Google again.';
     if (isNetErr(e)) return 'No connection to the server. Check your internet connection and try again.';
-    if (/expired|invalid JWT/i.test(m)) return 'Your login has expired. Log in again.';
+    if (/expired|invalid JWT/i.test(m)) return 'Your login has expired. Continue with Google again.';
     // messages written by this game's own code (for example "A cloud save failed its integrity check") are fine to show
     if (e instanceof Error && m && !e.status && !e.code && !e.__isAuthError && e.name !== 'AuthRetryableFetchError') return m.replace(/\.$/, '') + '.';
     // anything else: never show raw technical text to a player (it is in the console for support)
@@ -1372,15 +1266,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 .c2c-card .btn.full{width:100%}
 .c2c-link{background:none;border:0;padding:0;color:#ffd36b;font:600 14.5px var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .c2c-link:hover{color:#ffe9a8}
-.c2c-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line-2);border-radius:8px;overflow:hidden}
-.c2c-tabs button{padding:10px 8px;background:rgba(255,255,255,.02);border:0;color:var(--muted);cursor:pointer;font:800 17px var(--display);text-transform:uppercase;letter-spacing:.04em}
-.c2c-tabs button.on{background:var(--gold);color:var(--gold-ink)}
 .c2c-form{display:flex;flex-direction:column;gap:12px}
-.c2c-field{display:flex;flex-direction:column;gap:5px}
-.c2c-field span{font:700 12px var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.c2c-field input{width:100%;padding:11px 12px;border-radius:6px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:var(--ice);font:600 16px var(--body)}
-.c2c-field input:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
-.c2c-field small{color:var(--dim);font-size:13px}
 .c2c-msg{padding:10px 12px;border-radius:6px;font-size:14.5px;line-height:1.4;border:1px solid}
 .c2c-msg.err{color:#ffb3bc;border-color:rgba(215,38,61,.5);background:rgba(215,38,61,.1)}
 .c2c-msg.ok{color:#9de6c3;border-color:rgba(95,211,159,.45);background:rgba(95,211,159,.08)}
@@ -1424,18 +1310,17 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 .c2c-first-acct p{margin:0;color:rgba(238,243,247,.86);font:600 14.5px/1.45 var(--body);text-shadow:0 2px 8px #000}
 .c2c-first-acct .c2c-badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .c2c-first-acct .c2c-badges span{padding:4px 10px;border-radius:99px;border:1px solid var(--line-2);background:rgba(10,15,22,.7);font:700 12.5px var(--body);letter-spacing:.06em;color:var(--muted)}
-.c2c-gbadge{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:#e8edf3;color:#3c4043;font:800 14px/1 var(--body);font-style:normal;vertical-align:middle}
-.c2c-google-btn{display:inline-flex;align-items:center;justify-content:center}
-.c2c-google-btn .c2c-gbadge{margin:0 10px 0 0}
-.fz-pick.off,.fz-pick[disabled],.c2c-google-btn[disabled]{opacity:.55;cursor:not-allowed}
-.c2c-or{display:flex;align-items:center;gap:12px;color:var(--dim);font:700 12px var(--body);letter-spacing:.16em;text-transform:uppercase}
-.c2c-or:before,.c2c-or:after{content:"";height:1px;flex:1;background:var(--line-2)}
-.c2c-entry-links{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;align-items:center;color:var(--dim)}
+.c2c-gbadge{display:inline-grid;place-items:center;width:20px;height:20px;flex:none;border-radius:50%;background:#e8edf3;color:#3c4043;font:700 13px/1 Roboto,Arial,sans-serif;font-style:normal}
+.c2c-gmark{width:20px;height:20px;flex:none;display:block}
+.c2c-gbtn,.c2c-gface{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 16px 0 12px;border-radius:8px;border:1px solid #747775;background:#fff;color:#1f1f1f;font:500 15px/20px Roboto,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;letter-spacing:.01em;text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c2c-gbtn{width:100%}
+.c2c-gbtn.big,.c2c-gface{min-height:52px;font-size:17px;gap:12px}
+.c2c-gbtn:hover:not([disabled]),.fz-pick:hover:not([disabled]) .c2c-gface{background:#f1f3f4}
+.c2c-gbtn:focus-visible{outline:3px solid #f5c400;outline-offset:2px}
+.c2c-gbtn[disabled]{opacity:.55;cursor:not-allowed}
+.c2c-google-pick .c2c-gface{width:min(100%,330px)}
+.fz-pick.off,.fz-pick[disabled]{opacity:.55;cursor:not-allowed}
 .c2c-entry-msg{max-width:560px;width:100%}
-.c2c-codebox{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:8px;border:1px dashed var(--line-2)}
-.c2c-codebox p{font-size:14px}
-.c2c-codebox input{flex:1;min-width:120px;padding:10px 12px;border-radius:6px;border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:var(--ice);font:700 20px/1 var(--body);letter-spacing:.3em;text-align:center}
-.c2c-captcha{min-height:65px;display:flex;justify-content:center}
 .c2c-warnbox{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:8px;border:1px solid rgba(245,196,0,.5);background:rgba(245,196,0,.07);font-size:14px;line-height:1.4}
 `;
   const ICON_INFO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.5"/></svg>';
@@ -1454,6 +1339,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   // Focus a field shortly after a window opens, but never pull the cursor out of a field the player is already typing in.
   const focusSoon = (root, el) => setTimeout(() => { const a = document.activeElement; if (el && !(a && a.tagName === 'INPUT' && root.contains(a))) el.focus(); }, 30);
+  const GOOGLE_HINT = 'The quickest way. Google only shares your name and email address with us.';
   const UI = {
     styled: false, busyEl: null, chip: null, banner: null, panelOpen: false,
     css() { if (this.styled) return; this.styled = true; document.head.append(h('style', { id: 'c2c-css' }, CSS)); },
@@ -1494,7 +1380,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return this.modal({ title, body: h('p', {}, text), buttons: [{ label: no || 'Cancel', value: false }, { label: yes || 'OK', kind: 'go', value: true, id: 'c2c-yes' }] }).then(v => !!v);
     },
 
-    // The login screen, shown once on a new device: Google, email, or guest.
+    // The first screen on a new device: Continue with Google, or play as a guest.
     entry() {
       this.css();
       return new Promise(res => {
@@ -1503,30 +1389,25 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         try { logoSrc = typeof gameInfo.logo === 'function' ? gameInfo.logo() : gameInfo.logo; } catch (e) { logoSrc = null; }
         if (!logoSrc) { const im = document.querySelector('#loading img, .loading img, img[alt*="Coast"]'); logoSrc = im && im.src; }
         const msg = h('div', { 'aria-live': 'polite', class: 'c2c-entry-msg' });
-        const google = h('button', { type: 'button', class: 'fz-pick c2c-google-pick', id: 'c2c-google' }, h('span', { class: 'mk' }, h('i', { class: 'c2c-gbadge', 'aria-hidden': 'true' }, 'G'), 'Continue with Google'), h('span', { class: 'ms' }, 'The quickest way. Google only tells us your name and email address.'));
-        const email = h('button', { type: 'button', class: 'fz-pick', id: 'c2c-login' }, h('span', { class: 'mk' }, 'Continue with Email'), h('span', { class: 'ms' }, 'Log in, or create an account with your email address and a password.'));
+        const google = h('button', { type: 'button', class: 'fz-pick c2c-google-pick', id: 'c2c-google' }, h('span', { class: 'c2c-gface' }, this.googleMark(), h('span', {}, 'Continue with Google')), h('span', { class: 'ms' }, GOOGLE_HINT));
         const guest = h('button', { type: 'button', class: 'fz-pick go', id: 'c2c-guest' }, h('span', { class: 'mk' }, 'Continue as Guest'), h('span', { class: 'ms' }, 'Play straight away. Your progress is saved in this browser.'));
-        const links = h('div', { class: 'c2c-entry-links' },
-          h('button', { type: 'button', class: 'c2c-link', id: 'c2c-entry-login' }, 'Log In'), h('span', { 'aria-hidden': 'true' }, '·'),
-          h('button', { type: 'button', class: 'c2c-link', id: 'c2c-entry-signup' }, 'Create Account'), h('span', { 'aria-hidden': 'true' }, '·'),
-          h('button', { type: 'button', class: 'c2c-link', id: 'c2c-entry-forgot' }, 'Forgot Password'));
         const bg = h('div', { class: 'fz-bg' });
         if (bgUrl) bg.style.backgroundImage = "url('" + bgUrl + "')";
         const scr = h('div', { class: 'fz-first', id: 'c2c-entry', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'How do you want to play?', style: 'z-index:9690' }, bg,
           h('div', { class: 'fz-box' },
             logoSrc ? h('img', { class: 'fz-logo', src: logoSrc, alt: 'Coast to Coast Hockey', draggable: 'false' }) : null,
-            h('div', { class: 'fz-picks' }, google, email, guest),
-            links, msg,
+            h('div', { class: 'fz-picks' }, google, guest),
+            msg,
             h('div', { class: 'c2c-first-acct' },
-              h('div', { class: 'c2c-badges' }, h('span', {}, 'No account needed to play'), h('span', {}, 'Create one any time'), h('span', {}, 'Your guest progress comes with you')),
-              h('p', {}, 'Guest progress is kept in this browser on this device. Clearing the browser\'s data, or playing on another device, does not bring it along. With an account it is saved in the cloud.'))));
+              h('div', { class: 'c2c-badges' }, h('span', {}, 'No account needed to play'), h('span', {}, 'Add Google any time'), h('span', {}, 'Your guest progress comes with you')),
+              h('p', {}, 'Guest progress is kept in this browser on this device. Clearing the browser\'s data, or playing on another device, does not bring it along. With Google it is saved in the cloud and you can play it on any device.'))));
         document.body.append(scr);
         guest.focus();
         const paint = () => {
           const why = Account.googleProblem();
           google.disabled = !!why;
           google.classList.toggle('off', !!why);
-          google.querySelector('.ms').textContent = why || 'The quickest way. Google only tells us your name and email address.';
+          google.querySelector('.ms').textContent = why || GOOGLE_HINT;
         };
         paint();
         Server.load().then(paint);
@@ -1537,21 +1418,20 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
           try { await Account.googleLogin(); }
           catch (err) { UI.busy(null); msg.append(h('div', { class: 'c2c-msg err' }, friendly(err))); paint(); }
         };
-        const openAuth = async tab => {
-          const s = await UI.auth(tab);
-          if (s) { scr.remove(); const switched = await Account.adopt(s); if (switched) return; res('guest'); return; }
-          guest.focus();
-        };
-        email.onclick = () => openAuth('login');
-        links.querySelector('#c2c-entry-login').onclick = () => openAuth('login');
-        links.querySelector('#c2c-entry-signup').onclick = () => openAuth('signup');
-        links.querySelector('#c2c-entry-forgot').onclick = () => openAuth('forgot');
       });
     },
 
-    // The "Continue with Google" button, for the account window
-    googleButton(onError) {
-      const b = h('button', { type: 'button', class: 'btn ghost full c2c-google-btn', id: 'c2c-google-2' }, h('i', { class: 'c2c-gbadge', 'aria-hidden': 'true' }, 'G'), 'Continue with Google');
+    // The mark on the Google buttons: Google's own logo file when the owner has added one (CFG.googleLogoUrl), else a plain "G".
+    googleMark() {
+      const plain = () => h('i', { class: 'c2c-gbadge', 'aria-hidden': 'true' }, 'G');
+      if (!logoUrlOk(CFG.googleLogoUrl)) return plain();
+      const im = h('img', { class: 'c2c-gmark', src: CFG.googleLogoUrl, alt: '', width: '20', height: '20', draggable: 'false', referrerpolicy: 'no-referrer' });
+      im.onerror = () => { if (im.isConnected) im.replaceWith(plain()); };
+      return im;
+    },
+    // "Continue with Google" for the account window, the sign-in window and the account panel
+    googleButton(onError, big, id) {
+      const b = h('button', { type: 'button', class: 'c2c-gbtn' + (big ? ' big' : ''), id: id || 'c2c-google-2' }, this.googleMark(), h('span', {}, 'Continue with Google'));
       const paint = () => { const why = Account.googleProblem(); b.disabled = !!why; b.title = why || ''; b.dataset.why = why || ''; };
       paint();
       Server.load().then(paint);
@@ -1562,180 +1442,21 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return b;
     },
 
-    // Log in / create account / forgot password. Resolves with a session (or null when closed).
-    auth(mode) {
+    // A window with the Google button: for a login that has ended, or an account from before the game became Google-only.
+    // Google opens in this tab and brings the player back to the game, so this window never gets a result.
+    signIn(reason) {
       this.css();
-      return new Promise(res => {
-        let tab = mode || 'login', finished = false;
-        const close = v => { if (finished) return; finished = true; ov.remove(); res(v || null); };
-        const msgBox = h('div', { 'aria-live': 'polite' });
-        const say = (kind, text, extra) => { msgBox.innerHTML = ''; if (text) msgBox.append(h('div', { class: 'c2c-msg ' + kind }, text, extra || null)); };
-        const tabs = h('div', { class: 'c2c-tabs', role: 'tablist' },
-          h('button', { type: 'button', id: 'c2c-tab-login', onclick: () => show('login') }, 'Log in'),
-          h('button', { type: 'button', id: 'c2c-tab-signup', onclick: () => show('signup') }, 'Create account'));
-        const body = h('div', {});
-        const gbox = h('div', { class: 'c2c-form' }, this.googleButton(err => say('err', friendly(err))), h('div', { class: 'c2c-or' }, h('span', {}, 'or with your email')));
-        const card = h('div', { class: 'c2c-card', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Your account' },
-          h('button', { type: 'button', class: 'c2c-x', 'aria-label': 'Close', onclick: () => close(null) }, '×'),
-          h('div', { class: 'eyebrow' }, 'Your account'), gbox, tabs, body, msgBox);
-        const ov = h('div', { class: 'c2c-ov', id: 'c2c-auth' }, card);
-        document.body.append(ov);
-        const field = (label, attrs, hint) => h('label', { class: 'c2c-field' }, h('span', {}, label), h('input', attrs), hint ? h('small', {}, hint) : null);
-        const busyBtn = (b, on, text) => { b.disabled = on; if (text) b.textContent = text; };
-        const val = f => f.querySelector('input').value;
-        const emailOk = em => /^\S+@\S+\.\S+$/.test(em) && em.length <= 254;
-        // the security check (CAPTCHA) when it is switched on
-        const guard = () => {
-          if (!Captcha.needed()) return { el: null, ok: () => true };
-          const el = h('div', { class: 'c2c-captcha', id: 'c2c-captcha' });
-          Captcha.mount(el);
-          return { el, ok: () => { if (Captcha.token()) return true; say('err', 'Complete the security check first.'); return false; } };
-        };
-        const codeBox = (em, type, onDone) => {
-          if (!CFG.emailCodes) return null;
-          const code = h('input', { type: 'text', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '8', id: 'c2c-code', placeholder: '123456', 'aria-label': 'Code from the email' });
-          const go = h('button', { type: 'button', class: 'btn ghost', id: 'c2c-code-go' }, 'Use this code');
-          go.onclick = async () => {
-            say('', '');
-            busyBtn(go, true, 'Checking…');
-            try { const s = await Account.verifyCode(typeof em === 'function' ? em() : em, code.value, type); onDone(s); }
-            catch (err) { busyBtn(go, false, 'Use this code'); say('err', friendly(err)); }
-          };
-          return h('div', { class: 'c2c-codebox' }, h('p', {}, 'Opened the email on another device? Type the 6-digit code from the email here instead of using the link.'), h('div', { class: 'c2c-row' }, code, go));
-        };
-        function show(t) {
-          tab = t; say('', ''); body.innerHTML = '';
-          tabs.hidden = t === 'forgot' || t === 'sent' || t === 'reset';
-          gbox.hidden = t === 'forgot' || t === 'sent' || t === 'reset';
-          for (const b of tabs.children) b.classList.toggle('on', b.id === 'c2c-tab-' + t);
-          if (t === 'login') {
-            const email = field('Email', { type: 'email', id: 'c2c-email', autocomplete: 'email', required: true, value: meta.lastEmail || '' });
-            const pw = field('Password', { type: 'password', id: 'c2c-password', autocomplete: 'current-password', required: true });
-            const g = guard();
-            const go = h('button', { type: 'submit', class: 'btn go full', id: 'c2c-do-login' }, 'Log in');
-            const form = h('form', { class: 'c2c-form', novalidate: true }, email, pw, g.el, go,
-              h('div', { class: 'c2c-row' }, h('button', { type: 'button', class: 'c2c-link', id: 'c2c-forgot', onclick: () => show('forgot') }, 'Forgot your password?')));
-            form.onsubmit = async e => {
-              e.preventDefault(); say('', '');
-              const em = val(email).trim(), p = val(pw);
-              if (!emailOk(em)) return say('err', 'Enter a valid email address.');
-              if (!p) return say('err', 'Enter your password.');
-              if (!g.ok()) return;
-              busyBtn(go, true, 'Logging in…');
-              try { const s = await Account.logIn(em, p); meta.lastEmail = em; saveMeta(); close(s); }
-              catch (err) {
-                busyBtn(go, false, 'Log in');
-                const unconfirmed = (err && (err.code === 'email_not_confirmed' || /not confirmed/i.test(err.message || '')));
-                say('err', friendly(err) + ' ', unconfirmed ? h('button', { type: 'button', class: 'c2c-link', onclick: async () => { try { await Account.resend(em); say('ok', 'We sent it again to ' + em + '.'); sentTo(em); } catch (x) { say('err', friendly(x)); } } }, 'Send it again') : null);
-              }
-            };
-            body.append(form);
-            focusSoon(ov, (meta.lastEmail ? pw : email).querySelector('input'));
-          } else if (t === 'signup') {
-            const block = Account.signupBlock();
-            const email = field('Email', { type: 'email', id: 'c2c-su-email', autocomplete: 'email', required: true });
-            const pw = field('Password', { type: 'password', id: 'c2c-su-password', autocomplete: 'new-password', required: true, minlength: '10' }, 'At least 10 characters. Three or four words in a row make a strong password.');
-            const pw2 = field('Repeat the password', { type: 'password', id: 'c2c-su-password2', autocomplete: 'new-password', required: true });
-            const g = guard();
-            const go = h('button', { type: 'submit', class: 'btn go full', id: 'c2c-do-signup', disabled: !!block }, 'Create account');
-            const form = h('form', { class: 'c2c-form', novalidate: true }, block ? h('div', { class: 'c2c-msg err' }, block) : null, email, pw, pw2,
-              h('div', { class: 'c2c-note', html: ICON_INFO + '<span>We email you a link and a code to verify the address. Your guest progress on this device is kept, and you can move it into the account when you log in.</span>' }), g.el, go);
-            form.onsubmit = async e => {
-              e.preventDefault(); say('', '');
-              const em = val(email).trim(), p = val(pw), p2 = val(pw2);
-              if (!emailOk(em)) return say('err', 'Enter a valid email address.');
-              if (p !== p2) return say('err', 'The two passwords are not the same.');
-              if (!g.ok()) return;
-              busyBtn(go, true, 'Checking the password…');
-              const bad = await Account.checkNewPassword(p, em);
-              if (bad) { busyBtn(go, false, 'Create account'); return say('err', bad); }
-              busyBtn(go, true, 'Creating your account…');
-              try {
-                const r = await Account.signUp(em, p);
-                meta.lastEmail = em; saveMeta();
-                if (r.signedIn) { close(session); return; }
-                show('sent'); sentTo(em);
-              } catch (err) { busyBtn(go, false, 'Create account'); say('err', friendly(err)); }
-            };
-            body.append(form);
-            focusSoon(ov, email.querySelector('input'));
-          } else if (t === 'forgot') {
-            const email = field('Email', { type: 'email', id: 'c2c-fg-email', autocomplete: 'email', required: true, value: meta.lastEmail || '' });
-            const g = guard();
-            const go = h('button', { type: 'submit', class: 'btn go full', id: 'c2c-do-forgot' }, 'Send me a reset link');
-            const form = h('form', { class: 'c2c-form', novalidate: true }, h('p', {}, 'Enter the email of your account. We send you a link and a code to choose a new password.'), email, g.el, go,
-              h('div', { class: 'c2c-row' }, h('button', { type: 'button', class: 'c2c-link', onclick: () => show('login') }, 'Back to log in')));
-            const code = codeBox(() => val(email).trim(), 'recovery', s => { show('reset'); body.dataset.session = '1'; });
-            form.onsubmit = async e => {
-              e.preventDefault(); say('', '');
-              const em = val(email).trim();
-              if (!emailOk(em)) return say('err', 'Enter a valid email address.');
-              if (!g.ok()) return;
-              busyBtn(go, true, 'Sending…');
-              try { await Account.forgot(em); busyBtn(go, false, 'Send it again'); meta.lastEmail = em; saveMeta(); say('ok', 'If there is an account for ' + em + ', a link and a code to reset the password are on their way. It can take a minute, so check the spam folder too.'); }
-              catch (err) { busyBtn(go, false, 'Send me a reset link'); say('err', friendly(err)); }
-            };
-            body.append(form);
-            if (code) body.append(code);
-          } else if (t === 'reset') {
-            // a valid code was typed: choose the new password right here
-            const em = (session && session.user && session.user.email) || '';
-            const pw = field('New password', { type: 'password', id: 'c2c-rs-password', autocomplete: 'new-password', required: true, minlength: '10' }, 'At least 10 characters.');
-            const pw2 = field('Repeat it', { type: 'password', id: 'c2c-rs-password2', autocomplete: 'new-password', required: true });
-            const go = h('button', { type: 'submit', class: 'btn go full', id: 'c2c-do-reset' }, 'Save the new password');
-            const form = h('form', { class: 'c2c-form', novalidate: true }, h('h2', {}, 'Choose a new password'), pw, pw2, go);
-            form.onsubmit = async e => {
-              e.preventDefault(); say('', '');
-              const p = val(pw);
-              if (p !== val(pw2)) return say('err', 'The two passwords are not the same.');
-              busyBtn(go, true, 'Checking the password…');
-              const bad = await Account.checkNewPassword(p, em);
-              if (bad) { busyBtn(go, false, 'Save the new password'); return say('err', bad); }
-              busyBtn(go, true, 'Saving…');
-              try { await Account.setPassword(p); Account.recovery = false; UI.toast('Your new password is saved.', 4); close(session); }
-              catch (err) { busyBtn(go, false, 'Save the new password'); say('err', friendly(err)); }
-            };
-            body.append(form);
-            focusSoon(ov, pw.querySelector('input'));
-          }
-        }
-        function sentTo(em) {
-          body.innerHTML = ''; tabs.hidden = true; gbox.hidden = true;
-          const code = codeBox(em, 'signup', s => close(s));
-          body.append(h('div', { class: 'c2c-form' },
-            h('h2', {}, 'Check your email'),
-            h('p', {}, 'We sent a link to ', h('b', {}, em), '. Open it to verify your address, then log in here. It can take a minute to arrive, so check the spam folder too.'),
-            code,
-            h('div', { class: 'c2c-row' },
-              h('button', { type: 'button', class: 'btn go', id: 'c2c-sent-login', onclick: () => show('login') }, 'I verified it: log in'),
-              h('button', { type: 'button', class: 'btn ghost', onclick: async () => { try { await Account.resend(em); say('ok', 'Sent again.'); } catch (x) { say('err', friendly(x)); } } }, 'Send it again'))));
-        }
-        show(tab);
-      });
+      const texts = {
+        ended: 'Your login has ended. Continue with Google to keep saving to the cloud. Your progress is safe on this device.',
+        google: 'This account was made before the game switched to Google sign-in. Continue with Google using the same email address and your progress is right there. Nothing was deleted, and your progress on this device is safe.',
+        guest: 'Your progress on this device comes with you. It is saved in your account, and you can play it on any device.'
+      };
+      const msg = h('div', { 'aria-live': 'polite' });
+      const btn = this.googleButton(err => { msg.innerHTML = ''; msg.append(h('div', { class: 'c2c-msg err' }, friendly(err))); }, true);
+      return this.modal({ eyebrow: 'Your account', title: 'Continue with Google', closable: true, body: h('div', { class: 'c2c-form' }, h('p', {}, texts[reason] || texts.ended), btn, msg) });
     },
-
-    // Opened from an email link: choose the new password
-    newPassword() {
-      return new Promise(res => {
-        const pw = h('input', { type: 'password', id: 'c2c-new-pw', autocomplete: 'new-password', minlength: '10' }), pw2 = h('input', { type: 'password', id: 'c2c-new-pw2', autocomplete: 'new-password' });
-        const msg = h('div', { 'aria-live': 'polite' });
-        const go = h('button', { type: 'submit', class: 'btn go full', id: 'c2c-do-newpw' }, 'Save the new password');
-        const form = h('form', { class: 'c2c-form', novalidate: true },
-          h('label', { class: 'c2c-field' }, h('span', {}, 'New password'), pw, h('small', {}, 'At least 10 characters.')),
-          h('label', { class: 'c2c-field' }, h('span', {}, 'Repeat it'), pw2), go, msg);
-        this.modal({ eyebrow: 'Your account', title: 'Choose a new password', body: form, onOpen: ({ finish }) => {
-          form.onsubmit = async e => {
-            e.preventDefault(); msg.innerHTML = '';
-            if (pw.value !== pw2.value) return msg.append(h('div', { class: 'c2c-msg err' }, 'The two passwords are not the same.'));
-            go.disabled = true; go.textContent = 'Checking the password…';
-            const bad = await Account.checkNewPassword(pw.value, meta.email || (session && session.user && session.user.email));
-            if (bad) { go.disabled = false; go.textContent = 'Save the new password'; return msg.append(h('div', { class: 'c2c-msg err' }, bad)); }
-            go.textContent = 'Saving…';
-            try { await Account.setPassword(pw.value); Account.recovery = false; finish(true); UI.toast('Your new password is saved.', 4); }
-            catch (err) { go.disabled = false; go.textContent = 'Save the new password'; msg.append(h('div', { class: 'c2c-msg err' }, friendly(err))); }
-          };
-        } }).then(res);
-      });
+    googleBanner() {
+      this.showBanner('Your account now signs in with Google only. Continue with Google (the same email address) to keep saving to the cloud. Your progress is safe on this device.', 'Continue with Google', () => Account.loginAgain('google'));
     },
 
     sumLine(slot, s, at) {
@@ -1745,23 +1466,23 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return 'Saved data';
     },
 
-    askTransfer(here) {
+    askTransfer(here, legacy) {
       const p = summarize('profile', parse(here.slots.profile)), c = here.slots.career ? summarize('career', parse(here.slots.career)) : null;
       const list = h('div', { class: 'c2c-sum' },
-        h('div', { class: 'c2c-slot' }, h('h4', {}, 'On this device (guest)'),
+        h('div', { class: 'c2c-slot' }, h('h4', {}, legacy ? 'On this device (your earlier account)' : 'On this device (guest)'),
           h('div', {}, this.sumLine('profile', p)),
           c && !c.deleted ? h('div', {}, 'My Career: ' + this.sumLine('career', c)) : null));
       return this.modal({
-        wide: true, eyebrow: 'Welcome to your account', title: 'Bring your guest progress with you?',
-        body: h('div', { class: 'c2c-form' }, h('p', {}, 'Your account is empty. Move the progress you played as a guest into it, so it is saved in the cloud and you can play it on any device.'), list,
-          h('div', { class: 'c2c-note', html: ICON_INFO + '<span>A copy of the guest progress also stays in this browser until the move is confirmed by the server.</span>' })),
+        wide: true, eyebrow: 'Welcome to your account', title: legacy ? 'Bring your earlier progress with you?' : 'Bring your guest progress with you?',
+        body: h('div', { class: 'c2c-form' }, h('p', {}, legacy ? 'This Google account is empty. Move the progress you played on this device (from your earlier account) into it, so it is saved in the cloud and you can play it on any device. Your earlier account is not changed.' : 'Your account is empty. Move the progress you played as a guest into it, so it is saved in the cloud and you can play it on any device.'), list,
+          h('div', { class: 'c2c-note', html: ICON_INFO + '<span>A copy of this progress also stays in this browser until the move is confirmed by the server.</span>' })),
         buttons: [{ label: 'Cancel', value: 'cancel' }, { label: 'Start fresh', value: 'fresh', id: 'c2c-fresh' }, { label: 'Move it to my account', kind: 'go', value: 'move', id: 'c2c-move' }]
       }).then(v => v || 'cancel');
     },
 
     // Guest progress here and progress in the account: pick per save what to keep. Nothing is deleted:
     // the version not picked stays in the account's history (cloud) or in this browser's recovery copies.
-    askMerge(here, remote) {
+    askMerge(here, remote, legacy) {
       const choices = {};
       const rows = [];
       for (const s of SLOTS) {
@@ -1781,7 +1502,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         };
         rows.push(h('div', { class: 'c2c-slot' }, h('h4', {}, SLOT_LABEL[s]),
           h('div', { class: 'c2c-pair' },
-            opt('local', 'This device (guest)', this.sumLine(s, ls)),
+            opt('local', legacy ? 'This device (your earlier account)' : 'This device (guest)', this.sumLine(s, ls)),
             opt('cloud', 'Your account', this.sumLine(s, rs) + ' · saved ' + fmtWhen(rem.updated_at)))));
       }
       return this.modal({
@@ -1817,7 +1538,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     updateNeeded() {
       return this.modal({
         eyebrow: 'Update needed', title: 'Reload to update the game',
-        body: h('p', {}, 'Your account was saved by a newer version of the game than the one open in this tab. Reload the page to get the update, then log in again. Nothing was changed.'),
+        body: h('p', {}, 'Your account was saved by a newer version of the game than the one open in this tab. Reload the page to get the update. Nothing was changed.'),
         buttons: [{ label: 'Later', value: false }, { label: 'Reload now', kind: 'go', value: true, id: 'c2c-update-needed' }]
       }).then(v => { if (v) location.reload(); });
     },
@@ -1844,7 +1565,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       return ({
         saved: ['saved', 'Saved to cloud'], pending: ['pending', 'Saving soon'], saving: ['saving', 'Saving…'],
         offline: ['offline', 'Offline · saved here'], retrying: ['retrying', 'Cloud busy · retrying'], error: ['error', 'Cloud save problem'],
-        conflict: ['conflict', 'Choose a version'], signin: ['signin', 'Log in again'], update: ['update', 'Update needed'],
+        conflict: ['conflict', 'Choose a version'], signin: ['signin', 'Sign in again'], google: ['signin', 'Sign in with Google'], update: ['update', 'Update needed'],
         waiting: ['waiting', 'Waiting for connection'], idle: ['saved', 'Cloud save on']
       })[st] || ['saved', 'Cloud save on'];
     },
@@ -1894,11 +1615,11 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
         body.innerHTML = '';
         const uid = signedInId();
         if (!uid) {
-          body.append(h('p', {}, meta.pendingAdopt ? 'You are logged in. As soon as the cloud can be reached, your progress is moved into your account.' : 'You are playing as a guest. Your progress is saved in this browser on this device. Create an account to keep it safe in the cloud and play it on any device: your progress comes with you.'));
-          if (Account.available()) body.append(h('div', { class: 'c2c-row' },
-            h('button', { type: 'button', class: 'btn go', id: 'c2c-panel-login', onclick: async () => { const s = await UI.auth('login'); if (s) { close(); await Account.adopt(s); } } }, 'Log in'),
-            h('button', { type: 'button', class: 'btn ghost', id: 'c2c-panel-signup', onclick: async () => { const s = await UI.auth('signup'); if (s) { close(); await Account.adopt(s); } } }, 'Create account')));
-          else body.append(h('div', { class: 'c2c-warnbox', id: 'c2c-unavailable' }, h('b', {}, 'Online accounts are not available'), h('span', {}, Account.unavailableReason()), h('span', {}, 'You can keep playing as a guest. Your progress is saved in this browser.')));
+          body.append(h('p', {}, meta.pendingAdopt ? 'You are logged in. As soon as the cloud can be reached, your progress is moved into your account.' : 'You are playing as a guest. Your progress is saved in this browser on this device. Continue with Google to keep it safe in the cloud and play it on any device: your progress on this device comes with you.'));
+          if (Account.available()) {
+            const gmsg = h('div', { 'aria-live': 'polite' });
+            body.append(UI.googleButton(err => { gmsg.innerHTML = ''; gmsg.append(h('div', { class: 'c2c-msg err' }, friendly(err))); }, true, 'c2c-panel-google'), gmsg);
+          } else body.append(h('div', { class: 'c2c-warnbox', id: 'c2c-unavailable' }, h('b', {}, 'Online accounts are not available'), h('span', {}, Account.unavailableReason()), h('span', {}, 'You can keep playing as a guest. Your progress is saved in this browser.')));
         } else {
           const [, label] = this.statusText();
           const kv = h('div', { class: 'c2c-kv' },
@@ -1907,10 +1628,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
             h('span', {}, 'Cloud save'), h('b', { id: 'c2c-panel-status' }, label + (Sync.detail ? ' · ' + Sync.detail : '')),
             h('span', {}, 'Last upload'), h('b', {}, fmtWhen(meta.lastSync)));
           body.append(kv);
+          if (Account.googleNeeded) body.append(h('div', { class: 'c2c-warnbox', id: 'c2c-google-needed' }, h('b', {}, 'Continue with Google to keep saving'),
+            h('span', {}, 'This account was made before the game switched to Google sign-in. Continue with Google using the same email address' + (meta.email ? ' (' + meta.email + ')' : '') + ' and your cloud progress is right there. Your progress on this device is safe and nothing was deleted.'),
+            UI.googleButton(err => UI.toast(friendly(err), 6), false, 'c2c-panel-google')));
           if (Account.policyBlock) body.append(h('div', { class: 'c2c-msg err' }, Account.policyBlock));
           if (Object.keys(meta.conflict).length) body.append(h('div', { class: 'c2c-row' }, h('button', { type: 'button', class: 'btn go', onclick: () => { close(); Account.resolveConflicts(); } }, 'Choose which progress to keep')));
           body.append(h('div', { class: 'c2c-row' },
-            h('button', { type: 'button', class: 'btn go', id: 'c2c-sync-now', onclick: async e => { e.currentTarget.disabled = true; await Sync.run(); render(); } }, 'Save to cloud now'),
+            Account.googleNeeded ? null : h('button', { type: 'button', class: 'btn go', id: 'c2c-sync-now', onclick: async e => { e.currentTarget.disabled = true; await Sync.run(); render(); } }, 'Save to cloud now'),
             h('button', { type: 'button', class: 'btn ghost', id: 'c2c-signout', onclick: async () => { close(); await Account.signOut(); } }, 'Sign out'),
             h('button', { type: 'button', class: 'btn ghost small', id: 'c2c-signout-all', title: 'Log this account out on every device', onclick: async () => { close(); await Account.signOut('global'); } }, 'Sign out on all devices')));
           const slotList = h('div', { class: 'c2c-list' });
@@ -1995,26 +1719,31 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       // a stored login that could not be renewed only because the server was not reachable is NOT a logged-out player
       Account.sessionUnknown = !s && !!sessErr && isNetErr(sessErr) && storedLogin();
       // a link or Google sign-in just brought the player back: let the sign-in library finish and report which kind it was
-      if (s && urlArrival && urlArrival.hasCode) for (let i = 0; i < 12 && authEvent !== 'SIGNED_IN' && authEvent !== 'PASSWORD_RECOVERY'; i++) await sleep(50);
+      if (s && urlArrival && urlArrival.hasCode) for (let i = 0; i < 12 && authEvent !== 'SIGNED_IN'; i++) await sleep(50);
       if (urlArrival && urlArrival.hasCode && !s) meta.notices.push({ type: 'link-error', text: friendly({ code: 'flow_state_not_found' }), at: now() });
       if (urlArrival && urlArrival.error) meta.notices.push({ type: 'link-error', text: arrivalText(urlArrival), at: now() });
-      if (urlArrival && urlArrival.legacyToken) meta.notices.push({ type: 'link-error', text: 'That link is from an older version of the game and cannot be used. Ask for a new one from the login screen.', at: now() });
+      if (urlArrival && urlArrival.legacyToken) meta.notices.push({ type: 'link-error', text: 'That link is from an older version of the game and cannot be used. Start again with "Continue with Google".', at: now() });
       cleanUrl(true);
       if (meta.oauth) {
         if (s && meta.oauth.at && now() - meta.oauth.at < 15 * 60 * 1000 && !signedInId()) UI.toast('Signed in with Google.', 3);
         meta.oauth = null; saveMeta();
       }
-      if (s && (Account.recovery || (urlArrival && urlArrival.type === 'recovery'))) await UI.newPassword();
       if (s) {
         const uid = s.user.id;
         if (meta.identity !== 'user:' + uid) {
           if (await Account.adopt(s)) return;   // reloads
         } else {
-          meta.email = s.user.email; meta.entry = 'account'; saveMeta();
-          try { await Account.policyCheck(); } catch (e) { /* offline */ }
-          await Account.preBoot();
-          try { await applyGrants(); } catch (e) { /* offline */ }
-          if (Sync.status === 'guest') Sync.setStatus(Account.policyBlock ? 'update' : Object.keys(meta.conflict).length ? 'conflict' : SLOTS.some(x => meta.dirty[x]) ? 'pending' : 'saved', Account.policyBlock || '');
+          meta.email = s.user.email; meta.entry = 'account';
+          { const g = Account.isGoogleUser(s.user); if (g !== null) meta.google = g; }
+          saveMeta();
+          let policyOk = false;
+          try { await Account.policyCheck(); policyOk = true; } catch (e) { /* offline, or a login without a Google account (rpc has marked that) */ }
+          if (policyOk && meta.legacy) { meta.legacy = null; saveMeta(); }   // the same account came back with Google: all normal again
+          if (!Account.googleNeeded) {
+            await Account.preBoot();
+            try { await applyGrants(); } catch (e) { /* offline */ }
+            if (Sync.status === 'guest') Sync.setStatus(Account.policyBlock ? 'update' : Object.keys(meta.conflict).length ? 'conflict' : SLOTS.some(x => meta.dirty[x]) ? 'pending' : 'saved', Account.policyBlock || '');
+          }
         }
       } else if (signedInId()) {
         Sync.setStatus(Account.sessionUnknown ? 'offline' : 'signin');
@@ -2042,6 +1771,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     if (signedInId()) {
       if (Object.keys(meta.conflict).length) UI.conflictBanner();
       if (!session) { if (Account.sessionUnknown) setTimeout(() => Account.recheckLogin(), 2500); else Account.needLogin(); }
+      else if (Account.googleNeeded) UI.googleBanner();
       else Sync.schedule(1500);
     } else if (meta.pendingAdopt && session && navigator.onLine !== false) setTimeout(() => Account.adopt(session), 1500);
   }
@@ -2070,11 +1800,12 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       const st = Server.settings;
       add('Supabase', 'The project answers (auth settings readable)', st ? PASS : WARN, st ? 'ok' : 'no answer: offline, or a wrong address', 'Check supabaseUrl and the internet connection.');
       if (st) {
-        add('Supabase', 'Email verification is required for new accounts', st.mailer_autoconfirm ? FAIL : PASS, st.mailer_autoconfirm ? '"Confirm email" is OFF' : 'on', 'Supabase > Authentication > Providers > Email > turn ON "Confirm email".');
+        const em = Server.emailOn();
+        add('Supabase', 'E-mail and password sign-in is switched OFF (Google is the only login)', em ? FAIL : PASS, em ? 'the Email provider is still ON' : 'off', 'Supabase > Authentication > Sign In / Providers > Email > switch it off. Do this after an existing e-mail player (if any) has continued with Google once. The save server refuses accounts without a Google login either way (supabase/03_google_only.sql).');
         const g = Server.googleOn();
         add('Supabase', 'Google sign-in', !CFG.googleLogin ? INFO : g ? PASS : WARN, g ? 'enabled in Supabase' : 'NOT enabled: the Google button stays disabled', 'Follow SETUP-GUIDE.md: Google Cloud Console + Supabase > Authentication > Providers > Google.');
         const other = Server.otherProviders();
-        add('Supabase', 'No other login provider is switched on (no Apple, Facebook, Microsoft ...)', other.length ? FAIL : PASS, other.length ? 'ON: ' + other.join(', ') : 'only email and Google', 'Switch these providers OFF in Supabase > Authentication > Providers.');
+        add('Supabase', 'No other login provider is switched on (no Apple, Facebook, Microsoft, phone ...)', other.length ? FAIL : PASS, other.length ? 'ON: ' + other.join(', ') : 'none besides Google', 'Switch these providers OFF in Supabase > Authentication > Providers.');
         add('Supabase', 'Anonymous sign-ins are off (guests stay on the device)', st.external && st.external.anonymous_users ? FAIL : PASS, st.external && st.external.anonymous_users ? 'ON' : 'off', 'Supabase > Authentication > Sign In / Providers > turn OFF "Allow anonymous sign-ins".');
         if (st.external && st.external.phone) add('Supabase', 'Phone login is off', WARN, 'ON', 'The game does not use phone login: switch it off.');
         add('Supabase', 'New sign-ups', INFO, st.disable_signup ? 'closed' : 'open');
@@ -2094,9 +1825,9 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
       if (session) {
         let ok = false, why = '';
         try { await rpc('get_client_policy', {}, 8000); ok = true; } catch (e) { why = String(e.message || e); }
-        add('Session', 'Signed in: the save functions answer for this account', ok ? PASS : FAIL, ok ? Account.method() + ' · ' + (session.user.email || '') : why, 'Run supabase/01_install.sql, and check that the email is verified.');
+        add('Session', 'Signed in: the save functions answer for this account', ok ? PASS : FAIL, ok ? Account.method() + ' · ' + (session.user.email || '') : why, 'Run supabase/01_install.sql and supabase/03_google_only.sql, and sign in with Google.');
         add('Session', 'Session lifetime', INFO, session.expires_at ? 'access token valid until ' + new Date(session.expires_at * 1000).toLocaleTimeString() + ' (refreshed automatically)' : 'unknown');
-      } else add('Session', 'Signed-in checks', INFO, 'log in first, then run this again to test the save functions with your own account');
+      } else add('Session', 'Signed-in checks', INFO, 'sign in with Google first, then run this again to test the save functions with your own account');
     }
     const pass = rows.filter(r => r.status === PASS).length, fail = rows.filter(r => r.status === FAIL).length, warn = rows.filter(r => r.status === WARN).length;
     try { console.table(rows.map(r => ({ area: r.area, check: r.check, status: r.status, detail: r.detail }))); console.log('[C2C] security check: ' + pass + ' pass, ' + warn + ' warn, ' + fail + ' FAIL. This check cannot prove the system is secure: it only looks at what a visitor can see.'); } catch (e) { /* ignore */ }
@@ -2105,13 +1836,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
   // ------------------------------------------------------------------ public interface
   window.C2C = {
-    boot, config: CFG, version: 2,
+    boot, config: CFG, version: 3,
     status: () => ({ identity: meta.identity, email: meta.email, status: Sync.status, dirty: Object.keys(meta.dirty), conflict: Object.keys(meta.conflict), slots: meta.slots, transfer: meta.transfer, method: Account.method(), accounts: Account.available(), problems: CONFIG_PROBLEMS.map(p => p.id) }),
     openAccount: () => UI.panel(),
     syncNow: () => Sync.run(),
     securityCheck,
     signOutEverywhere: () => Account.signOut('global'),
-    _test: (CFG.env === 'test' && (LOCAL_HOST || location.protocol === 'file:')) ? { meta: () => meta, Vault, Sync, Account, Server, Captcha, Throttle, UI, sha256, readSlot, passwordProblem, keyProblem, cleanUrl, urlArrival, snapshots: () => Vault.all('snapshots'), quarantine: () => Vault.all('quarantine'), identities: () => Vault.all('identities'), session: () => session } : undefined
+    _test: (CFG.env === 'test' && (LOCAL_HOST || location.protocol === 'file:')) ? { meta: () => meta, Vault, Sync, Account, Server, UI, sha256, readSlot, keyProblem, logoUrlOk, cleanUrl, urlArrival, snapshots: () => Vault.all('snapshots'), quarantine: () => Vault.all('quarantine'), identities: () => Vault.all('identities'), session: () => session } : undefined
   };
 })();
 </script>
