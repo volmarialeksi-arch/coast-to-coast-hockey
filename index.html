@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <!-- Advertising consent. Must stay above the AdSense tag. -->
 <script id="c2c-consent-gate">
-/* The AdSense tag below also shows Google's certified consent message (IAB TCF) where one is published for
-   visitors in the EEA, the UK and Switzerland. No ads are requested until the visitor's choice is known. */
+/* The AdSense tag below also brings Google's certified consent message (IAB TCF) to visitors in the EEA, the UK
+   and Switzerland, when Google serves it. Ads stay paused until Google's consent tool answers and, where consent
+   is needed, the visitor has agreed. If it never answers, no ads are requested. */
 (function () {
-  var answered = false;
-  var EUROPE = /^(Europe|Arctic|Etc)\/|^(UTC|GMT|GB|GB-Eire|Eire|Iceland|Poland|Portugal|CET|MET|EET|WET)$|^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe|Jan_Mayen)$|^Asia\/(Nicosia|Famagusta)$|^Africa\/Ceuta$|^America\/(Cayenne|Guadeloupe|Martinique|Marigot)$|^Indian\/(Reunion|Mayotte)$/;
+  var asking = false;  // true while Google reports its message as open
 
   function ads() { return (window.adsbygoogle = window.adsbygoogle || []); }  // read it each time: Google's script may replace it
   function zone() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { return ''; } }
@@ -26,7 +26,7 @@
 
   function choice(tc, ok) {
     if (!ok || !tc) return;
-    answered = true;
+    if (tc.eventStatus) asking = tc.eventStatus === 'cmpuishown';
     // Switzerland is outside the GDPR: a Swiss device still waits for a choice if the tool says GDPR does not apply
     var swiss = zone() === 'Europe/Zurich';
     document.documentElement.classList.toggle('c2c-gdpr', tc.gdprApplies === true || (swiss && !!tc.tcString));
@@ -39,28 +39,57 @@
     else { hold(); forgetAdCookies(); }
   }
 
+  function listen() { if (window.__tcfapi) window.__tcfapi('addEventListener', 2, choice); }
+
   hold();
   var fc = window.googlefc = window.googlefc || {};
   fc.callbackQueue = fc.callbackQueue || [];
-  fc.callbackQueue.push({ CONSENT_API_READY: function () {
-    if (window.__tcfapi) window.__tcfapi('addEventListener', 2, choice);
-  } });
+  fc.callbackQueue.push({ CONSENT_API_READY: listen });
 
-  // Google's message may not load at all outside Europe. If nothing has answered,
-  // ads are requested only on devices set to a time zone outside Europe.
-  window.addEventListener('load', function () {
-    setTimeout(function () {
-      var tz = zone();
-      if (!answered && tz && !EUROPE.test(tz)) release(true);
-    }, 8000);
-  });
+  // "Privacy and cookie settings" buttons: reopen Google's message to change or withdraw consent.
+  // If Google does not open it, say so instead of doing nothing.
+  var watcher = 0, fade = 0;
 
-  // "Privacy and cookie settings" buttons: reopen Google's message to change or withdraw consent
-  document.addEventListener('click', function (e) {
-    if (!(e.target && e.target.closest && e.target.closest('.c2c-consent'))) return;
+  function note(show) {
+    var box = document.getElementById('c2c-consent-note');
+    if (box) box.remove();
+    clearTimeout(fade);
+    if (!show) return;
+    box = document.createElement('div');
+    box.id = 'c2c-consent-note';
+    box.setAttribute('role', 'status');
+    var text = document.createElement('p');
+    text.textContent = "Google's privacy window can't be opened right now, so no ads are being requested. Please try again later.";
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = 'Close';
+    close.addEventListener('click', function () { note(false); });
+    box.append(text, close);
+    document.body.appendChild(box);
+    fade = setTimeout(function () { note(false); }, 15000);
+  }
+
+  function settings() {
+    var started = Date.now(), opened = false, told = false;  // clock time: a busy device runs timers late
+    clearInterval(watcher);
+    note(false);
+    asking = false;
+    hold();  // nothing is requested while the choice is being changed
     window.googlefc.callbackQueue.push(function () {
       if (window.googlefc.showRevocationMessage) window.googlefc.showRevocationMessage();
     });
+    watcher = setInterval(function () {
+      var open = asking || !!document.querySelector('.fc-consent-root');
+      var waited = Date.now() - started;
+      if (open && !opened) { opened = true; note(false); listen(); }   // Google reloads its tool here: listen to the new one
+      else if (!open && opened) { clearInterval(watcher); listen(); }  // closed: apply what was chosen
+      else if (!opened && !told && waited >= 5000) { told = true; note(true); }
+      else if (!opened && waited >= 60000) clearInterval(watcher);
+    }, 250);
+  }
+
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('.c2c-consent')) settings();
   }, true);
 })();
 </script>
@@ -1959,6 +1988,13 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
     body > #c2c-entry.fz-first, body > #fz-first.fz-first { padding-bottom: calc(var(--c2c-legal-h) + 14px + env(safe-area-inset-bottom, 0px)); }
   }
 }
+/* shown only if "Privacy and cookie settings" cannot open Google's message */
+#c2c-consent-note { position: fixed; z-index: 2147483000; left: 50%; transform: translateX(-50%); bottom: calc(52px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box; width: min(440px, calc(100vw - 20px)); display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  background: #04070b; border: 1px solid var(--gold, #f5b301); border-radius: var(--r, 6px); color: var(--ice, #eaf3ff); font: 600 14px/1.35 var(--body, sans-serif); text-align: left; }
+#c2c-consent-note p { margin: 0; flex: 1; }
+#c2c-consent-note button { margin: 0; padding: 7px 10px; border: 1px solid var(--line-2, #456); border-radius: var(--r, 6px); background: none; color: inherit; font: 700 14px/1 var(--body, sans-serif); cursor: pointer; }
+html.fz-site body > div#c2c-consent-note:not(#fz-site) { display: flex !important; }
 /* two views hide everything else on the page; Google's consent message must stay usable on them */
 html.fz-site body > div.fc-consent-root:not(#fz-site) { display: block !important; }
 body.fz-watching > div.fc-consent-root:not(#app) { opacity: 1 !important; pointer-events: auto !important; }
